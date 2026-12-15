@@ -65,10 +65,10 @@ Filtreler iki düzeyde bulunabilir: EVSE düzeyi veya istasyon düzeyi. Her biri
 : Yalnızca herhangi bir konnektörün maksimum şarj gücü belirtilen güç değerini (kW cinsinden) aşmayan istasyonları dahil eden filtre. 0'dan büyük bir tam sayı kabul eder.
 
 `minimum_energy_price` · `number` · [beta](tip:Beta;;Bu filtre beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.) · [Örnek URL'yi göster](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_energy_price=0.2&currency=EUR)
-: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden büyük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. Bkz. [istasyon fiyatlandırması](/docs/getting-started/station-pricing). Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden büyük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. Bkz. [istasyon fiyatlandırması](/docs/guides/getting-started/station-pricing). Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
 
 `maximum_energy_price` · `number` · [beta](tip:Beta;;Bu filtre beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.) · [Örnek URL'yi göster](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=EUR)
-: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden küçük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. Bkz. [istasyon fiyatlandırması](/docs/getting-started/station-pricing). Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden küçük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. Bkz. [istasyon fiyatlandırması](/docs/guides/getting-started/station-pricing). Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
 
 `connectors` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO)
 : Yalnızca belirtilen konnektör türlerine sahip EVSE'leri bulunan istasyonları dahil eden filtre. Herhangi bir OCPI 2.2.1 konnektör değerini içeren bir dizi dizesi kabul eder.

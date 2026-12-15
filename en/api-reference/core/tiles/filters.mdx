@@ -65,10 +65,10 @@ Filters that evaluate the station’s specific charging capabilities. These filt
 : Filter to include only stations where the maximum charging power of any connector does not exceed the specified power value (in kW). Accepts an integer greater than 0.
 
 `minimum_energy_price` · `number` · [beta](tip:Beta;;This filter is in beta and may change before it becomes stable.) · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_energy_price=0.2&currency=EUR)
-: Filter to include only stations whose compatible connectors have at least one active price greater than or equal to the specified value, evaluated in the currency set by `currency`. See [station pricing](/docs/getting-started/station-pricing). Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+: Filter to include only stations whose compatible connectors have at least one active price greater than or equal to the specified value, evaluated in the currency set by `currency`. See [station pricing](/docs/guides/getting-started/station-pricing). Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
 
 `maximum_energy_price` · `number` · [beta](tip:Beta;;This filter is in beta and may change before it becomes stable.) · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=EUR)
-: Filter to include only stations whose compatible connectors have at least one active price lower than or equal to the specified value, evaluated in the currency set by `currency`. See [station pricing](/docs/getting-started/station-pricing). Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+: Filter to include only stations whose compatible connectors have at least one active price lower than or equal to the specified value, evaluated in the currency set by `currency`. See [station pricing](/docs/guides/getting-started/station-pricing). Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
 
 `connectors` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO)
 : Filter to include only stations that have EVSEs with the specified connector types. Accepts an array of strings with any OCPI 2.2.1 connector values.

@@ -13,7 +13,7 @@ Das Hinzufügen eines Ausstattungsstopps zu einer Route erfolgt in vier Schritte
 1. **Route erstellen.** Fordern Sie eine Route mit `createRoute` an.
 2. **Routenoption auswählen.** Wählen Sie eine der Routenoptionen aus, die von der Subscription `route` oder der Query `getRoute` zurückgegeben werden.
 3. **Nach Stationen mit Ausstattungen suchen.** Übergeben Sie die gewählte Routenoption als `route_id` und die von `createRoute` zurückgegebene Routenanfrage-ID als `route_request_id` an `getRouteStationsWithAmenities`. Sie erhalten eine Liste kompatibler Stationen entlang der Route, jeweils mit den konkreten Ausstattungsorten in der Nähe.
-4. **Route mit der ausgewählten Station neu berechnen.** Sobald der Fahrer die Station gewählt hat, rufen Sie `createRoute` erneut auf und fügen die Station als Ladestopp über `via.properties.station.station_id` zur Eingabe `via` hinzu. Details dazu finden Sie unter [Route mit Stopps](/docs/getting-started/route-stop).
+4. **Route mit der ausgewählten Station neu berechnen.** Sobald der Fahrer die Station gewählt hat, rufen Sie `createRoute` erneut auf und fügen die Station als Ladestopp über `via.properties.station.station_id` zur Eingabe `via` hinzu. Details dazu finden Sie unter [Route mit Stopps](/docs/guides/getting-started/route-stop).
 
 ## Wie Stationen ausgewählt werden
 
