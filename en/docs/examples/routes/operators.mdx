@@ -1,0 +1,36 @@
+---
+title: Route with operators
+description: "Operator preferences allow you to control which charging networks the routing service prefers when calculating an EV route. In this example you see the relevant queries and mutations being made to achieve this."
+tag: Typescript
+template: example
+demo: routes/operators/index.ts
+links:
+  - label: Operator guide
+    href: /docs/guides/getting-started/route-operators
+    icon: guide
+  - label: Clone example
+    href: https://github.com/chargetrip
+    icon: repository
+details:
+  requirements:
+    - title: Chargetrip API Key
+      description: A project id that contains the project configuration
+      href: https://account.chargetrip.com
+    - title: Mapbox API key
+      description: An app id for security and splitting up analytics
+      href: https://www.mapbox.com
+    - title: URQL
+      description: An iOS or Android bundle identifier
+      href: https://commerce.nearform.com/open-source/urql
+  howItWorks:
+    - title: Fetch the operator list
+      description: Request the available charge point operators.
+    - title: Set operator priority
+      description: Mark each relevant operator as excluded, avoided, preferred or required.
+    - title: Include the priorities in the createRoute mutation
+      description: Pass them in the operators argument, together with the car, origin and destination. The mutation returns a route id.
+    - title: Open a subscription
+      description: Use the route id to subscribe to routeUpdatedById, over either SSE or WS, and receive dynamic route updates.
+    - title: Render the route and stations
+      description: When the status is done, draw the route from the polyline and legs objects. Then make an additional station call to render the charge stations.
+---
