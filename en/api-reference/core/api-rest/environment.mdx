@@ -1,0 +1,58 @@
+---
+title: Environment
+description: "Base URL, tile endpoints, authentication headers, and response headers for the Chargetrip REST API."
+---
+
+These settings apply only to the Chargetrip REST API, which serves station data through the tile service. For the GraphQL API, see the [GraphQL environment](/api-reference/core/api/environment).
+
+## Base URL
+
+All REST endpoints share a single versioned base URL. Requests use HTTP `GET`, with parameters passed in the path and query string:
+
+```text REST base URL
+https://api.chargetrip.io/v2
+```
+
+## Endpoints
+
+| Endpoint | Description |
+| --- | --- |
+| [`/station/{z}/{x}/{y}/tile.mvt`](/api-reference/core/tiles/mvt) | Station data as Mapbox Vector Tiles, encoded as Protocol Buffers. |
+| [`/station/{z}/{x}/{y}/tile.json`](/api-reference/core/tiles/json) | Station data as JSON tiles. |
+| [`/station/count`](/api-reference/core/tiles/count) | Total number of charging stations. |
+
+Narrow down results with [filters](/api-reference/core/tiles/filters) and choose the returned station fields with [selectors](/api-reference/core/tiles/selectors).
+
+## Authorization headers
+
+Retrieve your credentials from your Chargetrip project settings. Include the required headers in every request.
+
+`x-client-id` · <span class="text-accent">required</span>
+: Your Project ID, used to load your project configuration.
+
+`x-app-id` · <span class="text-accent">required</span>
+: Your App ID, used for access control and analytics segmentation. A default `x-app-id` is automatically created with each project; you can create additional IDs to separate analytics or apply per-app security rules.
+
+`x-app-identifier`
+: iOS or Android bundle identifier. Required only when bundle restrictions are enabled.
+
+`x-app-fingerprint`
+: Android SHA fingerprint. Required only when SHA fingerprint restrictions are enabled.
+
+> [!TIP] Secure your keys
+> Keep credentials on your backend behind your own authentication and restrict your app to machine-to-machine (M2M) access rather than exposing keys in a browser or mobile client. See [Security](/api-reference/core/api/security) for all restriction types.
+
+## Response headers
+
+Every REST response, including failed ones, carries `x-ratelimit-*` headers describing your current quota. Each request costs 1 unit. See [Rate limiting](/api-reference/core/api/rate-limiting#rest-api) for details.
+
+## Sending an authorized request
+
+```bash
+curl -G \
+  -H "x-client-id: YOUR_CLIENT_ID" \
+  -H "x-app-id: YOUR_APP_ID" \
+  --data-urlencode "connectors[]=CCS" \
+  --output tile.mvt \
+  https://api.chargetrip.io/v2/station/10/516/352/tile.mvt
+```

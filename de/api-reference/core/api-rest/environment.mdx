@@ -1,0 +1,58 @@
+---
+title: "Umgebung"
+description: "Basis-URL, Tile-Endpunkte, Authentifizierungs-Header und Antwort-Header für die Chargetrip REST API."
+---
+
+Diese Einstellungen gelten nur für die Chargetrip REST API, die Stationsdaten über den Tile-Service bereitstellt. Informationen zur GraphQL API finden Sie unter [GraphQL-Umgebung](/api-reference/core/api/environment).
+
+## Basis-URL
+
+Alle REST-Endpunkte verwenden eine gemeinsame, versionierte Basis-URL. Anfragen werden per HTTP `GET` gesendet, Parameter werden im Pfad und im Query-String übergeben:
+
+```text REST base URL
+https://api.chargetrip.io/v2
+```
+
+## Endpunkte
+
+| Endpunkt | Beschreibung |
+| --- | --- |
+| [`/station/{z}/{x}/{y}/tile.mvt`](/api-reference/core/tiles/mvt) | Stationsdaten als Mapbox Vector Tiles, kodiert als Protocol Buffers. |
+| [`/station/{z}/{x}/{y}/tile.json`](/api-reference/core/tiles/json) | Stationsdaten als JSON-Tiles. |
+| [`/station/count`](/api-reference/core/tiles/count) | Gesamtzahl der Ladestationen. |
+
+Grenzen Sie die Ergebnisse mit [Filtern](/api-reference/core/tiles/filters) ein und wählen Sie mit [Selektoren](/api-reference/core/tiles/selectors) die zurückgegebenen Stationsfelder aus.
+
+## Autorisierungs-Header
+
+Ihre Zugangsdaten finden Sie in den Einstellungen Ihres Chargetrip-Projekts. Senden Sie die erforderlichen Header mit jeder Anfrage.
+
+`x-client-id` · <span class="text-accent">required</span>
+: Ihre Projekt-ID, mit der Ihre Projektkonfiguration geladen wird.
+
+`x-app-id` · <span class="text-accent">required</span>
+: Ihre App-ID, die für die Zugriffskontrolle und die Segmentierung der Analysen verwendet wird. Mit jedem Projekt wird automatisch eine Standard-`x-app-id` erstellt; Sie können weitere IDs anlegen, um Analysen zu trennen oder Sicherheitsregeln pro App anzuwenden.
+
+`x-app-identifier`
+: iOS- oder Android-Bundle-Identifier. Nur erforderlich, wenn Bundle-Beschränkungen aktiviert sind.
+
+`x-app-fingerprint`
+: Android-SHA-Fingerprint. Nur erforderlich, wenn SHA-Fingerprint-Beschränkungen aktiviert sind.
+
+> [!TIP] Schlüssel schützen
+> Bewahren Sie Zugangsdaten auf Ihrem Backend hinter Ihrer eigenen Authentifizierung auf und beschränken Sie Ihre App auf Machine-to-Machine-Zugriff (M2M), statt Schlüssel in einem Browser oder mobilen Client preiszugeben. Alle Beschränkungstypen finden Sie unter [Sicherheit](/api-reference/core/api/security).
+
+## Antwort-Header
+
+Jede REST-Antwort, auch fehlgeschlagene, enthält `x-ratelimit-*`-Header, die Ihr aktuelles Kontingent beschreiben. Jede Anfrage kostet 1 Einheit. Details finden Sie unter [Rate Limiting](/api-reference/core/api/rate-limiting#rest-api).
+
+## Autorisierte Anfrage senden
+
+```bash
+curl -G \
+  -H "x-client-id: YOUR_CLIENT_ID" \
+  -H "x-app-id: YOUR_APP_ID" \
+  --data-urlencode "connectors[]=CCS" \
+  --output tile.mvt \
+  https://api.chargetrip.io/v2/station/10/516/352/tile.mvt
+```

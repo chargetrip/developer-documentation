@@ -1,0 +1,58 @@
+---
+title: "Environnement"
+description: "URL de base, points de terminaison des tuiles, en-têtes d'authentification et en-têtes de réponse de l'API REST Chargetrip."
+---
+
+Ces paramètres s'appliquent uniquement à l'API REST Chargetrip, qui fournit les données des stations via le service de tuiles. Pour l'API GraphQL, consultez l'[environnement GraphQL](/api-reference/core/api/environment).
+
+## URL de base
+
+Tous les points de terminaison REST partagent une même URL de base versionnée. Les requêtes utilisent HTTP `GET`, avec des paramètres transmis dans le chemin et la chaîne de requête :
+
+```text REST base URL
+https://api.chargetrip.io/v2
+```
+
+## Points de terminaison
+
+| Point de terminaison | Description |
+| --- | --- |
+| [`/station/{z}/{x}/{y}/tile.mvt`](/api-reference/core/tiles/mvt) | Données des stations sous forme de Mapbox Vector Tiles, encodées en Protocol Buffers. |
+| [`/station/{z}/{x}/{y}/tile.json`](/api-reference/core/tiles/json) | Données des stations sous forme de tuiles JSON. |
+| [`/station/count`](/api-reference/core/tiles/count) | Nombre total de stations de recharge. |
+
+Affinez les résultats avec des [filtres](/api-reference/core/tiles/filters) et choisissez les champs de station renvoyés avec des [sélecteurs](/api-reference/core/tiles/selectors).
+
+## En-têtes d'autorisation
+
+Récupérez vos identifiants dans les paramètres de votre projet Chargetrip. Incluez les en-têtes obligatoires dans chaque requête.
+
+`x-client-id` · <span class="text-accent">required</span>
+: Votre identifiant de projet, utilisé pour charger la configuration de votre projet.
+
+`x-app-id` · <span class="text-accent">required</span>
+: Votre identifiant d'application, utilisé pour le contrôle d'accès et la segmentation des statistiques. Un `x-app-id` par défaut est créé automatiquement avec chaque projet ; vous pouvez créer des identifiants supplémentaires pour séparer les statistiques ou appliquer des règles de sécurité par application.
+
+`x-app-identifier`
+: Identifiant de bundle iOS ou Android. Obligatoire uniquement lorsque les restrictions de bundle sont activées.
+
+`x-app-fingerprint`
+: Empreinte SHA Android. Obligatoire uniquement lorsque les restrictions d'empreinte SHA sont activées.
+
+> [!TIP] Protégez vos clés
+> Conservez vos identifiants sur votre backend, derrière votre propre authentification, et limitez votre application à un accès de machine à machine (M2M) plutôt que d'exposer les clés dans un navigateur ou un client mobile. Consultez [Sécurité](/api-reference/core/api/security) pour tous les types de restriction.
+
+## En-têtes de réponse
+
+Chaque réponse REST, y compris en cas d'échec, contient des en-têtes `x-ratelimit-*` qui décrivent votre quota actuel. Chaque requête coûte 1 unité. Consultez [Limitation de débit](/api-reference/core/api/rate-limiting#api-rest) pour plus de détails.
+
+## Envoyer une requête autorisée
+
+```bash
+curl -G \
+  -H "x-client-id: YOUR_CLIENT_ID" \
+  -H "x-app-id: YOUR_APP_ID" \
+  --data-urlencode "connectors[]=CCS" \
+  --output tile.mvt \
+  https://api.chargetrip.io/v2/station/10/516/352/tile.mvt
+```
