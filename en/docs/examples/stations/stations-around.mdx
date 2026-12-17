@@ -1,0 +1,36 @@
+---
+title: Stations around a point
+description: "The stationAround query returns the charging stations within a radius of a point. In this example you see the query being made around Berlin, and how the stations are filtered and drawn on a map."
+tag: Typescript
+template: example
+demo: stations/stations-around/index.ts
+links:
+  - label: Station around query
+    href: /api-reference/core/station/query-station-around
+    icon: guide
+  - label: Clone example
+    href: https://github.com/chargetrip
+    icon: repository
+details:
+  requirements:
+    - title: Chargetrip API Key
+      description: A project id that contains the project configuration
+      href: https://account.chargetrip.com
+    - title: Mapbox API key
+      description: An app id for security and splitting up analytics
+      href: https://www.mapbox.com
+    - title: URQL
+      description: An iOS or Android bundle identifier
+      href: https://commerce.nearform.com/open-source/urql
+  howItWorks:
+    - title: Choose the distance and status
+      description: Set the distance from Berlin and whether to show available and charging stations.
+    - title: Query the stations
+      description: Call the stationAround query with a GeoJSON point and a distance in meters. The query returns the stations within that radius.
+    - title: Filter by status
+      description: Keep the stations whose status is free or busy, based on the selected filters.
+    - title: Render the stations
+      description: Place a marker for each station, using the operator name and logo, and fit the map to the search radius.
+---
+
+The stationAround query returns the charging stations within a radius of a point. In this example you see the query being made around Berlin, and how the stations are filtered and drawn on a map.
