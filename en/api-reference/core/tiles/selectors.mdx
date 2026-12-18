@@ -22,71 +22,71 @@ https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&statio
 Selectors only apply to **station features**, cluster features are unaffected and always return `count` and `expansion_zoom`.
 
 
-`count` · `integer` · <span class="text-accent">default</span>
+`count` · `number` · <span class="text-accent">default</span>
 : The count of stations within a cluster. A count of 1 indicates a Station feature, whereas a count greater than 1 indicates a Cluster feature.
 
 `id` · `string` · <span class="text-accent">default</span>
 : The unique Chargetrip identifier of the station. Only applicable to [MVT Tiles](/api-reference/core/tiles/mvt).
 
-`lng` · `float`
+`lng` · `number`
 : The longitude of the station. Only applicable to [MVT Tiles](/api-reference/core/tiles/mvt).
 
-`lat` · `float`
+`lat` · `number`
 : The latitude of the station. Only applicable to [MVT Tiles](/api-reference/core/tiles/mvt).
 
 `operator_id` · `string`
-: The unique Chargetrip identifier of the operator of the station. Not returned if the operator is unknown.
+: The unique Chargetrip identifier of the operator of the station. If the operator is unknown, JSON tiles return `null` and MVT tiles leave the field out.
 
-`station_maximum_power` · `integer`
+`station_maximum_power` · `number`
 : The station’s maximum charging power (in kW) available at the station. This value is static and always reflects the station's highest capability, regardless of connector filters.
 
-`connector_maximum_power` · `integer`
-: The maximum charging power (in kW) available from the connectors matching the `connectors[]` filter. If no filter is provided, all connectors are considered and it matches `station_maximum_power`.
+`connector_maximum_power` · `number`
+: The maximum charging power (in kW) available from the connectors that match the connector, power and energy price filters. If none of these filters is provided, all connectors are considered and it matches `station_maximum_power`.
 
 `preferred_operator` · `boolean`
 : Indicates if the operator of a station is a preferred operator. Operator preferences can be managed in [Chargetrip's dashboard](https://account.chargetrip.io/projects).
 
-`connector_minimum_energy_price` · `float` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
-: The lowest energy price among the station's connectors. Not returned if unavailable. Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+`connector_minimum_energy_price` · `number` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
+: The lowest energy price among the connectors that match the connector, EVSE status, power and energy price filters. Not returned if unavailable.
 
-`connector_maximum_energy_price` · `float` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
-: The highest energy price among the station's connectors. Not returned if unavailable. Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+`connector_maximum_energy_price` · `number` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
+: The highest energy price among the connectors that match the connector, EVSE status, power and energy price filters. Not returned if unavailable.
 
-`price_vat` · `float` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
-: The VAT applied to the price. Not returned if unavailable. Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+`price_vat` · `number` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
+: The VAT applied to the price. Not returned if unavailable.
 
 `price_valid_until` · `string` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
-: The date and time until which the price is valid. Not returned if unavailable. Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+: The date and time until which the price is valid. Not returned if unavailable.
 
 `price_original_currency` · `string` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
-: The currency the price was originally defined in, before conversion to `currency`. Not returned if unavailable. Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+: The currency the price was originally defined in, before conversion to `currency`. Not returned if unavailable.
 
-`price_conversion_rate` · `float` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
-: The rate used to convert the price from its original currency to `currency`. Not returned if unavailable. Only applicable if the Eco-Movement station database is used; otherwise, it is ignored.
+`price_conversion_rate` · `number` · [beta](tip:Beta;;This field is in beta and may change before it becomes stable.)
+: The rate used to convert the price from its original currency to `currency`. Not returned if unavailable.
 
-`evses_blocked` · `integer`
-: Number of EVSEs physically or electronically blocked. If a `connectors[]` filter is provided, it only counts blocked EVSEs that have at least one of selected connector types.
+`evses_blocked` · `number`
+: Number of connectors on EVSEs that are physically or electronically blocked. Only connectors that match the connector, power and energy price filters are counted.
 
-`evses_planned` · `integer`
-: Number of EVSEs in planned status. If a `connectors[]` filter is provided, it only counts planned EVSEs that have at least one of selected connector types.
+`evses_planned` · `number`
+: Number of connectors on EVSEs in planned status. Only connectors that match the connector, power and energy price filters are counted.
 
-`evses_available` · `integer`
-: Number of EVSEs in status available. If a `connectors[]` filter is provided, it only counts available EVSEs that have at least one of selected connector types.
+`evses_available` · `number`
+: Number of connectors on EVSEs in status available. Only connectors that match the connector, power and energy price filters are counted.
 
-`evses_charging` · `integer`
-: Number of EVSEs currently occupied. If a `connectors[]` filter is provided, it only counts charging EVSEs that have at least one of selected connector types.
+`evses_charging` · `number`
+: Number of connectors on EVSEs that are currently occupied. Only connectors that match the connector, power and energy price filters are counted.
 
-`evses_unknown` · `integer`
-: Number of EVSEs whose real-time status is currently unknown. If a `connectors[]` filter is provided, it only counts unknown EVSEs that have at least one of selected connector types.
+`evses_unknown` · `number`
+: Number of connectors on EVSEs whose real-time status is currently unknown. Only connectors that match the connector, power and energy price filters are counted.
 
-`evses_reserved` · `integer`
-: Number of EVSEs reserved for a driver. If a `connectors[]` filter is provided, it only counts reserved EVSEs that have at least one of selected connector types.
+`evses_reserved` · `number`
+: Number of connectors on EVSEs reserved for a driver. Only connectors that match the connector, power and energy price filters are counted.
 
-`evses_out_of_order` · `integer`
-: Number of EVSEs marked as out of order. If a `connectors[]` filter is provided, it only counts out of order EVSEs that have at least one of selected connector types.
+`evses_out_of_order` · `number`
+: Number of connectors on EVSEs marked as out of order. Only connectors that match the connector, power and energy price filters are counted.
 
-`evses_inoperative` · `integer`
-: Number of EVSEs temporarily inoperative. If a `connectors[]` filter is provided, it only counts inoperative EVSEs that have at least one of selected connector types.
+`evses_inoperative` · `number`
+: Number of connectors on EVSEs that are temporarily inoperative. Only connectors that match the connector, power and energy price filters are counted.
 
 ## Examples
 
@@ -168,7 +168,7 @@ https://api.chargetrip.io/v2/station/10/582/325/tile.mvt
 <details>
   <summary>Combine selectors with connector filters for real-time EVSE status</summary>
 
-  When filtering by a specific connector type (e.g., CCS / `IEC_62196_T2_COMBO`), the `connector_maximum_power` and `evses_available` counts reflect only EVSEs matching that connector filter.
+  When filtering by a specific connector type (e.g., `IEC_62196_T2_COMBO`), `connector_maximum_power` and `evses_available` reflect only the connectors matching that connector filter.
 
 ```bash Example request {{ mark: [2,3,4] }}
 https://api.chargetrip.io/v2/station/10/582/325/tile.json
