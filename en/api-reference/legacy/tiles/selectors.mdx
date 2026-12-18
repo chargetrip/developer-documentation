@@ -1,0 +1,67 @@
+---
+title: Legacy tile selectors
+heading: Selectors
+description: "Select which station and cluster properties the legacy MVT and JSON tile services return, to reduce payload size and improve response times."
+tag: Rest
+---
+
+To optimize response times and size, use the selector query parameters to specify which properties the legacy tile services return. By selecting only the necessary properties, you reduce the amount of data requested and improve your application's performance. New integrations should use the [tile selectors](/api-reference/core/tiles/selectors) instead.
+
+## Implementation
+
+Append the `stationProperties[]` or `clusterProperties[]` query parameter to your tile request URL. Repeat the parameter for each property you want to include:
+
+```bash Tile / Selectors / Example
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}?stationProperties[]={property1}&clusterProperties[]={property2}
+```
+
+> [!TIP] Default behavior
+> All properties are returned if no specific properties are requested. If you only set `stationProperties`, the API returns the specified properties for stations and all properties for clusters. Similarly, if you only set `clusterProperties`, the API returns the specified properties for clusters and all properties for stations. To omit properties entirely, use `stationProperties[]=` or `clusterProperties[]=`.
+
+## Query parameters
+
+`stationProperties` · `string` · [Show example url](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?stationProperties[]=count&stationProperties[]=operator_id&stationProperties[]=speed)
+: Selects which properties are returned for stations. Accepts an array of property names, as listed in the response section of the [MVT](/api-reference/legacy/tiles/mvt#response) or [JSON](/api-reference/legacy/tiles/json#response) docs.
+
+`clusterProperties` · `string` · [Show example url](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?clusterProperties[]=count&clusterProperties[]=expansion_zoom)
+: Selects which properties are returned for clusters. Accepts an array of property names, as listed in the response section of the [MVT](/api-reference/legacy/tiles/mvt#response) or [JSON](/api-reference/legacy/tiles/json#response) docs.
+
+## Examples
+
+<details>
+  <summary>Select station properties</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?stationProperties[]=count
+  &stationProperties[]=operator_id
+  &stationProperties[]=speed
+```
+
+```json Example response
+{
+  "count": 1,
+  "operator_id": "66d770497126c8eb1a036040",
+  "speed": "fast"
+}
+```
+
+</details>
+
+<details>
+  <summary>Select cluster properties</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?clusterProperties[]=count
+  &clusterProperties[]=expansion_zoom
+```
+
+```json Example response
+{
+  "count": 10,
+  "expansion_zoom": 12
+}
+```
+
+</details>

@@ -1,0 +1,35 @@
+---
+title: Nombre de stations hérité
+heading: Nombre
+description: "Obtenez le nombre de stations de recharge affichées sur la carte depuis le endpoint de comptage des stations hérité. Les nouvelles intégrations doivent utiliser le endpoint de comptage."
+tag: Rest
+---
+
+Le endpoint de comptage des stations hérité renvoie le nombre de stations affichées sur la carte. Les nouvelles intégrations doivent utiliser à la place le [endpoint de comptage](/api-reference/core/tiles/count).
+
+## Configuration
+Pour récupérer le nombre de stations, envoyez une requête `GET` à l'URL suivante :
+
+```bash Count / Base URL
+https://api.chargetrip.io/station/count.json
+```
+
+### Filtrage
+Appliquez au endpoint de comptage les mêmes filtres qu'à vos requêtes de tuiles, afin que le nombre corresponde aux stations affichées. Consultez la [documentation des filtres](/api-reference/legacy/tiles/filters) pour plus d'informations.
+
+```bash Count / Filter / Example
+https://api.chargetrip.io/station/count.json?powers[]=22&powers[]=43&connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO&amenities[]=restaurant&availableOnly=true
+```
+
+## Réponse
+
+Le endpoint renvoie un objet JSON contenant le nombre de stations correspondantes :
+
+`count` · `integer`
+: Nombre de stations de recharge correspondant aux filtres de la requête.
+
+```json Example response
+{
+  "count": 158
+}
+```

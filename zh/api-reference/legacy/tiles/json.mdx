@@ -1,0 +1,66 @@
+---
+title: 旧版 JSON 瓦片服务
+heading: JSON
+description: "通过旧版 JSON 瓦片服务以类 GeoJSON 格式获取与充电站相关的地理数据。新的集成应使用 JSON 瓦片服务。"
+tag: Rest
+---
+
+旧版 JSON 瓦片服务以基于瓦片的格式提供与充电站相关的地理数据访问。对于每个请求的瓦片，API 返回类 GeoJSON 格式的响应。每个要素代表单个充电站或充电站聚合点，具体取决于缩放级别和该区域的充电站密度。新的集成应改用 [JSON 瓦片服务](/api-reference/core/tiles/json)。
+
+> [!WARNING] 坐标顺序
+> 坐标以 `[latitude, longitude]` 格式返回，而不是 GeoJSON 中使用的标准 `[longitude, latitude]` 格式。
+
+## 设置
+
+要以 JSON 格式访问充电站数据，请向以下端点发送请求：
+
+```bash Tile / JSON / Base URL
+https://api.chargetrip.io/station/tile.json/{z}/{x}/{y}
+```
+
+JSON URL 使用以下路径参数：
+
+- `z`：瓦片的缩放级别。决定地图的比例以及返回数据的详细程度。
+- `x`：瓦片在网格中的 x 坐标。
+- `y`：瓦片在网格中的 y 坐标。
+
+大多数地图提供商都内置了将纬度和经度转换为像素坐标的方法。要手动将纬度和经度坐标转换为 x 和 y，请使用<a href="https://en.wikipedia.org/wiki/Web_Mercator_projection" target="_blank" rel="noopener noreferrer">Web 墨卡托投影</a>。
+
+### 筛选
+必须使用筛选才能显示充电站。更多信息请参阅[筛选文档](/api-reference/legacy/tiles/filters)。
+
+### 选择器
+使用 `stationProperties[]` 和 `clusterProperties[]` 查询参数选择 API 返回的属性，以优化响应时间和大小。否则将返回所有属性。更多信息请参阅[选择器文档](/api-reference/legacy/tiles/selectors)。
+
+## 响应
+
+每个要素代表单个充电站（`count: 1`）或充电站聚合点（`count > 1`）。JSON API 返回的所有要素都具有以下属性：
+
+`id` · `string`
+: 充电站的标识符。对于聚合点，此属性表示聚合点内的第一个充电站。
+
+`count` · `number`
+: 聚合点内的充电站数量。数量为 1 表示充电站，数量大于 1 则表示聚合点。
+
+`speed` · `enum`
+: 充电站或聚合点的功率。慢速充电站低于 43 kW，快速充电站介于 43 kW（含）和 150 kW 之间，超快速充电站等于或高于 150 kW。对于聚合点，此属性表示聚合点内的第一个充电站。
+: `slow`, `fast`, `turbo`
+
+`status` · `enum`
+: 充电站或聚合点的可用状态。对于聚合点，此属性表示聚合点内的第一个充电站。
+: `free`, `busy`, `unknown`, `error`
+
+`expansion_zoom` · `number`
+: 聚合点拆分为多个更小的聚合点或充电站时的缩放级别。
+
+`operator_id` · `string` · `null`
+: 充电站运营商的标识符。如果该充电站没有运营商数据，则为 `null`。对于聚合点，此属性表示聚合点内的第一个充电站。
+
+`preferred_operator` · `boolean`
+: 表示充电站的运营商是否被标记为首选运营商。可以在 Dashboard 中按项目管理首选运营商。对于聚合点，此属性表示聚合点内的第一个充电站。
+
+`expansionZoom` · `number` · [deprecated](tip:Deprecated;;请改用 expansion_zoom。)
+: 已弃用，请改用 `expansion_zoom`。
+
+`preferredOperator` · `boolean` · [deprecated](tip:Deprecated;;请改用 preferred_operator。)
+: 已弃用，请改用 `preferred_operator`。

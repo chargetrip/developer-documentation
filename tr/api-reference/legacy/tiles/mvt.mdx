@@ -1,0 +1,69 @@
+---
+title: Eski MVT karo servisi
+heading: MVT
+description: "Eski karo servisiyle, istasyonla ilgili coğrafi verilere Mapbox Vector Tiles (MVT) olarak erişin. Yeni entegrasyonlar MVT karo servisini kullanmalıdır."
+tag: Rest
+---
+
+Eski MVT (Mapbox Vector Tile) servisi, istasyonlarla ilgili coğrafi verilere karo tabanlı bir formatta erişim sağlar. API, istenen her karo için bir özellik koleksiyonu içeren bir istasyon katmanı döndürür. Yakınlaştırma seviyesine ve bölgedeki istasyon yoğunluğuna bağlı olarak her özellik ya tek bir istasyonu ya da bir istasyon kümesini temsil eder. Yeni entegrasyonlar bunun yerine [MVT karo servisini](/api-reference/core/tiles/mvt) kullanmalıdır.
+
+## Kurulum
+
+İstasyon verilerine MVT formatında erişmek için aşağıdaki uç noktaya bir istek gönderin:
+
+```bash Tile / MVT / Base URL
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}
+```
+
+MVT URL'si aşağıdaki yol parametrelerini kullanır:
+
+- `z`: Karonun yakınlaştırma seviyesi. Haritanın ölçeğini ve döndürülen verilerin ayrıntı düzeyini belirler.
+- `x`: Karonun ızgaradaki x koordinatı.
+- `y`: Karonun ızgaradaki y koordinatı.
+
+Çoğu harita sağlayıcısı, enlem ve boylamı piksel koordinatlarına dönüştürmek için yerleşik yöntemlere sahiptir. Enlem ve boylam koordinatlarını x ve y'ye elle dönüştürmek için <a href="https://en.wikipedia.org/wiki/Web_Mercator_projection" target="_blank" rel="noopener noreferrer">Web Mercator Projeksiyonu</a> kullanın.
+
+### Filtreleme
+İstasyonları görüntülemek için filtreler zorunludur. Daha fazla bilgi için [filtreler belgelerine](/api-reference/legacy/tiles/filters) bakın.
+
+### Seçiciler
+API'nin döndürdüğü özellikleri seçmek, yanıt sürelerini ve boyutunu optimize etmek için `stationProperties[]` ve `clusterProperties[]` sorgu parametrelerini kullanın. Aksi halde tüm özellikler döndürülür. Daha fazla bilgi için [seçiciler belgelerine](/api-reference/legacy/tiles/selectors) bakın.
+
+## Yanıt
+
+Her özellik ya tek bir istasyonu (`count: 1`) ya da bir istasyon kümesini (`count > 1`) temsil eder. MVT API'sinin döndürdüğü tüm özellikler aşağıdaki niteliklere sahiptir:
+
+`id` · `string`
+: İstasyonun tanımlayıcısı. Kümelerde bu nitelik, kümedeki ilk istasyonu temsil eder.
+
+`lat` · `number`
+: İstasyonun veya kümenin enlemi. Kümelerde bu nitelik, kümedeki ilk istasyonu temsil eder.
+
+`lng` · `number`
+: İstasyonun veya kümenin boylamı. Kümelerde bu nitelik, kümedeki ilk istasyonu temsil eder.
+
+`count` · `number`
+: Bir kümedeki istasyon sayısı. 1 değeri bir istasyonu, 1'den büyük bir değer ise bir kümeyi gösterir.
+
+`speed` · `enum`
+: Bir istasyonun gücü. Yavaş istasyonlar 43 kW'ın altında, hızlı istasyonlar 43 kW (dahil) ile 150 kW arasında, turbo istasyonlar ise 150 kW veya üzerindedir. Kümelerde bu nitelik, kümedeki ilk istasyonu temsil eder.
+: `slow`, `fast`, `turbo`
+
+`status` · `enum`
+: Bir istasyonun veya kümenin kullanılabilirlik durumu. Kümelerde bu nitelik, kümedeki ilk istasyonu temsil eder.
+: `free`, `busy`, `unknown`, `error`
+
+`expansion_zoom` · `number`
+: Bir kümenin birden fazla küçük kümeye veya istasyona ayrıldığı yakınlaştırma seviyesi.
+
+`operator_id` · `string` · <span class="text-accent">isteğe bağlı</span>
+: İstasyonun operatörünün tanımlayıcısı. İstasyon için operatör verileri mevcut değilse döndürülmez. Kümelerde bu nitelik, kümedeki ilk istasyonu temsil eder.
+
+`preferred_operator` · `boolean`
+: Bir istasyonun operatörünün tercih edilen operatör olarak işaretlenip işaretlenmediğini belirtir. Tercih edilen operatörler, panoda proje düzeyinde yönetilebilir. Kümelerde bu nitelik, kümedeki ilk istasyonu temsil eder.
+
+`expansionZoom` · `number` · [deprecated](tip:Deprecated;;Bunun yerine expansion_zoom kullanın.)
+: `expansion_zoom` lehine kullanım dışı bırakılmıştır.
+
+`preferredOperator` · `boolean` · [deprecated](tip:Deprecated;;Bunun yerine preferred_operator kullanın.)
+: `preferred_operator` lehine kullanım dışı bırakılmıştır.

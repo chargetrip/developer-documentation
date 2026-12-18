@@ -1,0 +1,35 @@
+---
+title: Legacy station count
+heading: Count
+description: "Get the number of charging stations displayed on the map from the legacy station count endpoint. New integrations should use the count endpoint."
+tag: Rest
+---
+
+The legacy station count endpoint returns the number of stations displayed on the map. New integrations should use the [count endpoint](/api-reference/core/tiles/count) instead.
+
+## Setup
+To retrieve the station count, make a `GET` request to the following URL:
+
+```bash Count / Base URL
+https://api.chargetrip.io/station/count.json
+```
+
+### Filtering
+Apply the same filters to the count endpoint as to your tile requests, so the count matches the stations displayed. See the [filters documentation](/api-reference/legacy/tiles/filters) for more information.
+
+```bash Count / Filter / Example
+https://api.chargetrip.io/station/count.json?powers[]=22&powers[]=43&connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO&amenities[]=restaurant&availableOnly=true
+```
+
+## Response
+
+The endpoint returns a JSON object containing the number of matching stations:
+
+`count` · `integer`
+: Number of charging stations matching the request filters.
+
+```json Example response
+{
+  "count": 158
+}
+```

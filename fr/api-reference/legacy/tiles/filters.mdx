@@ -1,0 +1,66 @@
+---
+title: Filtres de tuiles hérités
+heading: Filtres
+description: "Filtrez les stations de recharge renvoyées par les endpoints MVT, JSON et de comptage hérités du service de tuiles."
+tag: Rest
+---
+
+Pour afficher des stations sur une carte, ajoutez un ensemble de filtres à la requête de tuile. Les filtres sont envoyés sous forme de paramètres de requête ajoutés après `?`. Les nouvelles intégrations doivent utiliser à la place les [filtres de tuiles](/api-reference/core/tiles/filters).
+
+> [!WARNING] Filtres obligatoires
+> Le service de tuiles renvoie des résultats uniquement lorsqu'une combinaison de puissances et de connecteurs est appliquée. Il ne renvoie également aucun résultat lorsque `powerGroups` est combiné avec `powers=all`. En revanche, `powerGroups` peut être combiné avec des puissances individuelles, comme indiqué sous `powerGroups`.
+
+## Mise en œuvre
+
+Les paramètres de filtre peuvent être ajoutés sous forme de chaînes de requête à n'importe quel endpoint du service de tuiles hérité ([MVT](/api-reference/legacy/tiles/mvt), [JSON](/api-reference/legacy/tiles/json) ou [comptage](/api-reference/legacy/tiles/count)).
+
+```bash Tile / Filter / Example
+https://api.chargetrip.io/station/tile.mvt/10/516/352?{filter_1}&{filter_2}&{filter_n}
+```
+
+## Paramètres de requête
+
+`powers` · `number` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?powers[]=22&powers[]=43&powers[]=50)
+: Configure les puissances de recharge incluses dans les tuiles. Accepte `all` ou un tableau de valeurs en kW, par exemple `?powers=all` ou `?powers[]=22&powers[]=43&powers[]=50`.
+
+`powerGroups` · `enum` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?powerGroups[]=fast&powers[]=22)
+: Configure les groupes de vitesse de recharge inclus dans les tuiles. Les groupes de puissance peuvent être combinés avec des puissances individuelles, par exemple `?powerGroups[]=fast&powers[]=22`.
+: `slow`, `fast`, `turbo`
+
+`connectors` · `enum` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO)
+: Configure les standards de connecteurs inclus dans les tuiles. Accepte un tableau de `OCPIConnectorTypes`.
+: `CHADEMO`, `DOMESTIC_A`, `DOMESTIC_B`, `DOMESTIC_C`, `DOMESTIC_D`, `DOMESTIC_E`, `DOMESTIC_F`, `DOMESTIC_G`, `DOMESTIC_H`, `DOMESTIC_I`, `DOMESTIC_J`, `DOMESTIC_K`,
+`DOMESTIC_L`, `DOMESTIC_M`, `DOMESTIC_N`, `DOMESTIC_O`, `IEC_60309_2_single_16`, `IEC_60309_2_three_16`, `IEC_60309_2_three_32`, `IEC_60309_2_three_64`, `IEC_62196_T1`,
+`IEC_62196_T1_COMBO`, `IEC_62196_T2`, `IEC_62196_T2_COMBO`, `IEC_62196_T3A`, `IEC_62196_T3C`, `PANTOGRAPH_BOTTOM_UP`, `PANTOGRAPH_TOP_DOWN`, `TESLA_R`, `TESLA_S`, `GB_T`,
+`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`
+
+`amenities` · `enum` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?amenities[]=hotel)
+: Configure les équipements qui doivent être présents à proximité ou au niveau des stations de recharge. Accepte un tableau de chaînes.
+: `hotel`, `shopping`, `bathroom`, `supermarket`, `playground`, `pharmacy`, `museum`, `coffee`, `park`, `restaurant`
+
+`availableOnly` · `boolean` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?availableOnly=true)
+: Indique si seules les stations disponibles sont incluses dans les tuiles. La valeur par défaut est `false`.
+: `true`, `false`
+
+`preferredOperator` · `boolean` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?preferredOperator=true)
+: Indique si seuls les opérateurs préférés sont inclus dans les tuiles. Les opérateurs préférés peuvent être définis dans les paramètres avancés du projet, dans le tableau de bord. La valeur par défaut est `false`.
+: `true`, `false`
+
+`excludedOperator` · `boolean` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?excludedOperator=true)
+: Empêche l'affichage des opérateurs exclus dans les tuiles. Les opérateurs exclus peuvent être définis dans les paramètres avancés du projet, dans le tableau de bord. La valeur par défaut est `false`.
+: `true`, `false`
+
+`publicOnly` · `boolean` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?publicOnly=true)
+: Indique si seules les stations publiques sont incluses dans les tuiles. La valeur par défaut est `false`. Applicable uniquement si la base de données de stations Eco-Movement est utilisée ; sinon, il est ignoré.
+: `true`, `false`
+
+`operatorIds` · `string` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?operatorIds[]=631834841e604d2273ffb2b5&operatorIds[]=64e6979d49ed0ae2316ec052)
+: Configure les opérateurs inclus dans les tuiles. Accepte un tableau d'ID d'opérateurs.
+
+`vehicleTypes` · `enum` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?vehicleTypes[]=VAN&vehicleTypes[]=RIGID)
+: Configure les types de véhicules OCPI inclus dans les tuiles. Ce paramètre sera étendu pour prendre en charge tous les types de véhicules OCPI. Applicable uniquement si la base de données de stations Eco-Movement est utilisée ; sinon, il est ignoré.
+: `VAN`, `RIGID`, `TRUCK_WITH_TRAILER`
+
+`dedicatedTruckStationsOnly` · `boolean` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?dedicatedTruckStationsOnly=true)
+: Indique si seules les stations construites principalement pour les véhicules lourds, comme les camions, sont incluses dans les tuiles. La valeur par défaut est `false`. Applicable uniquement si la base de données de stations Eco-Movement est utilisée ; sinon, il est ignoré.
+: `true`, `false`

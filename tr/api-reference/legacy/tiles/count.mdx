@@ -1,0 +1,35 @@
+---
+title: Eski istasyon sayısı
+heading: Sayı
+description: "Eski istasyon sayısı uç noktasından haritada görüntülenen şarj istasyonlarının sayısını alın. Yeni entegrasyonlar sayı uç noktasını kullanmalıdır."
+tag: Rest
+---
+
+Eski istasyon sayısı uç noktası, haritada görüntülenen istasyonların sayısını döndürür. Yeni entegrasyonlar bunun yerine [sayı uç noktasını](/api-reference/core/tiles/count) kullanmalıdır.
+
+## Kurulum
+İstasyon sayısını almak için aşağıdaki URL'ye bir `GET` isteği yapın:
+
+```bash Count / Base URL
+https://api.chargetrip.io/station/count.json
+```
+
+### Filtreleme
+Sayının görüntülenen istasyonlarla eşleşmesi için sayı uç noktasına karo isteklerinizdekiyle aynı filtreleri uygulayın. Daha fazla bilgi için [filtreler belgelerine](/api-reference/legacy/tiles/filters) bakın.
+
+```bash Count / Filter / Example
+https://api.chargetrip.io/station/count.json?powers[]=22&powers[]=43&connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO&amenities[]=restaurant&availableOnly=true
+```
+
+## Yanıt
+
+Uç nokta, eşleşen istasyonların sayısını içeren bir JSON nesnesi döndürür:
+
+`count` · `integer`
+: İstek filtreleriyle eşleşen şarj istasyonlarının sayısı.
+
+```json Example response
+{
+  "count": 158
+}
+```

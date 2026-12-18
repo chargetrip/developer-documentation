@@ -1,0 +1,69 @@
+---
+title: Service de tuiles MVT hérité
+heading: MVT
+description: "Accédez aux données géographiques des stations sous forme de Mapbox Vector Tiles (MVT) avec le service de tuiles hérité. Les nouvelles intégrations doivent utiliser le service de tuiles MVT."
+tag: Rest
+---
+
+Le service MVT (Mapbox Vector Tile) hérité donne accès aux données géographiques liées aux stations dans un format basé sur des tuiles. Pour chaque tuile demandée, l'API renvoie une couche de stations contenant une collection d'entités. Chaque entité représente soit une station individuelle, soit un regroupement de stations, selon le niveau de zoom et la densité des stations dans la zone. Les nouvelles intégrations doivent utiliser à la place le [service de tuiles MVT](/api-reference/core/tiles/mvt).
+
+## Configuration
+
+Pour accéder aux données des stations au format MVT, envoyez une requête au endpoint suivant :
+
+```bash Tile / MVT / Base URL
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}
+```
+
+L'URL MVT utilise les paramètres de chemin suivants :
+
+- `z` : le niveau de zoom de la tuile. Détermine l'échelle de la carte et le niveau de détail des données renvoyées.
+- `x` : la coordonnée x de la tuile dans la grille.
+- `y` : la coordonnée y de la tuile dans la grille.
+
+La plupart des fournisseurs de cartes disposent de méthodes intégrées pour convertir la latitude et la longitude en coordonnées en pixels. Pour convertir manuellement les coordonnées de latitude et de longitude en x et y, utilisez la <a href="https://en.wikipedia.org/wiki/Web_Mercator_projection" target="_blank" rel="noopener noreferrer">projection Web Mercator</a>.
+
+### Filtrage
+Les filtres sont obligatoires pour afficher les stations. Consultez la [documentation des filtres](/api-reference/legacy/tiles/filters) pour plus d'informations.
+
+### Sélecteurs
+Utilisez les paramètres de requête `stationProperties[]` et `clusterProperties[]` pour sélectionner les propriétés renvoyées par l'API et optimiser les temps de réponse et la taille des réponses. Sinon, toutes les propriétés sont renvoyées. Consultez la [documentation des sélecteurs](/api-reference/legacy/tiles/selectors) pour plus d'informations.
+
+## Réponse
+
+Chaque entité représente soit une station individuelle (`count: 1`), soit un regroupement de stations (`count > 1`). Toutes les entités renvoyées par l'API MVT ont les propriétés suivantes :
+
+`id` · `string`
+: L'identifiant de la station. Pour les regroupements, cette propriété représente la première station du regroupement.
+
+`lat` · `number`
+: La latitude de la station ou du regroupement. Pour les regroupements, cette propriété représente la première station du regroupement.
+
+`lng` · `number`
+: La longitude de la station ou du regroupement. Pour les regroupements, cette propriété représente la première station du regroupement.
+
+`count` · `number`
+: Le nombre de stations dans un regroupement. Un nombre de 1 indique une station, un nombre supérieur à 1 indique un regroupement.
+
+`speed` · `enum`
+: La puissance d'une station. Les stations lentes sont inférieures à 43 kW, les rapides sont comprises entre 43 kW (inclus) et 150 kW, et les turbo sont égales ou supérieures à 150 kW. Pour les regroupements, cette propriété représente la première station du regroupement.
+: `slow`, `fast`, `turbo`
+
+`status` · `enum`
+: Le statut de disponibilité d'une station ou d'un regroupement. Pour les regroupements, cette propriété représente la première station du regroupement.
+: `free`, `busy`, `unknown`, `error`
+
+`expansion_zoom` · `number`
+: Le niveau de zoom auquel un regroupement se divise en plusieurs regroupements plus petits ou en stations.
+
+`operator_id` · `string` · <span class="text-accent">facultatif</span>
+: L'identifiant de l'opérateur de la station. Non renvoyé si les données de l'opérateur ne sont pas disponibles pour la station. Pour les regroupements, cette propriété représente la première station du regroupement.
+
+`preferred_operator` · `boolean`
+: Indique si l'opérateur d'une station est marqué comme opérateur préféré. Les opérateurs préférés peuvent être gérés au niveau du projet dans le tableau de bord. Pour les regroupements, cette propriété représente la première station du regroupement.
+
+`expansionZoom` · `number` · [obsolète](tip:Obsolète;;Utilisez expansion_zoom à la place.)
+: Obsolète au profit de `expansion_zoom`.
+
+`preferredOperator` · `boolean` · [obsolète](tip:Obsolète;;Utilisez preferred_operator à la place.)
+: Obsolète au profit de `preferred_operator`.

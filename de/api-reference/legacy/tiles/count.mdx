@@ -1,0 +1,35 @@
+---
+title: Legacy-Stationsanzahl
+heading: Anzahl
+description: "Rufen Sie über den Legacy-Endpunkt für die Stationsanzahl die Zahl der auf der Karte angezeigten Ladestationen ab. Neue Integrationen sollten den Endpunkt für die Anzahl verwenden."
+tag: Rest
+---
+
+Der Legacy-Endpunkt für die Stationsanzahl gibt die Zahl der auf der Karte angezeigten Stationen zurück. Neue Integrationen sollten stattdessen den [Endpunkt für die Anzahl](/api-reference/core/tiles/count) verwenden.
+
+## Einrichtung
+Um die Stationsanzahl abzurufen, senden Sie eine `GET`-Anfrage an die folgende URL:
+
+```bash Count / Base URL
+https://api.chargetrip.io/station/count.json
+```
+
+### Filtern
+Wenden Sie auf den Endpunkt für die Anzahl dieselben Filter an wie auf Ihre Kachelanfragen, damit die Anzahl den angezeigten Stationen entspricht. Weitere Informationen finden Sie in der [Dokumentation zu Filtern](/api-reference/legacy/tiles/filters).
+
+```bash Count / Filter / Example
+https://api.chargetrip.io/station/count.json?powers[]=22&powers[]=43&connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO&amenities[]=restaurant&availableOnly=true
+```
+
+## Antwort
+
+Der Endpunkt gibt ein JSON-Objekt mit der Anzahl der passenden Stationen zurück:
+
+`count` · `integer`
+: Anzahl der Ladestationen, die den Filtern der Anfrage entsprechen.
+
+```json Example response
+{
+  "count": 158
+}
+```

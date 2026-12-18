@@ -1,0 +1,67 @@
+---
+title: Legacy-Kachelselektoren
+heading: Selektoren
+description: "Wählen Sie aus, welche Stations- und Clustereigenschaften die Legacy-MVT- und JSON-Tile-Services zurückgeben, um die Nutzdaten zu verkleinern und die Antwortzeiten zu verbessern."
+tag: Rest
+---
+
+Um Antwortzeiten und Größe zu optimieren, legen Sie mit den Selektor-Query-Parametern fest, welche Eigenschaften die Legacy-Tile-Services zurückgeben. Wenn Sie nur die benötigten Eigenschaften auswählen, verringern Sie die angeforderte Datenmenge und verbessern die Leistung Ihrer Anwendung. Neue Integrationen sollten stattdessen die [Kachelselektoren](/api-reference/core/tiles/selectors) verwenden.
+
+## Implementierung
+
+Hängen Sie den Query-Parameter `stationProperties[]` oder `clusterProperties[]` an die URL Ihrer Kachelanfrage an. Wiederholen Sie den Parameter für jede Eigenschaft, die Sie aufnehmen möchten:
+
+```bash Tile / Selectors / Example
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}?stationProperties[]={property1}&clusterProperties[]={property2}
+```
+
+> [!TIP] Standardverhalten
+> Werden keine bestimmten Eigenschaften angefordert, werden alle Eigenschaften zurückgegeben. Wenn Sie nur `stationProperties` setzen, gibt die API für Stationen die angegebenen Eigenschaften und für Cluster alle Eigenschaften zurück. Entsprechend gibt die API, wenn Sie nur `clusterProperties` setzen, für Cluster die angegebenen Eigenschaften und für Stationen alle Eigenschaften zurück. Um Eigenschaften vollständig wegzulassen, verwenden Sie `stationProperties[]=` oder `clusterProperties[]=`.
+
+## Query-Parameter
+
+`stationProperties` · `string` · [Show example url](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?stationProperties[]=count&stationProperties[]=operator_id&stationProperties[]=speed)
+: Legt fest, welche Eigenschaften für Stationen zurückgegeben werden. Akzeptiert ein Array von Eigenschaftsnamen, wie sie im Abschnitt zur Antwort der [MVT](/api-reference/legacy/tiles/mvt#antwort)- oder [JSON](/api-reference/legacy/tiles/json#antwort)-Dokumentation aufgeführt sind.
+
+`clusterProperties` · `string` · [Show example url](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?clusterProperties[]=count&clusterProperties[]=expansion_zoom)
+: Legt fest, welche Eigenschaften für Cluster zurückgegeben werden. Akzeptiert ein Array von Eigenschaftsnamen, wie sie im Abschnitt zur Antwort der [MVT](/api-reference/legacy/tiles/mvt#antwort)- oder [JSON](/api-reference/legacy/tiles/json#antwort)-Dokumentation aufgeführt sind.
+
+## Beispiele
+
+<details>
+  <summary>Stationseigenschaften auswählen</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?stationProperties[]=count
+  &stationProperties[]=operator_id
+  &stationProperties[]=speed
+```
+
+```json Example response
+{
+  "count": 1,
+  "operator_id": "66d770497126c8eb1a036040",
+  "speed": "fast"
+}
+```
+
+</details>
+
+<details>
+  <summary>Clustereigenschaften auswählen</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?clusterProperties[]=count
+  &clusterProperties[]=expansion_zoom
+```
+
+```json Example response
+{
+  "count": 10,
+  "expansion_zoom": 12
+}
+```
+
+</details>

@@ -1,0 +1,67 @@
+---
+title: Sélecteurs de tuiles hérités
+heading: Sélecteurs
+description: "Sélectionnez les propriétés de station et de regroupement renvoyées par les services de tuiles MVT et JSON hérités, pour réduire la taille des charges utiles et améliorer les temps de réponse."
+tag: Rest
+---
+
+Pour optimiser les temps de réponse et la taille des réponses, utilisez les paramètres de requête de sélection afin d'indiquer les propriétés renvoyées par les services de tuiles hérités. En sélectionnant uniquement les propriétés nécessaires, vous réduisez la quantité de données demandées et améliorez les performances de votre application. Les nouvelles intégrations doivent utiliser à la place les [sélecteurs de tuiles](/api-reference/core/tiles/selectors).
+
+## Mise en œuvre
+
+Ajoutez le paramètre de requête `stationProperties[]` ou `clusterProperties[]` à l'URL de votre requête de tuile. Répétez le paramètre pour chaque propriété que vous souhaitez inclure :
+
+```bash Tile / Selectors / Example
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}?stationProperties[]={property1}&clusterProperties[]={property2}
+```
+
+> [!TIP] Comportement par défaut
+> Toutes les propriétés sont renvoyées si aucune propriété spécifique n'est demandée. Si vous définissez uniquement `stationProperties`, l'API renvoie les propriétés indiquées pour les stations et toutes les propriétés pour les regroupements. De même, si vous définissez uniquement `clusterProperties`, l'API renvoie les propriétés indiquées pour les regroupements et toutes les propriétés pour les stations. Pour omettre entièrement les propriétés, utilisez `stationProperties[]=` ou `clusterProperties[]=`.
+
+## Paramètres de requête
+
+`stationProperties` · `string` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?stationProperties[]=count&stationProperties[]=operator_id&stationProperties[]=speed)
+: Sélectionne les propriétés renvoyées pour les stations. Accepte un tableau de noms de propriétés, tels qu'ils sont listés dans la section de réponse de la documentation [MVT](/api-reference/legacy/tiles/mvt#réponse) ou [JSON](/api-reference/legacy/tiles/json#réponse).
+
+`clusterProperties` · `string` · [Afficher un exemple d'URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?clusterProperties[]=count&clusterProperties[]=expansion_zoom)
+: Sélectionne les propriétés renvoyées pour les regroupements. Accepte un tableau de noms de propriétés, tels qu'ils sont listés dans la section de réponse de la documentation [MVT](/api-reference/legacy/tiles/mvt#réponse) ou [JSON](/api-reference/legacy/tiles/json#réponse).
+
+## Exemples
+
+<details>
+  <summary>Sélectionner des propriétés de station</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?stationProperties[]=count
+  &stationProperties[]=operator_id
+  &stationProperties[]=speed
+```
+
+```json Example response
+{
+  "count": 1,
+  "operator_id": "66d770497126c8eb1a036040",
+  "speed": "fast"
+}
+```
+
+</details>
+
+<details>
+  <summary>Sélectionner des propriétés de regroupement</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?clusterProperties[]=count
+  &clusterProperties[]=expansion_zoom
+```
+
+```json Example response
+{
+  "count": 10,
+  "expansion_zoom": 12
+}
+```
+
+</details>

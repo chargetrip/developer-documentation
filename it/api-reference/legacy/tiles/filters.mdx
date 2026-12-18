@@ -1,0 +1,66 @@
+---
+title: Filtri dei tile legacy
+heading: Filtri
+description: "Filtra le stazioni di ricarica restituite dagli endpoint MVT, JSON e count legacy del servizio di tile."
+tag: Rest
+---
+
+Per visualizzare le stazioni su una mappa, aggiungi un insieme di filtri alla richiesta del tile. I filtri vengono inviati come parametri di query aggiunti dopo `?`. Le nuove integrazioni dovrebbero invece usare i [filtri dei tile](/api-reference/core/tiles/filters).
+
+> [!WARNING] Filtri obbligatori
+> Il servizio di tile restituisce risultati solo quando viene applicata una combinazione di potenze e connettori. Non restituisce risultati nemmeno quando `powerGroups` viene combinato con `powers=all`. Tuttavia, `powerGroups` può essere combinato con singole potenze, come mostrato in `powerGroups`.
+
+## Implementazione
+
+I parametri di filtro possono essere aggiunti come stringhe di query a qualsiasi endpoint del servizio di tile legacy ([MVT](/api-reference/legacy/tiles/mvt), [JSON](/api-reference/legacy/tiles/json) o [count](/api-reference/legacy/tiles/count)).
+
+```bash Tile / Filter / Example
+https://api.chargetrip.io/station/tile.mvt/10/516/352?{filter_1}&{filter_2}&{filter_n}
+```
+
+## Parametri di query
+
+`powers` · `number` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?powers[]=22&powers[]=43&powers[]=50)
+: Configura le potenze di ricarica incluse nei tile. Accetta `all` o un array di valori in kW, ad esempio `?powers=all` o `?powers[]=22&powers[]=43&powers[]=50`.
+
+`powerGroups` · `enum` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?powerGroups[]=fast&powers[]=22)
+: Configura i gruppi di velocità di ricarica inclusi nei tile. I gruppi di potenza possono essere combinati con singole potenze, ad esempio `?powerGroups[]=fast&powers[]=22`.
+: `slow`, `fast`, `turbo`
+
+`connectors` · `enum` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO)
+: Configura gli standard di connettore inclusi nei tile. Accetta un array di `OCPIConnectorTypes`.
+: `CHADEMO`, `DOMESTIC_A`, `DOMESTIC_B`, `DOMESTIC_C`, `DOMESTIC_D`, `DOMESTIC_E`, `DOMESTIC_F`, `DOMESTIC_G`, `DOMESTIC_H`, `DOMESTIC_I`, `DOMESTIC_J`, `DOMESTIC_K`,
+`DOMESTIC_L`, `DOMESTIC_M`, `DOMESTIC_N`, `DOMESTIC_O`, `IEC_60309_2_single_16`, `IEC_60309_2_three_16`, `IEC_60309_2_three_32`, `IEC_60309_2_three_64`, `IEC_62196_T1`,
+`IEC_62196_T1_COMBO`, `IEC_62196_T2`, `IEC_62196_T2_COMBO`, `IEC_62196_T3A`, `IEC_62196_T3C`, `PANTOGRAPH_BOTTOM_UP`, `PANTOGRAPH_TOP_DOWN`, `TESLA_R`, `TESLA_S`, `GB_T`,
+`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`
+
+`amenities` · `enum` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?amenities[]=hotel)
+: Configura i servizi che devono essere presenti presso o vicino alle stazioni di ricarica. Accetta un array di stringhe.
+: `hotel`, `shopping`, `bathroom`, `supermarket`, `playground`, `pharmacy`, `museum`, `coffee`, `park`, `restaurant`
+
+`availableOnly` · `boolean` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?availableOnly=true)
+: Configura se includere nei tile solo le stazioni disponibili. Il valore predefinito è `false`.
+: `true`, `false`
+
+`preferredOperator` · `boolean` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?preferredOperator=true)
+: Configura se includere nei tile solo i gestori preferiti. I gestori preferiti possono essere impostati nelle impostazioni avanzate del progetto nella dashboard. Il valore predefinito è `false`.
+: `true`, `false`
+
+`excludedOperator` · `boolean` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?excludedOperator=true)
+: Impedisce che i gestori esclusi vengano mostrati nei tile. I gestori esclusi possono essere impostati nelle impostazioni avanzate del progetto nella dashboard. Il valore predefinito è `false`.
+: `true`, `false`
+
+`publicOnly` · `boolean` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?publicOnly=true)
+: Configura se includere nei tile solo le stazioni pubbliche. Il valore predefinito è `false`. Applicabile solo se viene utilizzato il database di stazioni Eco-Movement; in caso contrario viene ignorato.
+: `true`, `false`
+
+`operatorIds` · `string` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?operatorIds[]=631834841e604d2273ffb2b5&operatorIds[]=64e6979d49ed0ae2316ec052)
+: Configura i gestori inclusi nei tile. Accetta un array di ID di gestore.
+
+`vehicleTypes` · `enum` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?vehicleTypes[]=VAN&vehicleTypes[]=RIGID)
+: Configura quali tipi di veicolo OCPI sono inclusi nei tile. Questo parametro verrà esteso per supportare tutti i tipi di veicolo OCPI. Applicabile solo se viene utilizzato il database di stazioni Eco-Movement; in caso contrario viene ignorato.
+: `VAN`, `RIGID`, `TRUCK_WITH_TRAILER`
+
+`dedicatedTruckStationsOnly` · `boolean` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?dedicatedTruckStationsOnly=true)
+: Configura se includere nei tile solo le stazioni costruite principalmente per veicoli pesanti, come i camion. Il valore predefinito è `false`. Applicabile solo se viene utilizzato il database di stazioni Eco-Movement; in caso contrario viene ignorato.
+: `true`, `false`

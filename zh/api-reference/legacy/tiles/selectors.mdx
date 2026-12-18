@@ -1,0 +1,67 @@
+---
+title: 旧版瓦片选择器
+heading: 选择器
+description: "选择旧版 MVT 和 JSON 瓦片服务返回的充电站和聚合点属性，以减小载荷大小并缩短响应时间。"
+tag: Rest
+---
+
+为了优化响应时间和大小，请使用选择器查询参数指定旧版瓦片服务返回的属性。只选择必要的属性，可以减少请求的数据量并提升应用性能。新的集成应改用[瓦片选择器](/api-reference/core/tiles/selectors)。
+
+## 实现
+
+在瓦片请求 URL 中附加 `stationProperties[]` 或 `clusterProperties[]` 查询参数。对每个要包含的属性重复该参数：
+
+```bash Tile / Selectors / Example
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}?stationProperties[]={property1}&clusterProperties[]={property2}
+```
+
+> [!TIP] 默认行为
+> 如果未请求特定属性，则返回所有属性。如果只设置 `stationProperties`，API 会为充电站返回指定的属性，并为聚合点返回所有属性。同样，如果只设置 `clusterProperties`，API 会为聚合点返回指定的属性，并为充电站返回所有属性。要完全省略属性，请使用 `stationProperties[]=` 或 `clusterProperties[]=`。
+
+## 查询参数
+
+`stationProperties` · `string` · [显示示例 URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?stationProperties[]=count&stationProperties[]=operator_id&stationProperties[]=speed)
+: 选择为充电站返回的属性。接受属性名称数组，可用属性列于 [MVT](/api-reference/legacy/tiles/mvt#响应) 或 [JSON](/api-reference/legacy/tiles/json#响应) 文档的响应部分。
+
+`clusterProperties` · `string` · [显示示例 URL](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?clusterProperties[]=count&clusterProperties[]=expansion_zoom)
+: 选择为聚合点返回的属性。接受属性名称数组，可用属性列于 [MVT](/api-reference/legacy/tiles/mvt#响应) 或 [JSON](/api-reference/legacy/tiles/json#响应) 文档的响应部分。
+
+## 示例
+
+<details>
+  <summary>选择充电站属性</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?stationProperties[]=count
+  &stationProperties[]=operator_id
+  &stationProperties[]=speed
+```
+
+```json Example response
+{
+  "count": 1,
+  "operator_id": "66d770497126c8eb1a036040",
+  "speed": "fast"
+}
+```
+
+</details>
+
+<details>
+  <summary>选择聚合点属性</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?clusterProperties[]=count
+  &clusterProperties[]=expansion_zoom
+```
+
+```json Example response
+{
+  "count": 10,
+  "expansion_zoom": 12
+}
+```
+
+</details>

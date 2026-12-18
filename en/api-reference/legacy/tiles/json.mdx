@@ -1,0 +1,66 @@
+---
+title: Legacy JSON tile service
+heading: JSON
+description: "Access station-related geographic data in a GeoJSON-like format with the legacy JSON tile service. New integrations should use the JSON tile service."
+tag: Rest
+---
+
+The legacy JSON tile service provides access to station-related geographic data in a tile-based format. For each requested tile, the API returns a GeoJSON-like response. Each feature represents either an individual station or a cluster of stations, depending on the zoom level and the density of stations in the area. New integrations should use the [JSON tile service](/api-reference/core/tiles/json) instead.
+
+> [!WARNING] Coordinate order
+> Coordinates are returned in `[latitude, longitude]` format rather than the standard `[longitude, latitude]` format used in GeoJSON.
+
+## Setup
+
+To access the station data in JSON format, send a request to the following endpoint:
+
+```bash Tile / JSON / Base URL
+https://api.chargetrip.io/station/tile.json/{z}/{x}/{y}
+```
+
+The JSON URL uses the following path parameters:
+
+- `z`: The zoom level of the tile. Determines the scale of the map and the detail of the data returned.
+- `x`: The x-coordinate of the tile in the grid.
+- `y`: The y-coordinate of the tile in the grid.
+
+Most map providers have built-in methods to convert latitude and longitude to pixel coordinates. To manually convert latitude and longitude coordinates to x and y, use the <a href="https://en.wikipedia.org/wiki/Web_Mercator_projection" target="_blank" rel="noopener noreferrer">Web Mercator Projection</a>.
+
+### Filtering
+Filters are required to display stations. See the [filters documentation](/api-reference/legacy/tiles/filters) for more information.
+
+### Selectors
+Use the `stationProperties[]` and `clusterProperties[]` query parameters to select the properties the API returns and optimize response times and size. All properties are returned otherwise. See the [selectors documentation](/api-reference/legacy/tiles/selectors) for more information.
+
+## Response
+
+Each feature represents either an individual station (`count: 1`) or a station cluster (`count > 1`). All features returned by the JSON API have the following properties:
+
+`id` · `string`
+: The identifier of the station. For clusters, this property represents the first station within the cluster.
+
+`count` · `number`
+: The count of stations within a cluster. A count of 1 indicates a station, a count greater than 1 indicates a cluster.
+
+`speed` · `enum`
+: The power of a station or cluster. Slow stations are below 43 kW, fast are between 43 kW (inclusive) and 150 kW, and turbo are equal or above 150 kW. For clusters, this property represents the first station within the cluster.
+: `slow`, `fast`, `turbo`
+
+`status` · `enum`
+: The availability status of a station or cluster. For clusters, this property represents the first station within the cluster.
+: `free`, `busy`, `unknown`, `error`
+
+`expansion_zoom` · `number`
+: The zoom level at which a cluster splits into multiple smaller clusters or stations.
+
+`operator_id` · `string` · `null`
+: The identifier of the operator of the station. `null` if the operator's data is not available for the station. For clusters, this property represents the first station within the cluster.
+
+`preferred_operator` · `boolean`
+: Indicates if the operator of a station is marked as a preferred operator. Preferred operators can be managed on project level in the dashboard. For clusters, this property represents the first station within the cluster.
+
+`expansionZoom` · `number` · [deprecated](tip:Deprecated;;Use expansion_zoom instead.)
+: Deprecated in favor of `expansion_zoom`.
+
+`preferredOperator` · `boolean` · [deprecated](tip:Deprecated;;Use preferred_operator instead.)
+: Deprecated in favor of `preferred_operator`.

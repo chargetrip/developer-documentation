@@ -1,0 +1,35 @@
+---
+title: 旧版充电站计数
+heading: 计数
+description: "通过旧版充电站计数端点获取地图上显示的充电站数量。新的集成应使用计数端点。"
+tag: Rest
+---
+
+旧版充电站计数端点返回地图上显示的充电站数量。新的集成应改用[计数端点](/api-reference/core/tiles/count)。
+
+## 设置
+要获取充电站数量，请向以下 URL 发送 `GET` 请求：
+
+```bash Count / Base URL
+https://api.chargetrip.io/station/count.json
+```
+
+### 筛选
+对计数端点应用与瓦片请求相同的筛选，使计数与显示的充电站一致。更多信息请参阅[筛选文档](/api-reference/legacy/tiles/filters)。
+
+```bash Count / Filter / Example
+https://api.chargetrip.io/station/count.json?powers[]=22&powers[]=43&connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO&amenities[]=restaurant&availableOnly=true
+```
+
+## 响应
+
+端点返回一个 JSON 对象，其中包含匹配充电站的数量：
+
+`count` · `integer`
+: 与请求筛选条件匹配的充电站数量。
+
+```json Example response
+{
+  "count": 158
+}
+```

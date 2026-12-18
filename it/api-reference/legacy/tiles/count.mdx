@@ -1,0 +1,35 @@
+---
+title: Conteggio stazioni legacy
+heading: Conteggio
+description: "Ottieni il numero di stazioni di ricarica visualizzate sulla mappa dall'endpoint legacy di conteggio delle stazioni. Le nuove integrazioni dovrebbero usare l'endpoint di conteggio."
+tag: Rest
+---
+
+L'endpoint legacy di conteggio delle stazioni restituisce il numero di stazioni visualizzate sulla mappa. Le nuove integrazioni dovrebbero invece usare l'[endpoint di conteggio](/api-reference/core/tiles/count).
+
+## Configurazione
+Per recuperare il conteggio delle stazioni, effettua una richiesta `GET` al seguente URL:
+
+```bash Count / Base URL
+https://api.chargetrip.io/station/count.json
+```
+
+### Filtri
+Applica all'endpoint di conteggio gli stessi filtri delle richieste dei tile, così il conteggio corrisponde alle stazioni visualizzate. Consulta la [documentazione sui filtri](/api-reference/legacy/tiles/filters) per maggiori informazioni.
+
+```bash Count / Filter / Example
+https://api.chargetrip.io/station/count.json?powers[]=22&powers[]=43&connectors[]=CHADEMO&connectors[]=IEC_62196_T2_COMBO&amenities[]=restaurant&availableOnly=true
+```
+
+## Risposta
+
+L'endpoint restituisce un oggetto JSON contenente il numero di stazioni corrispondenti:
+
+`count` · `integer`
+: Numero di stazioni di ricarica che corrispondono ai filtri della richiesta.
+
+```json Example response
+{
+  "count": 158
+}
+```

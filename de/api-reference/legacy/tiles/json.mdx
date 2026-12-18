@@ -1,0 +1,66 @@
+---
+title: Legacy-JSON-Tile-Service
+heading: JSON
+description: "Rufen Sie mit dem Legacy-JSON-Tile-Service stationsbezogene Geodaten in einem GeoJSON-ähnlichen Format ab. Neue Integrationen sollten den JSON-Tile-Service verwenden."
+tag: Rest
+---
+
+Der Legacy-JSON-Tile-Service bietet Zugriff auf stationsbezogene Geodaten in einem kachelbasierten Format. Für jede angeforderte Kachel gibt die API eine GeoJSON-ähnliche Antwort zurück. Jedes Feature steht je nach Zoomstufe und Stationsdichte im Gebiet entweder für eine einzelne Station oder für einen Cluster von Stationen. Neue Integrationen sollten stattdessen den [JSON-Tile-Service](/api-reference/core/tiles/json) verwenden.
+
+> [!WARNING] Reihenfolge der Koordinaten
+> Koordinaten werden im Format `[latitude, longitude]` zurückgegeben und nicht im in GeoJSON üblichen Format `[longitude, latitude]`.
+
+## Einrichtung
+
+Um die Stationsdaten im JSON-Format abzurufen, senden Sie eine Anfrage an den folgenden Endpunkt:
+
+```bash Tile / JSON / Base URL
+https://api.chargetrip.io/station/tile.json/{z}/{x}/{y}
+```
+
+Die JSON-URL verwendet die folgenden Pfadparameter:
+
+- `z`: Die Zoomstufe der Kachel. Bestimmt den Maßstab der Karte und den Detailgrad der zurückgegebenen Daten.
+- `x`: Die x-Koordinate der Kachel im Raster.
+- `y`: Die y-Koordinate der Kachel im Raster.
+
+Die meisten Kartenanbieter verfügen über integrierte Methoden, um Breiten- und Längengrad in Pixelkoordinaten umzurechnen. Um Breiten- und Längengrad manuell in x und y umzurechnen, verwenden Sie die <a href="https://en.wikipedia.org/wiki/Web_Mercator_projection" target="_blank" rel="noopener noreferrer">Web-Mercator-Projektion</a>.
+
+### Filterung
+Filter sind erforderlich, um Stationen anzuzeigen. Weitere Informationen finden Sie in der [Filter-Dokumentation](/api-reference/legacy/tiles/filters).
+
+### Selektoren
+Mit den Query-Parametern `stationProperties[]` und `clusterProperties[]` wählen Sie aus, welche Eigenschaften die API zurückgibt, und optimieren so Antwortzeiten und Größe. Andernfalls werden alle Eigenschaften zurückgegeben. Weitere Informationen finden Sie in der [Selektoren-Dokumentation](/api-reference/legacy/tiles/selectors).
+
+## Antwort
+
+Jedes Feature steht entweder für eine einzelne Station (`count: 1`) oder für einen Stationscluster (`count > 1`). Alle von der JSON-API zurückgegebenen Features haben die folgenden Eigenschaften:
+
+`id` · `string`
+: Die Kennung der Station. Bei Clustern bezieht sich diese Eigenschaft auf die erste Station im Cluster.
+
+`count` · `number`
+: Die Anzahl der Stationen innerhalb eines Clusters. Ein Wert von 1 kennzeichnet eine Station, ein Wert größer als 1 einen Cluster.
+
+`speed` · `enum`
+: Die Ladeleistung einer Station oder eines Clusters. Langsame Stationen liegen unter 43 kW, schnelle zwischen 43 kW (einschließlich) und 150 kW, und Turbo-Stationen liegen bei 150 kW oder darüber. Bei Clustern bezieht sich diese Eigenschaft auf die erste Station im Cluster.
+: `slow`, `fast`, `turbo`
+
+`status` · `enum`
+: Der Verfügbarkeitsstatus einer Station oder eines Clusters. Bei Clustern bezieht sich diese Eigenschaft auf die erste Station im Cluster.
+: `free`, `busy`, `unknown`, `error`
+
+`expansion_zoom` · `number`
+: Die Zoomstufe, bei der sich ein Cluster in mehrere kleinere Cluster oder Stationen aufteilt.
+
+`operator_id` · `string` · `null`
+: Die Kennung des Betreibers der Station. `null`, wenn für die Station keine Betreiberdaten verfügbar sind. Bei Clustern bezieht sich diese Eigenschaft auf die erste Station im Cluster.
+
+`preferred_operator` · `boolean`
+: Gibt an, ob der Betreiber einer Station als bevorzugter Betreiber markiert ist. Bevorzugte Betreiber können auf Projektebene im Dashboard verwaltet werden. Bei Clustern bezieht sich diese Eigenschaft auf die erste Station im Cluster.
+
+`expansionZoom` · `number` · [deprecated](tip:Deprecated;;Verwenden Sie stattdessen expansion_zoom.)
+: Veraltet zugunsten von `expansion_zoom`.
+
+`preferredOperator` · `boolean` · [deprecated](tip:Deprecated;;Verwenden Sie stattdessen preferred_operator.)
+: Veraltet zugunsten von `preferred_operator`.

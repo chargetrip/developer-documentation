@@ -1,0 +1,66 @@
+---
+title: Servizio di tile JSON legacy
+heading: JSON
+description: "Accedi ai dati geografici relativi alle stazioni in un formato simile a GeoJSON con il servizio di tile JSON legacy. Le nuove integrazioni dovrebbero usare il servizio di tile JSON."
+tag: Rest
+---
+
+Il servizio di tile JSON legacy fornisce accesso ai dati geografici relativi alle stazioni in un formato basato su tile. Per ogni tile richiesto, l'API restituisce una risposta in un formato simile a GeoJSON. Ogni feature rappresenta una singola stazione oppure un cluster di stazioni, a seconda del livello di zoom e della densità delle stazioni nell'area. Le nuove integrazioni dovrebbero invece usare il [servizio di tile JSON](/api-reference/core/tiles/json).
+
+> [!WARNING] Ordine delle coordinate
+> Le coordinate vengono restituite nel formato `[latitude, longitude]` anziché nel formato standard `[longitude, latitude]` usato in GeoJSON.
+
+## Configurazione
+
+Per accedere ai dati delle stazioni in formato JSON, invia una richiesta al seguente endpoint:
+
+```bash Tile / JSON / Base URL
+https://api.chargetrip.io/station/tile.json/{z}/{x}/{y}
+```
+
+L'URL JSON utilizza i seguenti parametri di percorso:
+
+- `z`: Il livello di zoom del tile. Determina la scala della mappa e il livello di dettaglio dei dati restituiti.
+- `x`: La coordinata x del tile nella griglia.
+- `y`: La coordinata y del tile nella griglia.
+
+La maggior parte dei provider di mappe dispone di metodi integrati per convertire latitudine e longitudine in coordinate in pixel. Per convertire manualmente le coordinate di latitudine e longitudine in x e y, usa la <a href="https://en.wikipedia.org/wiki/Web_Mercator_projection" target="_blank" rel="noopener noreferrer">proiezione Web Mercator</a>.
+
+### Filtri
+I filtri sono necessari per visualizzare le stazioni. Consulta la [documentazione sui filtri](/api-reference/legacy/tiles/filters) per maggiori informazioni.
+
+### Selettori
+Usa i parametri di query `stationProperties[]` e `clusterProperties[]` per selezionare le proprietà restituite dall'API e ottimizzare i tempi e le dimensioni della risposta. In caso contrario vengono restituite tutte le proprietà. Consulta la [documentazione sui selettori](/api-reference/legacy/tiles/selectors) per maggiori informazioni.
+
+## Risposta
+
+Ogni feature rappresenta una singola stazione (`count: 1`) oppure un cluster di stazioni (`count > 1`). Tutte le feature restituite dall'API JSON hanno le seguenti proprietà:
+
+`id` · `string`
+: L'identificativo della stazione. Per i cluster, questa proprietà rappresenta la prima stazione all'interno del cluster.
+
+`count` · `number`
+: Il numero di stazioni all'interno di un cluster. Un conteggio pari a 1 indica una stazione, mentre un conteggio maggiore di 1 indica un cluster.
+
+`speed` · `enum`
+: La potenza di una stazione o di un cluster. Le stazioni lente sono inferiori a 43 kW, quelle veloci sono comprese tra 43 kW (incluso) e 150 kW e quelle turbo sono pari o superiori a 150 kW. Per i cluster, questa proprietà rappresenta la prima stazione all'interno del cluster.
+: `slow`, `fast`, `turbo`
+
+`status` · `enum`
+: Lo stato di disponibilità di una stazione o di un cluster. Per i cluster, questa proprietà rappresenta la prima stazione all'interno del cluster.
+: `free`, `busy`, `unknown`, `error`
+
+`expansion_zoom` · `number`
+: Il livello di zoom al quale un cluster si divide in più cluster più piccoli o in singole stazioni.
+
+`operator_id` · `string` · `null`
+: L'identificativo del gestore della stazione. `null` se i dati del gestore non sono disponibili per la stazione. Per i cluster, questa proprietà rappresenta la prima stazione all'interno del cluster.
+
+`preferred_operator` · `boolean`
+: Indica se il gestore di una stazione è contrassegnato come gestore preferito. I gestori preferiti possono essere gestiti a livello di progetto nella dashboard. Per i cluster, questa proprietà rappresenta la prima stazione all'interno del cluster.
+
+`expansionZoom` · `number` · [deprecated](tip:Deprecated;;Usa invece expansion_zoom.)
+: Deprecato a favore di `expansion_zoom`.
+
+`preferredOperator` · `boolean` · [deprecated](tip:Deprecated;;Usa invece preferred_operator.)
+: Deprecato a favore di `preferred_operator`.

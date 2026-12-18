@@ -1,0 +1,67 @@
+---
+title: Selettori dei tile legacy
+heading: Selettori
+description: "Seleziona quali proprietà di stazioni e cluster restituiscono i servizi di tile MVT e JSON legacy, per ridurre le dimensioni del payload e migliorare i tempi di risposta."
+tag: Rest
+---
+
+Per ottimizzare i tempi e le dimensioni della risposta, usa i parametri di query dei selettori per specificare quali proprietà restituiscono i servizi di tile legacy. Selezionando solo le proprietà necessarie, riduci la quantità di dati richiesti e migliori le prestazioni della tua applicazione. Le nuove integrazioni dovrebbero invece usare i [selettori dei tile](/api-reference/core/tiles/selectors).
+
+## Implementazione
+
+Aggiungi il parametro di query `stationProperties[]` o `clusterProperties[]` all'URL della richiesta del tile. Ripeti il parametro per ogni proprietà che vuoi includere:
+
+```bash Tile / Selectors / Example
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}?stationProperties[]={property1}&clusterProperties[]={property2}
+```
+
+> [!TIP] Comportamento predefinito
+> Se non vengono richieste proprietà specifiche, vengono restituite tutte le proprietà. Se imposti solo `stationProperties`, l'API restituisce le proprietà specificate per le stazioni e tutte le proprietà per i cluster. Allo stesso modo, se imposti solo `clusterProperties`, l'API restituisce le proprietà specificate per i cluster e tutte le proprietà per le stazioni. Per omettere del tutto le proprietà, usa `stationProperties[]=` o `clusterProperties[]=`.
+
+## Parametri di query
+
+`stationProperties` · `string` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?stationProperties[]=count&stationProperties[]=operator_id&stationProperties[]=speed)
+: Seleziona quali proprietà vengono restituite per le stazioni. Accetta un array di nomi di proprietà, come elencati nella sezione della risposta della documentazione [MVT](/api-reference/legacy/tiles/mvt#risposta) o [JSON](/api-reference/legacy/tiles/json#risposta).
+
+`clusterProperties` · `string` · [Mostra URL di esempio](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?clusterProperties[]=count&clusterProperties[]=expansion_zoom)
+: Seleziona quali proprietà vengono restituite per i cluster. Accetta un array di nomi di proprietà, come elencati nella sezione della risposta della documentazione [MVT](/api-reference/legacy/tiles/mvt#risposta) o [JSON](/api-reference/legacy/tiles/json#risposta).
+
+## Esempi
+
+<details>
+  <summary>Selezionare le proprietà delle stazioni</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?stationProperties[]=count
+  &stationProperties[]=operator_id
+  &stationProperties[]=speed
+```
+
+```json Example response
+{
+  "count": 1,
+  "operator_id": "66d770497126c8eb1a036040",
+  "speed": "fast"
+}
+```
+
+</details>
+
+<details>
+  <summary>Selezionare le proprietà dei cluster</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?clusterProperties[]=count
+  &clusterProperties[]=expansion_zoom
+```
+
+```json Example response
+{
+  "count": 10,
+  "expansion_zoom": 12
+}
+```
+
+</details>

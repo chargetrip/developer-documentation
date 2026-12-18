@@ -1,0 +1,67 @@
+---
+title: Eski karo seçicileri
+heading: Seçiciler
+description: "Yük boyutunu küçültmek ve yanıt sürelerini iyileştirmek için eski MVT ve JSON karo servislerinin hangi istasyon ve küme özelliklerini döndüreceğini seçin."
+tag: Rest
+---
+
+Yanıt sürelerini ve boyutunu optimize etmek için, eski karo servislerinin hangi özellikleri döndüreceğini seçici sorgu parametreleriyle belirtin. Yalnızca gerekli özellikleri seçerek istenen veri miktarını azaltır ve uygulamanızın performansını artırırsınız. Yeni entegrasyonlar bunun yerine [karo seçicilerini](/api-reference/core/tiles/selectors) kullanmalıdır.
+
+## Uygulama
+
+Karo isteği URL'nize `stationProperties[]` veya `clusterProperties[]` sorgu parametresini ekleyin. Dahil etmek istediğiniz her özellik için parametreyi tekrarlayın:
+
+```bash Tile / Selectors / Example
+https://api.chargetrip.io/station/tile.mvt/{z}/{x}/{y}?stationProperties[]={property1}&clusterProperties[]={property2}
+```
+
+> [!TIP] Varsayılan davranış
+> Belirli bir özellik istenmezse tüm özellikler döndürülür. Yalnızca `stationProperties` ayarlarsanız API, istasyonlar için belirtilen özellikleri, kümeler için ise tüm özellikleri döndürür. Benzer şekilde, yalnızca `clusterProperties` ayarlarsanız API, kümeler için belirtilen özellikleri, istasyonlar için ise tüm özellikleri döndürür. Özellikleri tamamen dışarıda bırakmak için `stationProperties[]=` veya `clusterProperties[]=` kullanın.
+
+## Sorgu parametreleri
+
+`stationProperties` · `string` · [Örnek URL'yi göster](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?stationProperties[]=count&stationProperties[]=operator_id&stationProperties[]=speed)
+: İstasyonlar için hangi özelliklerin döndürüleceğini seçer. [MVT](/api-reference/legacy/tiles/mvt#yanıt) veya [JSON](/api-reference/legacy/tiles/json#yanıt) belgelerinin yanıt bölümünde listelenen özellik adlarından oluşan bir dizi kabul eder.
+
+`clusterProperties` · `string` · [Örnek URL'yi göster](tip:https://api.chargetrip.io/station/tile.mvt/10/516/352?clusterProperties[]=count&clusterProperties[]=expansion_zoom)
+: Kümeler için hangi özelliklerin döndürüleceğini seçer. [MVT](/api-reference/legacy/tiles/mvt#yanıt) veya [JSON](/api-reference/legacy/tiles/json#yanıt) belgelerinin yanıt bölümünde listelenen özellik adlarından oluşan bir dizi kabul eder.
+
+## Örnekler
+
+<details>
+  <summary>İstasyon özelliklerini seçin</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?stationProperties[]=count
+  &stationProperties[]=operator_id
+  &stationProperties[]=speed
+```
+
+```json Example response
+{
+  "count": 1,
+  "operator_id": "66d770497126c8eb1a036040",
+  "speed": "fast"
+}
+```
+
+</details>
+
+<details>
+  <summary>Küme özelliklerini seçin</summary>
+
+```bash Example request
+https://api.chargetrip.io/station/tile.mvt/10/516/352
+  ?clusterProperties[]=count
+  &clusterProperties[]=expansion_zoom
+```
+
+```json Example response
+{
+  "count": 10,
+  "expansion_zoom": 12
+}
+```
+
+</details>
