@@ -18,6 +18,8 @@ Um bestimmte Stationsattribute anzufordern, hängen Sie den Query-Parameter `sta
 https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&station_properties[]={selector2}&station_properties[]={selector3}
 ```
 
+Ungültige Selektornamen geben einen `400`-Fehler zurück. Siehe [Fehlerbehandlung](/api-reference/core/api-rest/errors#fehlercodes).
+
 ## Verfügbare Selektoren
 Selektoren gelten nur für **Stations-Features**. Cluster-Features bleiben unberührt und geben immer `count` und `expansion_zoom` zurück.
 

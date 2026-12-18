@@ -1,0 +1,81 @@
+---
+title: Ciclo di vita
+description: "Scopri come viene gestito il versionamento dell'API REST, la differenza tra modifiche breaking e non breaking e come vengono gestite le deprecazioni."
+tag: Rest
+---
+
+L'API REST è versionata tramite il suo URL di base, ad esempio `https://api.chargetrip.io/v2`. Le modifiche non breaking vengono rilasciate in modo continuo sull'ultima versione, mentre le modifiche breaking vengono introdotte solo in una nuova versione. In questo modo puoi adottare le modifiche breaking secondo i tuoi tempi.
+
+Questa pagina descrive come evolvono le versioni, i tipi di modifiche (breaking e non breaking) e come vengono gestite le deprecazioni. Per l'API GraphQL, consulta il [ciclo di vita GraphQL](/api-reference/core/api/lifecycle).
+
+## Modello di versionamento
+
+Ogni modifica è non breaking oppure breaking. Le modifiche non breaking vengono aggiunte direttamente all'ultima versione. Le modifiche breaking richiedono sempre una nuova versione, dopodiché la versione precedente viene deprecata e rimossa dopo 12 mesi.
+
+
+## Tipi di modifiche
+Le modifiche sono classificate in due categorie, non breaking e breaking.
+
+### Modifiche non breaking
+Aggiunte retrocompatibili che non interrompono le integrazioni esistenti. Vengono rilasciate in modo continuo sull'ultima versione, senza preavviso.
+
+Le modifiche non breaking includono:
+
+- Aggiungere un nuovo endpoint.
+- Aggiungere un nuovo parametro di query facoltativo, come un selettore o un filtro.
+- Aggiungere un nuovo header di richiesta facoltativo.
+- Aggiungere un nuovo campo a una risposta.
+- Aggiungere un nuovo header di risposta.
+- Aggiungere un nuovo valore a un enum esistente.
+
+#### Costruire pensando alle modifiche non breaking
+
+Le modifiche non breaking possono comunque influire sui client che fanno ipotesi troppo rigide. Per mantenere le integrazioni resilienti:
+
+- Evita una deserializzazione rigida che fallisce quando compaiono campi aggiuntivi nelle risposte.
+- Ignora gli header di risposta che la tua applicazione non usa.
+- Gli enum si espandono nel tempo. Implementa sempre un caso predefinito di fallback nella logica del client.
+
+#### Deprecazioni dei campi
+
+Un campo può essere deprecato sull'ultima versione quando viene sostituito o eliminato gradualmente. Se applicabile, contemporaneamente viene aggiunto un campo alternativo e la deprecazione viene annunciata nel riferimento API. Il campo deprecato rimane disponibile e funzionante in quella versione. Viene rimosso solo nella versione successiva dell'API.
+
+### Modifiche breaking e deprecazioni
+
+Una modifica breaking potrebbe interrompere le integrazioni attive esistenti. Di conseguenza, le modifiche breaking vengono introdotte solo in una nuova versione e la versione precedente passa attraverso un processo di deprecazione di 12 mesi.
+
+Le modifiche breaking includono:
+
+- Rimuovere un endpoint esistente.
+- Rimuovere o rinominare un parametro di query.
+- Rimuovere o rinominare un campo della risposta.
+- Aggiungere un nuovo parametro di query obbligatorio.
+- Rendere obbligatorio un parametro di query facoltativo.
+- Cambiare il tipo di dati di un parametro di query o di un campo della risposta.
+- Rimuovere valori enum.
+- Aggiungere una nuova regola di validazione a un parametro di query esistente.
+- Alterare il comportamento di un parametro di query esistente.
+- Cambiare i requisiti di autenticazione o di autorizzazione.
+
+#### Cronologia della deprecazione
+
+Quando viene introdotta una modifica breaking, segue una rigorosa cronologia in quattro fasi:
+
+1. **Rilascio della nuova versione**
+    Le modifiche breaking vengono introdotte in una nuova versione dell'API, ad esempio `/v3`. I campi deprecati nella versione precedente vengono rimossi dalla nuova versione.
+2. **Annuncio della deprecazione**
+    La versione precedente viene contrassegnata come deprecata e viene fissata una data di dismissione 12 mesi dopo l'annuncio. La deprecazione e la data di dismissione vengono annunciate attraverso i [canali di monitoraggio](#monitorare-le-deprecazioni).
+3. **Periodo di dismissione (mesi 1–12)**
+    La versione deprecata rimane pienamente operativa. Gli integratori devono migrare le proprie applicazioni alla nuova versione durante questo periodo di 12 mesi.
+4. **Rimozione definitiva**
+    Alla data di dismissione, la versione deprecata viene rimossa in modo permanente. Qualsiasi richiesta successiva a quella versione fallirà.
+
+> [!TIP] Pianifica le migrazioni in anticipo
+> Per evitare errori e interruzioni del servizio, completa le migrazioni prima della data di dismissione prevista.
+
+#### Monitorare le deprecazioni
+
+Individua e monitora i prossimi ritiri:
+
+- Consulta gli endpoint e i campi deprecati nel riferimento API.
+- Consulta le date di dismissione e le guide alla migrazione nel [portale delle deprecazioni](/deprecations).

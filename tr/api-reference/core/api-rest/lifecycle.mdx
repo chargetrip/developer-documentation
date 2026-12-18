@@ -1,0 +1,81 @@
+---
+title: Yaşam döngüsü
+description: "REST API'nin nasıl sürümlendirildiğini, geriye dönük uyumsuz ve uyumlu değişiklikler arasındaki farkı ve kullanımdan kaldırmaların nasıl yönetildiğini öğrenin."
+tag: Rest
+---
+
+REST API, temel URL'si üzerinden sürümlendirilir, örneğin `https://api.chargetrip.io/v2`. Geriye dönük uyumlu değişiklikler en son sürümde sürekli olarak yayımlanır; geriye dönük uyumsuz değişiklikler ise yalnızca yeni bir sürümde sunulur. Bu sayede geriye dönük uyumsuz değişiklikleri kendi takviminize göre benimseyebilirsiniz.
+
+Bu sayfa, sürümlerin nasıl geliştiğini, değişiklik türlerini (geriye dönük uyumsuz ve uyumlu) ve kullanımdan kaldırmaların nasıl yönetildiğini özetler. GraphQL API için [GraphQL yaşam döngüsü](/api-reference/core/api/lifecycle) sayfasına bakın.
+
+## Sürümleme modeli
+
+Her değişiklik ya geriye dönük uyumlu ya da uyumsuzdur. Geriye dönük uyumlu değişiklikler en son sürüme doğrudan eklenir. Geriye dönük uyumsuz değişiklikler her zaman yeni bir sürüm gerektirir; ardından önceki sürüm kullanımdan kaldırılır ve 12 ay sonra kaldırılır.
+
+
+## Değişiklik türleri
+Değişiklikler, geriye dönük uyumlu ve uyumsuz olmak üzere iki kategoriye ayrılır.
+
+### Geriye dönük uyumlu değişiklikler
+Mevcut entegrasyonları aksatmayan, geriye dönük uyumlu eklemelerdir. Bunlar önceden bildirim olmadan en son sürümde sürekli olarak yayımlanır.
+
+Geriye dönük uyumlu değişiklikler şunlardır:
+
+- Yeni bir uç nokta eklemek.
+- Seçici veya filtre gibi yeni bir isteğe bağlı sorgu parametresi eklemek.
+- Yeni bir isteğe bağlı istek başlığı eklemek.
+- Bir yanıta yeni bir alan eklemek.
+- Yeni bir yanıt başlığı eklemek.
+- Mevcut bir enum türüne yeni bir değer eklemek.
+
+#### Geriye dönük uyumlu değişiklikler için geliştirme
+
+Geriye dönük uyumlu değişiklikler de katı varsayımlarda bulunan istemcileri etkileyebilir. Entegrasyonları dayanıklı tutmak için:
+
+- Yanıtlarda fazladan alanlar göründüğünde başarısız olan katı seri durumdan çıkarmadan kaçının.
+- Uygulamanızın kullanmadığı yanıt başlıklarını yok sayın.
+- Enum türleri zamanla genişler. İstemci mantığında her zaman bir yedek varsayılan durum uygulayın.
+
+#### Alan kullanımdan kaldırmaları
+
+Bir alan, yerine başka bir alan geldiğinde veya aşamalı olarak sonlandırıldığında en son sürümde kullanımdan kaldırılabilir. Uygunsa aynı anda alternatif bir alan eklenir ve kullanımdan kaldırma API referansında duyurulur. Kullanımdan kaldırılan alan o sürümde kullanılabilir ve çalışır durumda kalır. Yalnızca API'nin bir sonraki sürümünde kaldırılır.
+
+### Geriye dönük uyumsuz değişiklikler ve kullanımdan kaldırmalar
+
+Geriye dönük uyumsuz bir değişiklik, mevcut etkin entegrasyonları bozabilir. Bu nedenle geriye dönük uyumsuz değişiklikler yalnızca yeni bir sürümde sunulur ve önceki sürüm 12 aylık bir kullanımdan kaldırma sürecinden geçer.
+
+Geriye dönük uyumsuz değişiklikler şunlardır:
+
+- Mevcut bir uç noktayı kaldırmak.
+- Bir sorgu parametresini kaldırmak veya yeniden adlandırmak.
+- Bir yanıt alanını kaldırmak veya yeniden adlandırmak.
+- Yeni bir zorunlu sorgu parametresi eklemek.
+- İsteğe bağlı bir sorgu parametresini zorunlu hale getirmek.
+- Bir sorgu parametresinin veya yanıt alanının veri türünü değiştirmek.
+- Enum değerlerini kaldırmak.
+- Mevcut bir sorgu parametresine yeni bir doğrulama kuralı eklemek.
+- Mevcut bir sorgu parametresinin davranışını değiştirmek.
+- Kimlik doğrulama veya yetkilendirme gereksinimlerini değiştirmek.
+
+#### Kullanımdan kaldırma zaman çizelgesi
+
+Geriye dönük uyumsuz bir değişiklik sunulduğunda, katı dört aşamalı bir zaman çizelgesini izler:
+
+1. **Yeni sürümün yayımlanması**
+    Geriye dönük uyumsuz değişiklikler, API'nin yeni bir sürümünde sunulur, örneğin `/v3`. Önceki sürümde kullanımdan kaldırılan alanlar yeni sürümden kaldırılır.
+2. **Kullanımdan kaldırma duyurusu**
+    Önceki sürüm kullanımdan kaldırıldı olarak işaretlenir ve duyurudan 12 ay sonrasına bir kaldırma tarihi belirlenir. Kullanımdan kaldırma ve kaldırma tarihi, [izleme kanalları](#kullanımdan-kaldırmaları-izleme) üzerinden duyurulur.
+3. **Kaldırma süresi (1–12. aylar)**
+    Kullanımdan kaldırılan sürüm tamamen çalışır durumda kalır. Entegratörler uygulamalarını bu 12 aylık süre içinde yeni sürüme geçirmelidir.
+4. **Kalıcı kaldırma**
+    Kaldırma tarihinde, kullanımdan kaldırılan sürüm kalıcı olarak kaldırılır. Bu sürüme yapılan sonraki istekler başarısız olur.
+
+> [!TIP] Geçişleri erken planlayın
+> Hataları ve hizmet kesintilerini önlemek için geçişlerinizi planlanan kaldırma tarihinden önce tamamlayın.
+
+#### Kullanımdan kaldırmaları izleme
+
+Planlanan kullanımdan kaldırmaları belirleyin ve takip edin:
+
+- API referansında kullanımdan kaldırılan uç noktaları ve alanları inceleyin.
+- [Kullanımdan kaldırma portalında](/deprecations) kaldırma tarihlerini ve geçiş kılavuzlarını gözden geçirin.

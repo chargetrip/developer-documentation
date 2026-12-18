@@ -3,7 +3,7 @@ title: "Gestion des erreurs"
 description: "Découvrez comment l'API renvoie les erreurs avec des données partielles, et pourquoi vous devez vérifier le corps de la réponse plutôt que le code d'état HTTP."
 ---
 
-L'API renvoie les erreurs dans le cadre d'une réponse normale, avec toutes les données qui ont pu être résolues. Une requête peut réussir partiellement ; vérifier uniquement le code d'état HTTP ne suffit donc pas pour détecter une erreur.
+L'API renvoie les erreurs dans le cadre d'une réponse normale, avec toutes les données qui ont pu être résolues. Une requête peut réussir partiellement ; vérifier uniquement le code d'état HTTP ne suffit donc pas pour détecter une erreur. Pour l'API REST, consultez la [gestion des erreurs REST](/api-reference/core/api-rest/errors).
 
 > [!WARNING] Réponses partielles
 > L'API renvoie HTTP 200 pour la plupart des requêtes, même lorsqu'elles contiennent des erreurs. Vérifiez toujours la présence d'un tableau `errors` dans le corps de la réponse, plutôt que de vous fier au code d'état HTTP, car `data` et `errors` peuvent être renvoyés ensemble.
@@ -22,7 +22,7 @@ Chaque erreur est renvoyée dans le tableau `errors` de premier niveau, avec `da
 : Le chemin vers le champ à l'origine de l'erreur, par exemple `["vehicleList"]`.
 
 `extensions.exception.code` · <span class="text-muted">String</span>
-: Un code d'erreur exploitable par une machine. Utilisez ce champ pour gérer les erreurs par programmation, plutôt que de vous appuyer sur `message`.
+: Un code d'erreur exploitable par une machine. Utilisez ce champ pour gérer les erreurs par programmation, plutôt que de vous appuyer sur `message`. Les codes que chaque opération peut renvoyer sont listés dans la section **Erreurs** de sa page, par exemple [`vehicleList`](/api-reference/core/vehicle/query-vehicles#exceptions).
 
 `extensions.exception.status` · <span class="text-muted">Integer</span>
 : Le code d'état HTTP qui correspond à l'erreur, par exemple `403`.

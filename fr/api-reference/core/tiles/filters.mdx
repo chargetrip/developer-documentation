@@ -23,6 +23,8 @@ Les paramètres de filtre peuvent être ajoutés sous forme de chaînes de requ�
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{filter_n}
 ```
 
+Les noms ou valeurs de filtre invalides renvoient une erreur `400`. Consultez la [gestion des erreurs](/api-reference/core/api-rest/errors#codes-derreur).
+
 ## Niveaux
 
 Les filtres peuvent exister à deux niveaux : le niveau EVSE ou le niveau station, chacun ayant son propre impact et ses propres résultats, comme décrit ci-dessous.
@@ -94,6 +96,8 @@ Le paramètre de requête `currency` est pris en charge sur l'ensemble des endpo
   - Statut : `400 Bad Request`
   - Code : `TILE_INVALID_PARAMETER_VALUE`
   - Message : `Invalid parameter 'currency': found string {invalid currency} but expected one of {supported currencies}.`
+
+Consultez la [gestion des erreurs](/api-reference/core/api-rest/errors#codes-derreur) pour tous les codes d'erreur.
 
 ```bash Example URL
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=USD

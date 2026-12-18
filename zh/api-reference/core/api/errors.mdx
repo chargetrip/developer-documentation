@@ -3,7 +3,7 @@ title: 错误处理
 description: "了解 API 如何在返回部分数据的同时返回错误，以及为什么应检查响应正文，而不是依赖 HTTP 状态码。"
 ---
 
-API 将错误作为正常响应的一部分返回，并同时返回仍然成功解析的数据。请求可能部分成功，因此仅检查 HTTP 状态码不足以发现错误。
+API 将错误作为正常响应的一部分返回，并同时返回仍然成功解析的数据。请求可能部分成功，因此仅检查 HTTP 状态码不足以发现错误。有关 REST API，请参阅 [REST 错误处理](/api-reference/core/api-rest/errors)。
 
 > [!WARNING] 部分响应
 > 对于大多数请求，即使包含错误，API 也会返回 HTTP 200。请始终检查响应正文中是否有 `errors` 数组，而不是依赖 HTTP 状态码，因为 `data` 和 `errors` 可能同时返回。
@@ -22,7 +22,7 @@ API 将错误作为正常响应的一部分返回，并同时返回仍然成功�
 : 导致错误的字段的路径，例如 `["vehicleList"]`。
 
 `extensions.exception.code` · <span class="text-muted">String</span>
-: 机器可读的错误代码。请使用此字段以编程方式处理错误，而不是匹配 `message`。
+: 机器可读的错误代码。请使用此字段以编程方式处理错误，而不是匹配 `message`。每个操作可能返回的代码都列在其页面的 **错误** 部分中，例如 [`vehicleList`](/api-reference/core/vehicle/query-vehicles#exceptions)。
 
 `extensions.exception.status` · <span class="text-muted">Integer</span>
 : 与该错误对应的 HTTP 状态码，例如 `403`。

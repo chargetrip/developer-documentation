@@ -23,6 +23,8 @@ tag: Rest
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{filter_n}
 ```
 
+无效的筛选名称或值会返回 `400` 错误。请参阅[错误处理](/api-reference/core/api-rest/errors#错误代码)。
+
 ## 级别
 
 筛选可以存在于两个级别：EVSE 级别或充电站级别，各自的影响和结果如下所述。
@@ -94,6 +96,8 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{
   - 状态：`400 Bad Request`
   - 代码：`TILE_INVALID_PARAMETER_VALUE`
   - 消息：`Invalid parameter 'currency': found string {invalid currency} but expected one of {supported currencies}.`
+
+有关所有错误代码，请参阅[错误处理](/api-reference/core/api-rest/errors#错误代码)。
 
 ```bash Example URL
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=USD

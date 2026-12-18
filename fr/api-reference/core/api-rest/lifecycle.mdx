@@ -1,0 +1,82 @@
+---
+title: "Cycle de vie"
+description: "Découvrez comment l'API REST est versionnée, la différence entre changements majeurs et non majeurs, et la manière dont les dépréciations sont gérées."
+tag: Rest
+---
+
+L'API REST est versionnée via son URL de base, par exemple `https://api.chargetrip.io/v2`. Les changements non majeurs sont publiés en continu sur la dernière version, tandis que les changements majeurs ne sont introduits que dans une nouvelle version. Vous pouvez ainsi adopter les changements majeurs selon votre propre calendrier.
+
+Cette page présente l'évolution des versions, les types de changements (majeurs ou non) et la manière dont les dépréciations sont gérées. Pour l'API GraphQL, consultez le [cycle de vie GraphQL](/api-reference/core/api/lifecycle).
+
+## Modèle de versionnement
+
+Chaque changement est soit non majeur, soit majeur. Les changements non majeurs sont ajoutés directement à la dernière version. Les changements majeurs nécessitent toujours une nouvelle version, après quoi la version précédente est dépréciée puis supprimée au bout de 12 mois.
+
+
+## Types de changements
+Les changements sont classés en deux catégories : non majeurs et majeurs.
+
+### Changements non majeurs
+Ajouts rétrocompatibles qui ne perturbent pas les intégrations existantes. Ils sont publiés en continu sur la dernière version, sans préavis.
+
+Les changements non majeurs comprennent :
+
+- L'ajout d'un nouveau point de terminaison.
+- L'ajout d'un nouveau paramètre de requête facultatif, tel qu'un sélecteur ou un filtre.
+- L'ajout d'un nouvel en-tête de requête facultatif.
+- L'ajout d'un nouveau champ à une réponse.
+- L'ajout d'un nouvel en-tête de réponse.
+- L'ajout d'une nouvelle valeur à un enum existant.
+
+#### Concevoir en tenant compte des changements non majeurs
+
+Les changements non majeurs peuvent tout de même affecter les clients qui font des hypothèses rigides. Pour garder des intégrations résilientes :
+
+- Évitez la désérialisation stricte, qui échoue lorsque des champs supplémentaires apparaissent dans les réponses.
+- Ignorez les en-têtes de réponse que votre application n'utilise pas.
+- Les enums s'étendent avec le temps. Implémentez toujours un cas par défaut de repli dans la logique du client.
+
+#### Dépréciations de champs
+
+Un champ peut être déprécié sur la dernière version lorsqu'il est remplacé ou progressivement retiré. Le cas échéant, un champ alternatif est ajouté en même temps, et la dépréciation est annoncée dans la référence de l'API. Le champ déprécié reste disponible et fonctionnel sur cette version. Il n'est supprimé que dans la version suivante de l'API.
+
+### Changements majeurs et dépréciations
+
+Un changement majeur peut casser des intégrations actives existantes. Par conséquent, les changements majeurs ne sont introduits que dans une nouvelle version, et la version précédente passe par un processus de dépréciation de 12 mois.
+
+Les changements majeurs comprennent :
+
+- La suppression d'un point de terminaison existant.
+- La suppression ou le renommage d'un paramètre de requête.
+- La suppression ou le renommage d'un champ de réponse.
+- L'ajout d'un nouveau paramètre de requête obligatoire.
+- Le passage d'un paramètre de requête facultatif à obligatoire.
+- Le changement du type de données d'un paramètre de requête ou d'un champ de réponse.
+- La suppression de valeurs d'enum.
+- L'ajout d'une nouvelle règle de validation à un paramètre de requête existant.
+- La modification du comportement d'un paramètre de requête existant.
+- La modification des exigences d'authentification ou d'autorisation.
+
+#### Calendrier de dépréciation
+
+Lorsqu'un changement majeur est introduit, il suit un calendrier strict en quatre phases :
+
+1. **Publication d'une nouvelle version**
+    Les changements majeurs sont introduits dans une nouvelle version de l'API, par exemple `/v3`. Les champs qui étaient dépréciés sur la version précédente sont supprimés de la nouvelle version.
+2. **Annonce de la dépréciation**
+    La version précédente est marquée comme dépréciée, et une date de fin de support est fixée 12 mois après l'annonce. La dépréciation et la date de fin de support sont annoncées via les [canaux de suivi](#suivi-des-dépréciations).
+3. **Période de fin de support (mois 1 à 12)**
+    La version dépréciée reste pleinement opérationnelle. Les intégrateurs doivent migrer leurs applications vers la nouvelle version pendant cette période de 12 mois.
+4. **Suppression définitive**
+    À la date de fin de support, la version dépréciée est définitivement supprimée. Toute requête ultérieure vers cette version échouera.
+
+> [!TIP] Planifiez vos migrations tôt
+> Pour éviter les erreurs et les interruptions de service, terminez vos migrations avant la date de fin de support prévue.
+
+#### Suivi des dépréciations
+
+Identifiez et suivez les retraits à venir :
+
+- Consultez les points de terminaison et les champs dépréciés dans la référence de l'API.
+- Consultez les dates de fin de support et les guides de migration sur le [portail des dépréciations](/deprecations).
+

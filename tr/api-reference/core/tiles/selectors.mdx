@@ -18,6 +18,8 @@ Belirli istasyon niteliklerini istemek için karo isteği URL'nize `station_prop
 https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&station_properties[]={selector2}&station_properties[]={selector3}
 ```
 
+Geçersiz seçici adları `400` hatası döndürür. Ayrıntılar için [hata yönetimi](/api-reference/core/api-rest/errors#hata-kodları) sayfasına bakın.
+
 ## Kullanılabilir seçiciler
 Seçiciler yalnızca **istasyon özelliklerine** uygulanır; küme özellikleri etkilenmez ve her zaman `count` ve `expansion_zoom` döndürür.
 

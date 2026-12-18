@@ -1,0 +1,79 @@
+---
+title: "Fehlerbehandlung"
+description: "Erfahren Sie, wie die REST API Fehler mit Standard-HTTP-Statuscodes und einem maschinenlesbaren Fehlercode zurückgibt."
+tag: Rest
+---
+
+Die REST API gibt Fehler mit einem Standard-HTTP-Statuscode und einem JSON-Body zurück, der den Fehler beschreibt. Anders als bei der GraphQL API ist eine Anfrage entweder vollständig erfolgreich oder schlägt vollständig fehl, daher zeigt Ihnen der HTTP-Statuscode zuverlässig, ob eine Anfrage fehlgeschlagen ist. Informationen zur GraphQL API finden Sie unter [GraphQL-Fehlerbehandlung](/api-reference/core/api/errors).
+
+## Fehler
+
+Jede Fehlerantwort enthält ein JSON-Objekt mit den folgenden Feldern:
+
+`code` · <span class="text-muted">String</span>
+: Ein maschinenlesbarer Fehlercode. Verwenden Sie dieses Feld, um Fehler programmatisch zu behandeln, statt auf `message` zu prüfen.
+
+`message` · <span class="text-muted">String</span>
+: Eine für Menschen lesbare Beschreibung des Fehlers.
+
+<details>
+  <summary>Antwortbeispiel</summary>
+
+```text Example response
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "code": "ERROR_FORBIDDEN_MESSAGE",
+  "message": "You are forbidden to execute this operation."
+}
+```
+</details>
+
+## Fehlercodes
+
+| Status | Code | Beschreibung |
+| --- | --- | --- |
+| `400` | `TILE_INVALID_PARAMETERS` | Die Anfrage hat eine ungültige Syntax oder fehlerhafte Parameter. |
+| `400` | `TILE_INVALID_PARAMETER_NAME` | Ein Query-Parametername wird nicht erkannt, zum Beispiel ein falsch geschriebener Filter. |
+| `400` | `TILE_INVALID_PARAMETER_VALUE` | Ein Query-Parameter hat einen nicht unterstützten Wert, etwa einen unbekannten Filterwert oder eine unbekannte Währung. |
+| `401` | `ERROR_UNAUTHORIZED_MESSAGE` | Sie sind nicht berechtigt, diese Operation auszuführen. |
+| `403` | `ERROR_FORBIDDEN_MESSAGE` | Die Anfrage ist nicht erlaubt, zum Beispiel weil die [Autorisierungs-Header](/api-reference/core/api-rest/environment#autorisierungs-header) fehlen. |
+| `404` | `ERROR_NOT_FOUND_MESSAGE` | Die angeforderte Ressource wurde nicht gefunden. |
+| `429` | `RATE_LIMIT_EXCEEDED` | Das Rate Limit wurde überschritten. Siehe [Rate Limiting](/api-reference/core/api-rest/rate-limiting). |
+
+<details>
+  <summary>Einen nicht existierenden Query-Parameternamen verwenden</summary>
+  Ein Query-Parameter, den der Endpunkt nicht erkennt, gibt einen `400`-Fehler zurück, und die Meldung nennt den Parameter.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_type[]=VAN
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_NAME",
+  "message": "Invalid parameter name 'vehicle_type'."
+}
+```
+</details>
+
+<details>
+  <summary>Einen nicht existierenden Filterwert anfordern</summary>
+  Ein Filter, der einen nicht unterstützten Wert erhält, gibt einen `400`-Fehler zurück, und die Meldung listet die Werte auf, die der Filter akzeptiert.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=Bananas
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_VALUE",
+  "message": "Invalid parameter 'vehicle_types': found string Bananas but expected one of VAN, RIGID, TRUCK_WITH_TRAILER."
+}
+```
+</details>
+
+### Lokalisierung
+
+Um Fehlermeldungen korrekt zu behandeln und zu lokalisieren, verwenden Sie `code` statt `message`. `message` sollte nur als Kontext für Entwickler dienen und nicht Endnutzern angezeigt werden.

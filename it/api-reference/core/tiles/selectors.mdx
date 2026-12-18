@@ -18,6 +18,8 @@ Per richiedere attributi specifici delle stazioni, aggiungi il parametro di quer
 https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&station_properties[]={selector2}&station_properties[]={selector3}
 ```
 
+I nomi di selettore non validi restituiscono un errore `400`. Consulta la [gestione degli errori](/api-reference/core/api-rest/errors#codici-di-errore).
+
 ## Selettori disponibili
 I selettori si applicano solo alle **feature di stazione**; le feature di cluster non sono interessate e restituiscono sempre `count` e `expansion_zoom`.
 

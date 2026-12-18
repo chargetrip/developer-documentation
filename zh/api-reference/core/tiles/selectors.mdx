@@ -18,6 +18,8 @@ tag: Rest
 https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&station_properties[]={selector2}&station_properties[]={selector3}
 ```
 
+无效的选择器名称会返回 `400` 错误。请参阅[错误处理](/api-reference/core/api-rest/errors#错误代码)。
+
 ## 可用的选择器
 选择器仅适用于**充电站要素**，聚合要素不受影响，并且始终返回 `count` 和 `expansion_zoom`。
 

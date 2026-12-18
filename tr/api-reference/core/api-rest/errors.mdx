@@ -1,0 +1,79 @@
+---
+title: Hata yönetimi
+description: "REST API'nin hataları standart HTTP durum kodları ve makine tarafından okunabilir bir hata koduyla nasıl döndürdüğünü öğrenin."
+tag: Rest
+---
+
+REST API, hataları standart bir HTTP durum kodu ve hatayı açıklayan bir JSON gövdesiyle döndürür. GraphQL API'den farklı olarak bir istek bütünüyle ya başarılı olur ya da başarısız olur; bu nedenle HTTP durum kodu, bir isteğin başarısız olup olmadığını güvenilir şekilde gösterir. GraphQL API için [GraphQL hata yönetimi](/api-reference/core/api/errors) sayfasına bakın.
+
+## Hatalar
+
+Her hata yanıtı, aşağıdaki alanları içeren bir JSON nesnesi içerir:
+
+`code` · <span class="text-muted">String</span>
+: Makine tarafından okunabilir bir hata kodu. Hataları programatik olarak yönetmek için `message` ile eşleştirme yapmak yerine bu alanı kullanın.
+
+`message` · <span class="text-muted">String</span>
+: Hatanın insanlar tarafından okunabilir açıklaması.
+
+<details>
+  <summary>Yanıt örneği</summary>
+
+```text Example response
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "code": "ERROR_FORBIDDEN_MESSAGE",
+  "message": "You are forbidden to execute this operation."
+}
+```
+</details>
+
+## Hata kodları
+
+| Durum | Kod | Açıklama |
+| --- | --- | --- |
+| `400` | `TILE_INVALID_PARAMETERS` | İstek geçersiz bir sözdizimine veya hatalı biçimlendirilmiş parametrelere sahip. |
+| `400` | `TILE_INVALID_PARAMETER_NAME` | Bir sorgu parametresi adı tanınmıyor, örneğin yanlış yazılmış bir filtre. |
+| `400` | `TILE_INVALID_PARAMETER_VALUE` | Bir sorgu parametresi, bilinmeyen bir filtre değeri veya para birimi gibi desteklenmeyen bir değere sahip. |
+| `401` | `ERROR_UNAUTHORIZED_MESSAGE` | Bu işlemi yürütme yetkiniz yok. |
+| `403` | `ERROR_FORBIDDEN_MESSAGE` | İstek yasaklanmış, örneğin [yetkilendirme başlıkları](/api-reference/core/api-rest/environment#yetkilendirme-başlıkları) eksik olduğu için. |
+| `404` | `ERROR_NOT_FOUND_MESSAGE` | İstenen kaynak bulunamadı. |
+| `429` | `RATE_LIMIT_EXCEEDED` | Hız sınırı aşıldı. [Hız sınırlaması](/api-reference/core/api-rest/rate-limiting) sayfasına bakın. |
+
+<details>
+  <summary>Var olmayan bir sorgu parametresi adı kullanma</summary>
+  Uç noktanın tanımadığı bir sorgu parametresi `400` hatası döndürür ve mesaj parametrenin adını belirtir.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_type[]=VAN
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_NAME",
+  "message": "Invalid parameter name 'vehicle_type'."
+}
+```
+</details>
+
+<details>
+  <summary>Var olmayan bir filtre değeri isteme</summary>
+  Desteklemediği bir değer alan filtre `400` hatası döndürür ve mesaj, filtrenin kabul ettiği değerleri listeler.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=Bananas
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_VALUE",
+  "message": "Invalid parameter 'vehicle_types': found string Bananas but expected one of VAN, RIGID, TRUCK_WITH_TRAILER."
+}
+```
+</details>
+
+### Yerelleştirme
+
+Hata mesajlarını doğru şekilde yönetmek ve yerelleştirmek için `message` yerine `code` kullanın. `message` yalnızca geliştirici bağlamı için kullanılmalı, son kullanıcılara gösterilmemelidir.

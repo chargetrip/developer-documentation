@@ -1,0 +1,79 @@
+---
+title: 错误处理
+description: "了解 REST API 如何通过标准 HTTP 状态码和机器可读的错误代码返回错误。"
+tag: Rest
+---
+
+REST API 通过标准 HTTP 状态码和描述错误的 JSON 正文返回错误。与 GraphQL API 不同，请求要么整体成功，要么整体失败，因此 HTTP 状态码可以可靠地告诉您请求是否失败。有关 GraphQL API，请参阅 [GraphQL 错误处理](/api-reference/core/api/errors)。
+
+## 错误
+
+每个错误响应都包含一个具有以下字段的 JSON 对象：
+
+`code` · <span class="text-muted">String</span>
+: 机器可读的错误代码。请使用此字段以编程方式处理错误，而不是匹配 `message`。
+
+`message` · <span class="text-muted">String</span>
+: 对错误的可读描述。
+
+<details>
+  <summary>响应示例</summary>
+
+```text Example response
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "code": "ERROR_FORBIDDEN_MESSAGE",
+  "message": "You are forbidden to execute this operation."
+}
+```
+</details>
+
+## 错误代码
+
+| 状态 | 代码 | 描述 |
+| --- | --- | --- |
+| `400` | `TILE_INVALID_PARAMETERS` | 请求的语法无效或参数格式错误。 |
+| `400` | `TILE_INVALID_PARAMETER_NAME` | 无法识别某个查询参数名称，例如拼写错误的筛选。 |
+| `400` | `TILE_INVALID_PARAMETER_VALUE` | 某个查询参数的值不受支持，例如未知的筛选值或货币。 |
+| `401` | `ERROR_UNAUTHORIZED_MESSAGE` | 您无权执行此操作。 |
+| `403` | `ERROR_FORBIDDEN_MESSAGE` | 请求被禁止，例如因为缺少[授权请求头](/api-reference/core/api-rest/environment#授权请求头)。 |
+| `404` | `ERROR_NOT_FOUND_MESSAGE` | 未找到请求的资源。 |
+| `429` | `RATE_LIMIT_EXCEEDED` | 已超出速率限制。请参阅[速率限制](/api-reference/core/api-rest/rate-limiting)。 |
+
+<details>
+  <summary>使用不存在的查询参数名称</summary>
+  端点无法识别的查询参数会返回 `400` 错误，并且消息中会指明该参数。
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_type[]=VAN
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_NAME",
+  "message": "Invalid parameter name 'vehicle_type'."
+}
+```
+</details>
+
+<details>
+  <summary>请求不存在的筛选值</summary>
+  当筛选收到不支持的值时，会返回 `400` 错误，并且消息中会列出该筛选接受的值。
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=Bananas
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_VALUE",
+  "message": "Invalid parameter 'vehicle_types': found string Bananas but expected one of VAN, RIGID, TRUCK_WITH_TRAILER."
+}
+```
+</details>
+
+### 本地化
+
+要正确处理和本地化错误消息，请使用 `code` 而不是 `message`。`message` 仅应用于为开发者提供上下文，不应向最终用户显示。

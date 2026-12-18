@@ -18,6 +18,8 @@ Pour demander des attributs de station spécifiques, ajoutez le paramètre de re
 https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&station_properties[]={selector2}&station_properties[]={selector3}
 ```
 
+Les noms de sélecteur invalides renvoient une erreur `400`. Consultez la [gestion des erreurs](/api-reference/core/api-rest/errors#codes-derreur).
+
 ## Sélecteurs disponibles
 Les sélecteurs s'appliquent uniquement aux **entités de station** ; les entités de regroupement ne sont pas affectées et renvoient toujours `count` et `expansion_zoom`.
 

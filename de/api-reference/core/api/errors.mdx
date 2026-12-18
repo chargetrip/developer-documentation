@@ -3,7 +3,7 @@ title: "Fehlerbehandlung"
 description: "Erfahren Sie, wie die API Fehler zusammen mit Teildaten zurückgibt und warum Sie den Antwort-Body prüfen sollten, statt sich auf den HTTP-Statuscode zu verlassen."
 ---
 
-Die API gibt Fehler als Teil einer normalen Antwort zurück, zusammen mit allen Daten, die dennoch aufgelöst werden konnten. Eine Anfrage kann teilweise erfolgreich sein, daher genügt es nicht, nur den HTTP-Statuscode zu prüfen, um einen Fehler zu erkennen.
+Die API gibt Fehler als Teil einer normalen Antwort zurück, zusammen mit allen Daten, die dennoch aufgelöst werden konnten. Eine Anfrage kann teilweise erfolgreich sein, daher genügt es nicht, nur den HTTP-Statuscode zu prüfen, um einen Fehler zu erkennen. Informationen zur REST API finden Sie unter [REST-Fehlerbehandlung](/api-reference/core/api-rest/errors).
 
 > [!WARNING] Teilantworten
 > Die API gibt für die meisten Anfragen HTTP 200 zurück, auch wenn sie Fehler enthalten. Prüfen Sie den Antwort-Body immer auf ein `errors`-Array, statt sich auf den HTTP-Statuscode zu verlassen, da `data` und `errors` gemeinsam zurückgegeben werden können.
@@ -22,7 +22,7 @@ Jeder Fehler wird im obersten `errors`-Array zurückgegeben, zusammen mit `data`
 : Der Pfad zum Feld, das den Fehler verursacht hat, zum Beispiel `["vehicleList"]`.
 
 `extensions.exception.code` · <span class="text-muted">String</span>
-: Ein maschinenlesbarer Fehlercode. Verwenden Sie dieses Feld, um Fehler programmatisch zu behandeln, statt auf `message` zu prüfen.
+: Ein maschinenlesbarer Fehlercode. Verwenden Sie dieses Feld, um Fehler programmatisch zu behandeln, statt auf `message` zu prüfen. Welche Codes eine Operation zurückgeben kann, finden Sie im Abschnitt **Fehler** ihrer Seite, zum Beispiel bei [`vehicleList`](/api-reference/core/vehicle/query-vehicles#exceptions).
 
 `extensions.exception.status` · <span class="text-muted">Integer</span>
 : Der HTTP-Statuscode, der dem Fehler entspricht, zum Beispiel `403`.

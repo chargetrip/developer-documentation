@@ -1,0 +1,79 @@
+---
+title: Gestione degli errori
+description: "Scopri come l'API REST restituisce gli errori con codici di stato HTTP standard e un codice di errore leggibile dalle macchine."
+tag: Rest
+---
+
+L'API REST restituisce gli errori con un codice di stato HTTP standard e un corpo JSON che descrive l'errore. A differenza dell'API GraphQL, una richiesta riesce o fallisce nel suo complesso, quindi il codice di stato HTTP indica in modo affidabile se una richiesta non è riuscita. Per l'API GraphQL, consulta la [gestione degli errori GraphQL](/api-reference/core/api/errors).
+
+## Errori
+
+Ogni risposta di errore contiene un oggetto JSON con i seguenti campi:
+
+`code` · <span class="text-muted">String</span>
+: Un codice di errore leggibile dalle macchine. Usa questo campo per gestire gli errori a livello di programmazione, anziché confrontare `message`.
+
+`message` · <span class="text-muted">String</span>
+: Una descrizione leggibile dell'errore.
+
+<details>
+  <summary>Esempio di risposta</summary>
+
+```text Example response
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "code": "ERROR_FORBIDDEN_MESSAGE",
+  "message": "You are forbidden to execute this operation."
+}
+```
+</details>
+
+## Codici di errore
+
+| Stato | Codice | Descrizione |
+| --- | --- | --- |
+| `400` | `TILE_INVALID_PARAMETERS` | La richiesta ha una sintassi non valida o parametri malformati. |
+| `400` | `TILE_INVALID_PARAMETER_NAME` | Il nome di un parametro di query non è riconosciuto, ad esempio un filtro scritto in modo errato. |
+| `400` | `TILE_INVALID_PARAMETER_VALUE` | Un parametro di query ha un valore non supportato, come un valore di filtro o una valuta sconosciuti. |
+| `401` | `ERROR_UNAUTHORIZED_MESSAGE` | Non sei autorizzato a eseguire questa operazione. |
+| `403` | `ERROR_FORBIDDEN_MESSAGE` | La richiesta è vietata, ad esempio perché mancano gli [header di autorizzazione](/api-reference/core/api-rest/environment#header-di-autorizzazione). |
+| `404` | `ERROR_NOT_FOUND_MESSAGE` | La risorsa richiesta non è stata trovata. |
+| `429` | `RATE_LIMIT_EXCEEDED` | Il limite di frequenza è stato superato. Consulta la [limitazione della frequenza](/api-reference/core/api-rest/rate-limiting). |
+
+<details>
+  <summary>Usare un nome di parametro di query che non esiste</summary>
+  Un parametro di query che l'endpoint non riconosce restituisce un errore `400` e il messaggio indica il nome del parametro.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_type[]=VAN
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_NAME",
+  "message": "Invalid parameter name 'vehicle_type'."
+}
+```
+</details>
+
+<details>
+  <summary>Richiedere un valore di filtro che non esiste</summary>
+  Un filtro che riceve un valore non supportato restituisce un errore `400` e il messaggio elenca i valori accettati dal filtro.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=Bananas
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_VALUE",
+  "message": "Invalid parameter 'vehicle_types': found string Bananas but expected one of VAN, RIGID, TRUCK_WITH_TRAILER."
+}
+```
+</details>
+
+### Localizzazione
+
+Per gestire e localizzare correttamente i messaggi di errore, usa `code` anziché `message`. `message` deve essere usato solo come contesto per gli sviluppatori e non va mostrato agli utenti finali.

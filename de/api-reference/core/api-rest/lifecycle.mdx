@@ -1,0 +1,81 @@
+---
+title: "Lebenszyklus"
+description: "Erfahren Sie, wie die REST API versioniert wird, worin sich Breaking und Non-Breaking Changes unterscheiden und wie Verwerfungen gehandhabt werden."
+tag: Rest
+---
+
+Die REST API wird über ihre Basis-URL versioniert, zum Beispiel `https://api.chargetrip.io/v2`. Non-Breaking Changes werden fortlaufend in der neuesten Version veröffentlicht, Breaking Changes dagegen nur in einer neuen Version eingeführt. So können Sie Breaking Changes nach Ihrem eigenen Zeitplan übernehmen.
+
+Diese Seite beschreibt, wie sich Versionen weiterentwickeln, die Arten von Änderungen (Breaking vs. Non-Breaking) und wie Verwerfungen gehandhabt werden. Informationen zur GraphQL API finden Sie unter [GraphQL-Lebenszyklus](/api-reference/core/api/lifecycle).
+
+## Versionierungsmodell
+
+Jede Änderung ist entweder Non-Breaking oder Breaking. Non-Breaking Changes werden direkt in der neuesten Version ergänzt. Breaking Changes erfordern immer eine neue Version. Danach wird die vorherige Version verworfen und nach 12 Monaten entfernt.
+
+
+## Arten von Änderungen
+Änderungen werden in zwei Kategorien eingeteilt: Non-Breaking und Breaking.
+
+### Non-Breaking Changes
+Abwärtskompatible Ergänzungen, die bestehende Integrationen nicht stören. Sie werden fortlaufend ohne Vorankündigung in der neuesten Version veröffentlicht.
+
+Zu den Non-Breaking Changes gehören:
+
+- Hinzufügen eines neuen Endpunkts.
+- Hinzufügen eines neuen optionalen Query-Parameters, etwa eines Selektors oder Filters.
+- Hinzufügen eines neuen optionalen Anfrage-Headers.
+- Hinzufügen eines neuen Felds zu einer Antwort.
+- Hinzufügen eines neuen Antwort-Headers.
+- Hinzufügen eines neuen Werts zu einem bestehenden Enum.
+
+#### Auf Non-Breaking Changes vorbereiten
+
+Non-Breaking Changes können dennoch Clients beeinträchtigen, die starre Annahmen treffen. So bleiben Integrationen robust:
+
+- Vermeiden Sie strikte Deserialisierung, die fehlschlägt, wenn zusätzliche Felder in Antworten auftauchen.
+- Ignorieren Sie Antwort-Header, die Ihre Anwendung nicht verwendet.
+- Enums wachsen im Lauf der Zeit. Implementieren Sie in der Client-Logik immer einen Standardfall als Fallback.
+
+#### Verwerfung von Feldern
+
+Ein Feld kann in der neuesten Version verworfen werden, wenn es ersetzt oder auslaufen gelassen wird. Falls zutreffend, wird gleichzeitig ein alternatives Feld hinzugefügt, und die Verwerfung wird in der API-Referenz angekündigt. Das verworfene Feld bleibt in dieser Version verfügbar und funktionsfähig. Es wird erst in der nächsten Version der API entfernt.
+
+### Breaking Changes und Verwerfungen
+
+Ein Breaking Change kann aktive bestehende Integrationen beeinträchtigen. Daher werden Breaking Changes nur in einer neuen Version eingeführt, und die vorherige Version durchläuft einen 12-monatigen Verwerfungsprozess.
+
+Zu den Breaking Changes gehören:
+
+- Entfernen eines bestehenden Endpunkts.
+- Entfernen oder Umbenennen eines Query-Parameters.
+- Entfernen oder Umbenennen eines Antwortfelds.
+- Hinzufügen eines neuen erforderlichen Query-Parameters.
+- Ändern eines optionalen Query-Parameters zu erforderlich.
+- Ändern des Datentyps eines Query-Parameters oder Antwortfelds.
+- Entfernen von Enum-Werten.
+- Hinzufügen einer neuen Validierungsregel zu einem bestehenden Query-Parameter.
+- Ändern des Verhaltens eines bestehenden Query-Parameters.
+- Ändern der Anforderungen an Authentifizierung oder Autorisierung.
+
+#### Verwerfungszeitplan
+
+Wenn ein Breaking Change eingeführt wird, folgt er einem strikten Zeitplan in vier Phasen:
+
+1. **Veröffentlichung einer neuen Version**
+    Die Breaking Changes werden in einer neuen Version der API eingeführt, zum Beispiel `/v3`. Felder, die in der vorherigen Version verworfen wurden, werden aus der neuen Version entfernt.
+2. **Ankündigung der Verwerfung**
+    Die vorherige Version wird als verworfen gekennzeichnet, und ein Sunset-Datum wird 12 Monate nach der Ankündigung festgelegt. Die Verwerfung und das Sunset-Datum werden über die [Nachverfolgungskanäle](#verwerfungen-nachverfolgen) angekündigt.
+3. **Sunset-Zeitraum (Monate 1–12)**
+    Die verworfene Version bleibt voll funktionsfähig. Integratoren sollten ihre Anwendungen in diesem 12-monatigen Zeitraum auf die neue Version migrieren.
+4. **Endgültiges Entfernen**
+    Zum Sunset-Datum wird die verworfene Version endgültig entfernt. Alle folgenden Anfragen an sie schlagen fehl.
+
+> [!TIP] Migrationen frühzeitig planen
+> Um Fehler und Dienstunterbrechungen zu vermeiden, schließen Sie Ihre Migrationen vor dem geplanten Sunset-Datum ab.
+
+#### Verwerfungen nachverfolgen
+
+Erkennen und verfolgen Sie bevorstehende Einstellungen:
+
+- Sehen Sie sich verworfene Endpunkte und Felder in der API-Referenz an.
+- Sehen Sie sich Sunset-Daten und Migrationsleitfäden im [Verwerfungsportal](/deprecations) an.
