@@ -5,6 +5,9 @@ description: "Base URLs, subscription transports, and authentication headers for
 
 These endpoints apply only to the Chargetrip GraphQL API. Queries and mutations use a single HTTPS endpoint, while subscriptions support two transports: WebSockets (WSS) and Server-Sent Events (SSE).
 
+> [!TIP] GraphQL or REST
+> Every service uses the GraphQL API, except the [tile service](/api-reference/core/tiles/mvt), which uses the REST API.
+
 ## Endpoints
 
 ### Queries and mutations
@@ -53,7 +56,7 @@ Retrieve your credentials from your Chargetrip project settings. Include the req
 : Android SHA fingerprint. Required only when SHA fingerprint restrictions are enabled.
 
 > [!TIP] Secure your keys
-> Keep credentials on your backend behind your own authentication and restrict your app to machine-to-machine (M2M) access rather than exposing keys in a browser or mobile client. See [Security](/api-reference/core/api/security) for all restriction types.
+> Keep credentials on your backend behind your own authentication and restrict your app by IP address rather than exposing keys in a browser or mobile client. See [Security](/api-reference/core/api/security) for all restriction types.
 
 ## Sending an authorized request
 

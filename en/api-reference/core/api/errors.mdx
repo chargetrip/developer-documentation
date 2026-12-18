@@ -3,7 +3,7 @@ title: Error handling
 description: "Understand how the API returns errors alongside partial data, and why you should check the response body instead of relying on the HTTP status code."
 ---
 
-The API returns errors as part of a normal response, alongside any data that was still resolved. A request can partially succeed, so checking the HTTP status code alone is not enough to detect an error.
+The API returns errors as part of a normal response, alongside any data that was still resolved. A request can partially succeed, so checking the HTTP status code alone is not enough to detect an error. For the REST API, see [REST error handling](/api-reference/core/api-rest/errors).
 
 > [!WARNING] Partial responses
 > The API returns HTTP 200 for most requests, even when they include errors. Always check the response body for an `errors` array, rather than relying on the HTTP status code, since `data` and `errors` can be returned together.
@@ -22,7 +22,7 @@ Each error is returned in the top-level `errors` array, alongside `data`.
 : The path to the field that caused the error, for example `["vehicleList"]`.
 
 `extensions.exception.code` · <span class="text-muted">String</span>
-: A machine-readable error code. Use this field to handle errors programmatically, rather than matching on `message`.
+: A machine-readable error code. Use this field to handle errors programmatically, rather than matching on `message`. The codes each operation can return are listed in the **Errors** section of its page, for example [`vehicleList`](/api-reference/core/vehicle/query-vehicles#exceptions).
 
 `extensions.exception.status` · <span class="text-muted">Integer</span>
 : The HTTP status code that corresponds to the error, for example `403`.

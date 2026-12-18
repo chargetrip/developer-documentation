@@ -23,6 +23,8 @@ Filter parameters can be appended to the request URL as query strings to any of 
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{filter_n}
 ```
 
+Invalid filter names or values return a `400` error. See [error handling](/api-reference/core/api-rest/errors#error-codes).
+
 ## Levels
 
 Filters can exist on two levels: EVSE level or station level, each with their own impact and results as described below.
@@ -94,6 +96,8 @@ The `currency` query parameter is supported across the Tile Service endpoint (`t
   - Status: `400 Bad Request`
   - Code: `TILE_INVALID_PARAMETER_VALUE`
   - Message: `Invalid parameter 'currency': found string {invalid currency} but expected one of {supported currencies}.`
+
+See [error handling](/api-reference/core/api-rest/errors#error-codes) for all error codes.
 
 ```bash Example URL
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=USD

@@ -1,9 +1,13 @@
 ---
 title: "Environnement"
 description: "URL de base, points de terminaison des tuiles, en-têtes d'authentification et en-têtes de réponse de l'API REST Chargetrip."
+tag: Rest
 ---
 
 Ces paramètres s'appliquent uniquement à l'API REST Chargetrip, qui fournit les données des stations via le service de tuiles. Pour l'API GraphQL, consultez l'[environnement GraphQL](/api-reference/core/api/environment).
+
+> [!TIP] GraphQL ou REST
+> Tous les services utilisent l'API GraphQL, sauf le [service de tuiles](/api-reference/core/tiles/mvt), qui utilise l'API REST.
 
 ## URL de base
 
@@ -15,11 +19,11 @@ https://api.chargetrip.io/v2
 
 ## Points de terminaison
 
-| Point de terminaison | Description |
-| --- | --- |
-| [`/station/{z}/{x}/{y}/tile.mvt`](/api-reference/core/tiles/mvt) | Données des stations sous forme de Mapbox Vector Tiles, encodées en Protocol Buffers. |
-| [`/station/{z}/{x}/{y}/tile.json`](/api-reference/core/tiles/json) | Données des stations sous forme de tuiles JSON. |
-| [`/station/count`](/api-reference/core/tiles/count) | Nombre total de stations de recharge. |
+| Nom | Description | URL |
+| --- | --- | --- |
+| [MVT](/api-reference/core/tiles/mvt) | Données des stations sous forme de Mapbox Vector Tiles, encodées en Protocol Buffers. | `/station/{z}/{x}/{y}/tile.mvt` |
+| [JSON](/api-reference/core/tiles/json) | Données des stations sous forme de tuiles JSON. | `/station/{z}/{x}/{y}/tile.json` |
+| [Nombre](/api-reference/core/tiles/count) | Nombre total de stations de recharge. | `/station/count` |
 
 Affinez les résultats avec des [filtres](/api-reference/core/tiles/filters) et choisissez les champs de station renvoyés avec des [sélecteurs](/api-reference/core/tiles/selectors).
 
@@ -40,11 +44,11 @@ Récupérez vos identifiants dans les paramètres de votre projet Chargetrip. In
 : Empreinte SHA Android. Obligatoire uniquement lorsque les restrictions d'empreinte SHA sont activées.
 
 > [!TIP] Protégez vos clés
-> Conservez vos identifiants sur votre backend, derrière votre propre authentification, et limitez votre application à un accès de machine à machine (M2M) plutôt que d'exposer les clés dans un navigateur ou un client mobile. Consultez [Sécurité](/api-reference/core/api/security) pour tous les types de restriction.
+> Conservez vos identifiants sur votre backend, derrière votre propre authentification, et limitez votre application par adresse IP plutôt que d'exposer les clés dans un navigateur ou un client mobile. Consultez [Sécurité](/api-reference/core/api/security) pour tous les types de restriction.
 
 ## En-têtes de réponse
 
-Chaque réponse REST, y compris en cas d'échec, contient des en-têtes `x-ratelimit-*` qui décrivent votre quota actuel. Chaque requête coûte 1 unité. Consultez [Limitation de débit](/api-reference/core/api/rate-limiting#api-rest) pour plus de détails.
+Chaque réponse REST, y compris en cas d'échec, contient des en-têtes `x-ratelimit-*` qui décrivent votre quota actuel. Chaque requête coûte 1 unité. Consultez [Limitation de débit](/api-reference/core/api-rest/rate-limiting) pour plus de détails.
 
 ## Envoyer une requête autorisée
 

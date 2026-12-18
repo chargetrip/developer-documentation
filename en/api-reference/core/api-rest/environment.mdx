@@ -1,9 +1,13 @@
 ---
 title: Environment
 description: "Base URL, tile endpoints, authentication headers, and response headers for the Chargetrip REST API."
+tag: Rest
 ---
 
 These settings apply only to the Chargetrip REST API, which serves station data through the tile service. For the GraphQL API, see the [GraphQL environment](/api-reference/core/api/environment).
+
+> [!TIP] GraphQL or REST
+> Every service uses the GraphQL API, except the [tile service](/api-reference/core/tiles/mvt), which uses the REST API.
 
 ## Base URL
 
@@ -15,11 +19,11 @@ https://api.chargetrip.io/v2
 
 ## Endpoints
 
-| Endpoint | Description |
-| --- | --- |
-| [`/station/{z}/{x}/{y}/tile.mvt`](/api-reference/core/tiles/mvt) | Station data as Mapbox Vector Tiles, encoded as Protocol Buffers. |
-| [`/station/{z}/{x}/{y}/tile.json`](/api-reference/core/tiles/json) | Station data as JSON tiles. |
-| [`/station/count`](/api-reference/core/tiles/count) | Total number of charging stations. |
+| Name | Description | URL |
+| --- | --- | --- |
+| [MVT](/api-reference/core/tiles/mvt) | Station data as Mapbox Vector Tiles, encoded as Protocol Buffers. | `/station/{z}/{x}/{y}/tile.mvt` |
+| [JSON](/api-reference/core/tiles/json) | Station data as JSON tiles. | `/station/{z}/{x}/{y}/tile.json` |
+| [Count](/api-reference/core/tiles/count) | Total number of charging stations. | `/station/count` |
 
 Narrow down results with [filters](/api-reference/core/tiles/filters) and choose the returned station fields with [selectors](/api-reference/core/tiles/selectors).
 
@@ -40,11 +44,11 @@ Retrieve your credentials from your Chargetrip project settings. Include the req
 : Android SHA fingerprint. Required only when SHA fingerprint restrictions are enabled.
 
 > [!TIP] Secure your keys
-> Keep credentials on your backend behind your own authentication and restrict your app to machine-to-machine (M2M) access rather than exposing keys in a browser or mobile client. See [Security](/api-reference/core/api/security) for all restriction types.
+> Keep credentials on your backend behind your own authentication and restrict your app by IP address rather than exposing keys in a browser or mobile client. See [Security](/api-reference/core/api/security) for all restriction types.
 
 ## Response headers
 
-Every REST response, including failed ones, carries `x-ratelimit-*` headers describing your current quota. Each request costs 1 unit. See [Rate limiting](/api-reference/core/api/rate-limiting#rest-api) for details.
+Every REST response, including failed ones, carries `x-ratelimit-*` headers describing your current quota. Each request costs 1 unit. See [Rate limiting](/api-reference/core/api-rest/rate-limiting) for details.
 
 ## Sending an authorized request
 

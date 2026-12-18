@@ -3,7 +3,7 @@ title: "Sécurité"
 description: "Empêchez l'utilisation non autorisée de vos applications en restreignant la plateforme ou l'origine pouvant envoyer des requêtes avec votre identifiant d'application."
 ---
 
-Les en-têtes envoyés avec une requête, dont `x-app-id`, sont visibles par quiconque inspecte le trafic réseau. Pour empêcher l'utilisation non autorisée de vos applications, appliquez une restriction qui limite la plateforme ou l'origine pouvant l'utiliser.
+Les en-têtes envoyés avec une requête, dont `x-app-id`, sont visibles par quiconque inspecte le trafic réseau. Pour empêcher l'utilisation non autorisée de vos applications, appliquez une restriction qui limite la plateforme ou l'origine pouvant l'utiliser. Les restrictions se configurent par application, dans les paramètres de votre projet dans le <a href="https://account.chargetrip.io" target="_blank" rel="noopener noreferrer">tableau de bord</a>.
 
 > [!WARNING] Une seule restriction par application
 > Une seule restriction peut être appliquée par application. Pour combiner des restrictions, par exemple un client web et un client mobile, créez une application distincte pour chacun.
@@ -16,7 +16,7 @@ Quatre types de restriction sont disponibles, chacun adapté à une plateforme o
 
 Restreignez une application web via le référent HTTP, appliqué à l'en-tête `x-app-id`. Plusieurs URL peuvent être ajoutées à une même application.
 
-### Machine à machine (M2M)
+### Adresse IP
 
 Restreignez la communication de serveur à serveur via l'adresse IP (IPv4 et IPv6 sont pris en charge), configurée dans le tableau de bord de l'application. C'est l'option la plus sûre, car les identifiants n'atteignent jamais un navigateur ni un appareil.
 

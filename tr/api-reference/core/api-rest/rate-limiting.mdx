@@ -1,0 +1,30 @@
+---
+title: Hız sınırlaması
+description: "REST API'nin istekleri nasıl sınırladığını ve hız sınırı durumunuzu yanıt başlıklarından nasıl okuyacağınızı öğrenin."
+tag: Rest
+---
+
+API, istekleri <a href="https://en.wikipedia.org/wiki/Leaky_bucket" target="_blank" rel="noopener noreferrer">sızdıran kova algoritması</a> ile sınırlar. Her istek belirli sayıda birime mal olur ve bu birimler kovadan sabit bir hızla sızar. Bu, kısa süreli ani artışlara izin verirken trafiğin sabit bir hızda akmasını sağlar. GraphQL API için [GraphQL hız sınırlaması](/api-reference/core/api/rate-limiting) sayfasına bakın.
+
+## Hız sınırı
+
+REST API için hız sınırlaması [tile hizmetine](/api-reference/core/tiles/mvt) uygulanır. GraphQL API'den farklı olarak hız sınırı durumu HTTP yanıt başlıkları aracılığıyla döndürülür ve her isteğin maliyeti sabit olarak 1 birimdir. Bu başlıklar, başarısız olanlar dahil her istekte döndürülür.
+
+`x-ratelimit-cost` · <span class="text-muted">Integer</span>
+: Geçerli isteğin birim cinsinden maliyeti. REST istekleri için her zaman `1`.
+
+`x-ratelimit-limit` · <span class="text-muted">Integer</span>
+: Geçerli hız sınırı penceresinde izin verilen birim cinsinden en yüksek maliyet.
+
+`x-ratelimit-used` · <span class="text-muted">Integer</span>
+: Bu pencerede şimdiye kadar tüketilen birim sayısı.
+
+`x-ratelimit-remaining` · <span class="text-muted">Integer</span>
+: Sınıra ulaşmadan önce hâlâ kullanabileceğiniz birim sayısı.
+
+`x-ratelimit-reset` · <span class="text-muted">Integer</span>
+: Kotanın ne zaman yenileneceğini gösteren, saniye cinsinden bir UNIX zaman damgası.
+
+## Geçerli sınırlar
+
+Hız sınırları müşteri başına, bir dakikalık pencerede uygulanır. Henüz varsayılan bir sınır yoktur. Varsayılan sınırlar 2027'de devreye alınana kadar sınırlar her müşteri için ayrı ayrı yapılandırılır.

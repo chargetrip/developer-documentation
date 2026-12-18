@@ -1,0 +1,83 @@
+---
+title: Lifecycle
+description: "Learn how the REST API is versioned, the difference between breaking and non-breaking changes, and how deprecations are managed."
+tag: Rest
+---
+
+The REST API is versioned through its base URL, for example `https://api.chargetrip.io/v2`. Non-breaking changes are released continuously on the latest version, while breaking changes are only introduced in a new version. This lets you adopt breaking changes on your own schedule.
+
+This page outlines how versions evolve, the types of changes (breaking vs. non-breaking), and how deprecations are managed. For the GraphQL API, see the [GraphQL lifecycle](/api-reference/core/api/lifecycle).
+
+## Versioning model
+
+Every change is either non-breaking or breaking. Non-breaking changes are added to the latest version in place. Breaking changes always require a new version, after which the previous version is deprecated and removed after 12 months.
+
+
+## Types of changes
+Changes are classified into two categories, non-breaking and breaking.
+
+### Non-breaking changes
+Backward-compatible additions that do not disrupt existing integrations. These are released continuously on the latest version without advance notice.
+
+Non-breaking changes include:
+
+- Adding a new endpoint.
+- Adding a new optional query parameter, such as a selector or filter.
+- Adding a new optional request header.
+- Adding a new field to a response.
+- Adding a new response header.
+- Adding a new value to an existing enum.
+
+#### Building for non-breaking changes
+
+Non-breaking changes can still affect clients that make rigid assumptions. To keep integrations resilient:
+
+- Avoid strict deserialization that fails when extra fields appear in responses.
+- Ignore response headers your application does not use.
+- Enums expand over time. Always implement a fallback default case in client logic.
+
+#### Field deprecations
+
+A field can be deprecated on the latest version when it is replaced or phased out. If applicable, an alternative field is added at the same time, and the deprecation is announced in the API reference. The deprecated field remains available and functional on that version. It is only removed in the next version of the API.
+
+### Breaking changes and deprecations
+
+A breaking change could break active existing integrations. As a consequence, breaking changes are only introduced in a new version, and the previous version passes through a 12-month deprecation process.
+
+Breaking changes include:
+
+- Removing an existing endpoint.
+- Removing or renaming a query parameter.
+- Removing or renaming a response field.
+- Adding a new required query parameter.
+- Changing an optional query parameter to required.
+- Changing the data type of a query parameter or response field.
+- Removing enum values.
+- Adding a new validation rule to an existing query parameter.
+- Altering the behavior of an existing query parameter.
+- Changing authentication or authorization requirements.
+
+#### Deprecation timeline
+
+When a breaking change is introduced, it follows a strict four-phase timeline:
+
+1. **New version release**
+    The breaking changes are introduced in a new version of the API, for example `/v3`. Fields that were deprecated on the previous version are removed from the new version.
+2. **Deprecation announcement**
+    The previous version is marked as deprecated, and a sunset date is set 12 months after the announcement. The deprecation and sunset date are announced through the [tracking channels](#tracking-deprecations).
+3. **Sunset window (months 1–12)**
+    The deprecated version remains fully operational. Integrators should migrate their applications to the new version during this 12-month window.
+4. **Permanent removal**
+    At the sunset date, the deprecated version is permanently removed. Any subsequent requests to it will fail.
+
+> [!TIP] Plan migrations early
+> To prevent errors and service disruption, complete your migrations before the scheduled sunset date.
+
+#### Tracking deprecations
+
+Identify and track upcoming retirements:
+
+- Review deprecated endpoints and fields in the API reference.
+- Review sunset dates and migration guides in the [deprecations portal](/deprecations).
+
+

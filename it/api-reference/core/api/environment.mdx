@@ -5,6 +5,9 @@ description: "URL di base, trasporti per le subscription e header di autenticazi
 
 Questi endpoint si applicano solo all'API GraphQL di Chargetrip. Query e mutation utilizzano un unico endpoint HTTPS, mentre le subscription supportano due trasporti: WebSocket (WSS) e Server-Sent Events (SSE).
 
+> [!TIP] GraphQL o REST
+> Tutti i servizi utilizzano l'API GraphQL, tranne il [servizio di tile](/api-reference/core/tiles/mvt), che utilizza l'API REST.
+
 ## Endpoint
 
 ### Query e mutation
@@ -53,7 +56,7 @@ Recupera le tue credenziali dalle impostazioni del tuo progetto Chargetrip. Incl
 : Impronta SHA Android. Obbligatoria solo quando le restrizioni sull'impronta SHA sono attive.
 
 > [!TIP] Proteggi le tue chiavi
-> Conserva le credenziali sul tuo backend, dietro la tua autenticazione, e limita la tua app all'accesso machine-to-machine (M2M) anziché esporre le chiavi in un browser o in un client mobile. Consulta [Sicurezza](/api-reference/core/api/security) per tutti i tipi di restrizione.
+> Conserva le credenziali sul tuo backend, dietro la tua autenticazione, e limita la tua app per indirizzo IP anziché esporre le chiavi in un browser o in un client mobile. Consulta [Sicurezza](/api-reference/core/api/security) per tutti i tipi di restrizione.
 
 ## Inviare una richiesta autorizzata
 

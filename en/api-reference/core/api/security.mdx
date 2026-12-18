@@ -3,7 +3,7 @@ title: Security
 description: "Prevent unauthorized use of your applications by restricting which platform or origin can send requests with your app ID."
 ---
 
-Headers sent with a request, including `x-app-id`, are visible to anyone who inspects network traffic. To prevent unauthorized use of your applications, apply a restriction that limits which platform or origin can use it.
+Headers sent with a request, including `x-app-id`, are visible to anyone who inspects network traffic. To prevent unauthorized use of your applications, apply a restriction that limits which platform or origin can use it. Restrictions are configured per application, in your project settings in the <a href="https://account.chargetrip.io" target="_blank" rel="noopener noreferrer">dashboard</a>.
 
 > [!WARNING] One restriction per application
 > Only one restriction can be applied per application. To combine restrictions, for example a web and a mobile client, create a separate application for each.
@@ -16,7 +16,7 @@ Four restriction types are available, each suited to a different platform or com
 
 Restrict a web application via HTTP referrer, applied to the `x-app-id` header. Multiple URLs can be added to a single application.
 
-### Machine-to-machine (M2M)
+### IP address
 
 Restrict server-to-server communication via IP address (IPv4 and IPv6 are supported), configured in the app dashboard. This is the most secure option, since credentials never reach a browser or device.
 

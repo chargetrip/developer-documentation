@@ -3,7 +3,7 @@ title: "Sicherheit"
 description: "Verhindern Sie die unbefugte Nutzung Ihrer Anwendungen, indem Sie einschränken, welche Plattform oder welcher Ursprung Anfragen mit Ihrer App-ID senden darf."
 ---
 
-Mit einer Anfrage gesendete Header, einschließlich `x-app-id`, sind für jeden sichtbar, der den Netzwerkverkehr untersucht. Um die unbefugte Nutzung Ihrer Anwendungen zu verhindern, wenden Sie eine Beschränkung an, die festlegt, welche Plattform oder welcher Ursprung sie verwenden darf.
+Mit einer Anfrage gesendete Header, einschließlich `x-app-id`, sind für jeden sichtbar, der den Netzwerkverkehr untersucht. Um die unbefugte Nutzung Ihrer Anwendungen zu verhindern, wenden Sie eine Beschränkung an, die festlegt, welche Plattform oder welcher Ursprung sie verwenden darf. Beschränkungen konfigurieren Sie pro Anwendung in Ihren Projekteinstellungen im <a href="https://account.chargetrip.io" target="_blank" rel="noopener noreferrer">Dashboard</a>.
 
 > [!WARNING] Eine Beschränkung pro Anwendung
 > Pro Anwendung kann nur eine Beschränkung angewendet werden. Um Beschränkungen zu kombinieren, zum Beispiel für einen Web- und einen Mobile-Client, erstellen Sie für jeden eine eigene Anwendung.
@@ -16,7 +16,7 @@ Es stehen vier Beschränkungstypen zur Verfügung, jeweils für eine andere Plat
 
 Beschränken Sie eine Webanwendung über den HTTP-Referrer, der auf den Header `x-app-id` angewendet wird. Einer einzelnen Anwendung können mehrere URLs hinzugefügt werden.
 
-### Machine-to-Machine (M2M)
+### IP-Adresse
 
 Beschränken Sie die Server-zu-Server-Kommunikation über die IP-Adresse (IPv4 und IPv6 werden unterstützt), konfiguriert im App-Dashboard. Dies ist die sicherste Option, da Zugangsdaten nie einen Browser oder ein Gerät erreichen.
 

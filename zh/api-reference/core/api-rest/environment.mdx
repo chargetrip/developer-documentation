@@ -1,9 +1,13 @@
 ---
 title: 环境
 description: "Chargetrip REST API 的基础 URL、瓦片端点、身份验证请求头和响应头。"
+tag: Rest
 ---
 
 这些设置仅适用于 Chargetrip REST API，该 API 通过瓦片服务提供充电站数据。有关 GraphQL API，请参阅 [GraphQL 环境](/api-reference/core/api/environment)。
+
+> [!TIP] GraphQL 还是 REST
+> 除[瓦片服务](/api-reference/core/tiles/mvt)使用 REST API 外，所有服务均使用 GraphQL API。
 
 ## 基础 URL
 
@@ -15,11 +19,11 @@ https://api.chargetrip.io/v2
 
 ## 端点
 
-| 端点 | 描述 |
-| --- | --- |
-| [`/station/{z}/{x}/{y}/tile.mvt`](/api-reference/core/tiles/mvt) | 以 Mapbox Vector Tiles 格式提供的充电站数据，采用 Protocol Buffers 编码。 |
-| [`/station/{z}/{x}/{y}/tile.json`](/api-reference/core/tiles/json) | 以 JSON 瓦片格式提供的充电站数据。 |
-| [`/station/count`](/api-reference/core/tiles/count) | 充电站总数。 |
+| 名称 | 描述 | URL |
+| --- | --- | --- |
+| [MVT](/api-reference/core/tiles/mvt) | 以 Mapbox Vector Tiles 格式提供的充电站数据，采用 Protocol Buffers 编码。 | `/station/{z}/{x}/{y}/tile.mvt` |
+| [JSON](/api-reference/core/tiles/json) | 以 JSON 瓦片格式提供的充电站数据。 | `/station/{z}/{x}/{y}/tile.json` |
+| [计数](/api-reference/core/tiles/count) | 充电站总数。 | `/station/count` |
 
 使用[筛选](/api-reference/core/tiles/filters)缩小结果范围，并使用[选择器](/api-reference/core/tiles/selectors)选择返回的充电站字段。
 
@@ -40,11 +44,11 @@ https://api.chargetrip.io/v2
 : Android SHA 指纹。仅在启用 SHA 指纹限制时必填。
 
 > [!TIP] 保护您的密钥
-> 请将凭据保存在您的后端、置于您自己的身份验证之后，并将应用限制为机器对机器 (M2M) 访问，而不是在浏览器或移动客户端中暴露密钥。有关所有限制类型，请参阅[安全](/api-reference/core/api/security)。
+> 请将凭据保存在您的后端、置于您自己的身份验证之后，并按 IP 地址限制应用，而不是在浏览器或移动客户端中暴露密钥。有关所有限制类型，请参阅[安全](/api-reference/core/api/security)。
 
 ## 响应头
 
-每个 REST 响应（包括失败的响应）都会携带描述您当前配额的 `x-ratelimit-*` 响应头。每个请求消耗 1 个单位。详情请参阅[速率限制](/api-reference/core/api/rate-limiting#rest-api)。
+每个 REST 响应（包括失败的响应）都会携带描述您当前配额的 `x-ratelimit-*` 响应头。每个请求消耗 1 个单位。详情请参阅[速率限制](/api-reference/core/api-rest/rate-limiting)。
 
 ## 发送已授权的请求
 

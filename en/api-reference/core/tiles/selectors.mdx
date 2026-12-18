@@ -18,6 +18,8 @@ To request specific station attributes, append the `station_properties[]` query 
 https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&station_properties[]={selector2}&station_properties[]={selector3}
 ```
 
+Invalid selector names return a `400` error. See [error handling](/api-reference/core/api-rest/errors#error-codes).
+
 ## Available selectors
 Selectors only apply to **station features**, cluster features are unaffected and always return `count` and `expansion_zoom`.
 

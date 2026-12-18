@@ -1,0 +1,30 @@
+---
+title: Limitazione della frequenza
+description: "Scopri come l'API REST limita la frequenza delle richieste e come leggere lo stato del tuo limite di frequenza dagli header della risposta."
+tag: Rest
+---
+
+L'API limita la frequenza delle richieste usando un <a href="https://en.wikipedia.org/wiki/Leaky_bucket" target="_blank" rel="noopener noreferrer">algoritmo leaky bucket</a>. Ogni richiesta costa un certo numero di unità e queste unità escono dal bucket a una velocità costante. Questo mantiene il traffico a un ritmo regolare, consentendo comunque brevi picchi. Per l'API GraphQL, consulta la [limitazione della frequenza GraphQL](/api-reference/core/api/rate-limiting).
+
+## Limite di frequenza
+
+La limitazione della frequenza per l'API REST si applica al [servizio di tile](/api-reference/core/tiles/mvt). A differenza dell'API GraphQL, lo stato del limite di frequenza viene restituito tramite gli header della risposta HTTP e ogni richiesta ha un costo fisso di 1 unità. Questi header vengono restituiti a ogni richiesta, comprese quelle non riuscite.
+
+`x-ratelimit-cost` · <span class="text-muted">Integer</span>
+: Il costo, in unità, della richiesta corrente. Sempre `1` per le richieste REST.
+
+`x-ratelimit-limit` · <span class="text-muted">Integer</span>
+: Il costo massimo, in unità, consentito nella finestra di limitazione corrente.
+
+`x-ratelimit-used` · <span class="text-muted">Integer</span>
+: Quante unità sono già state consumate in questa finestra.
+
+`x-ratelimit-remaining` · <span class="text-muted">Integer</span>
+: Quante unità hai ancora a disposizione prima di raggiungere il limite.
+
+`x-ratelimit-reset` · <span class="text-muted">Integer</span>
+: Un timestamp UNIX, in secondi, che indica quando la quota viene ripristinata.
+
+## Limiti attuali
+
+I limiti di frequenza vengono applicati per cliente, su una finestra di un minuto. Non è ancora previsto alcun limite predefinito. I limiti vengono configurati singolarmente per ogni cliente fino all'introduzione dei limiti predefiniti nel 2027.

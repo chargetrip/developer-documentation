@@ -1,0 +1,30 @@
+---
+title: 速率限制
+description: "了解 REST API 如何对请求进行速率限制，以及如何从响应头中读取您的速率限制状态。"
+tag: Rest
+---
+
+API 使用<a href="https://en.wikipedia.org/wiki/Leaky_bucket" target="_blank" rel="noopener noreferrer">漏桶算法</a>对请求进行速率限制。每个请求会消耗一定数量的单位，这些单位以恒定速率从桶中流出。这样可以保持流量以稳定的速率通过，同时仍允许短时突发。有关 GraphQL API，请参阅[GraphQL 速率限制](/api-reference/core/api/rate-limiting)。
+
+## 速率限制
+
+REST API 的速率限制适用于[瓦片服务](/api-reference/core/tiles/mvt)。与 GraphQL API 不同，速率限制状态通过 HTTP 响应头返回，且每个请求的固定成本为 1 个单位。每个请求都会返回这些请求头，包括失败的请求。
+
+`x-ratelimit-cost` · <span class="text-muted">Integer</span>
+: 当前请求的成本，以单位计。对于 REST 请求始终为 `1`。
+
+`x-ratelimit-limit` · <span class="text-muted">Integer</span>
+: 当前速率限制窗口内允许的最大成本，以单位计。
+
+`x-ratelimit-used` · <span class="text-muted">Integer</span>
+: 此窗口中已消耗的单位数。
+
+`x-ratelimit-remaining` · <span class="text-muted">Integer</span>
+: 在达到限制之前您仍可使用的单位数。
+
+`x-ratelimit-reset` · <span class="text-muted">Integer</span>
+: UNIX 时间戳（以秒为单位），表示配额何时刷新。
+
+## 当前限制
+
+速率限制按客户应用，时间窗口为一分钟。目前尚未设置默认限制。在 2027 年引入默认限制之前，限制将针对每个客户单独配置。

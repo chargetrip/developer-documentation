@@ -1,0 +1,79 @@
+---
+title: Error handling
+description: "Understand how the REST API returns errors with standard HTTP status codes and a machine-readable error code."
+tag: Rest
+---
+
+The REST API returns errors with a standard HTTP status code and a JSON body that describes the error. Unlike the GraphQL API, a request either succeeds or fails as a whole, so the HTTP status code reliably tells you whether a request failed. For the GraphQL API, see [GraphQL error handling](/api-reference/core/api/errors).
+
+## Errors
+
+Every error response contains a JSON object with the following fields:
+
+`code` · <span class="text-muted">String</span>
+: A machine-readable error code. Use this field to handle errors programmatically, rather than matching on `message`.
+
+`message` · <span class="text-muted">String</span>
+: A human-readable description of the error.
+
+<details>
+  <summary>Response example</summary>
+
+```text Example response
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "code": "ERROR_FORBIDDEN_MESSAGE",
+  "message": "You are forbidden to execute this operation."
+}
+```
+</details>
+
+## Error codes
+
+| Status | Code | Description |
+| --- | --- | --- |
+| `400` | `TILE_INVALID_PARAMETERS` | The request has invalid syntax or malformed parameters. |
+| `400` | `TILE_INVALID_PARAMETER_NAME` | A query parameter name is not recognized, for example a misspelled filter. |
+| `400` | `TILE_INVALID_PARAMETER_VALUE` | A query parameter has a value that is not supported, such as an unknown filter value or currency. |
+| `401` | `ERROR_UNAUTHORIZED_MESSAGE` | You are not authorized to execute this operation. |
+| `403` | `ERROR_FORBIDDEN_MESSAGE` | The request is forbidden, for example because the [authorization headers](/api-reference/core/api-rest/environment#authorization-headers) are missing. |
+| `404` | `ERROR_NOT_FOUND_MESSAGE` | The requested resource was not found. |
+| `429` | `RATE_LIMIT_EXCEEDED` | The rate limit was exceeded. See [rate limiting](/api-reference/core/api-rest/rate-limiting). |
+
+<details>
+  <summary>Use a query parameter name that does not exist</summary>
+  A query parameter that the endpoint does not recognize returns a `400` error, and the message names the parameter.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_type[]=VAN
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_NAME",
+  "message": "Invalid parameter name 'vehicle_type'."
+}
+```
+</details>
+
+<details>
+  <summary>Request a filter value that does not exist</summary>
+  A filter that receives a value it does not support returns a `400` error, and the message lists the values the filter accepts.
+
+```bash Example request
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=Bananas
+```
+
+```json Example response
+{
+  "code": "TILE_INVALID_PARAMETER_VALUE",
+  "message": "Invalid parameter 'vehicle_types': found string Bananas but expected one of VAN, RIGID, TRUCK_WITH_TRAILER."
+}
+```
+</details>
+
+### Localization
+
+To properly handle and localize error messages, use `code` rather than `message`. `message` should only be used for developer context, not shown to end users.

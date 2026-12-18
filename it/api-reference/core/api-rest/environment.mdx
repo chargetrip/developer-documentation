@@ -1,9 +1,13 @@
 ---
 title: Ambiente
 description: "URL di base, endpoint delle tile, header di autenticazione e header di risposta per l'API REST di Chargetrip."
+tag: Rest
 ---
 
 Queste impostazioni si applicano solo all'API REST di Chargetrip, che fornisce i dati delle stazioni tramite il servizio di tile. Per l'API GraphQL, consulta l'[ambiente GraphQL](/api-reference/core/api/environment).
+
+> [!TIP] GraphQL o REST
+> Tutti i servizi utilizzano l'API GraphQL, tranne il [servizio di tile](/api-reference/core/tiles/mvt), che utilizza l'API REST.
 
 ## URL di base
 
@@ -15,11 +19,11 @@ https://api.chargetrip.io/v2
 
 ## Endpoint
 
-| Endpoint | Descrizione |
-| --- | --- |
-| [`/station/{z}/{x}/{y}/tile.mvt`](/api-reference/core/tiles/mvt) | Dati delle stazioni come Mapbox Vector Tiles, codificati in Protocol Buffers. |
-| [`/station/{z}/{x}/{y}/tile.json`](/api-reference/core/tiles/json) | Dati delle stazioni come tile JSON. |
-| [`/station/count`](/api-reference/core/tiles/count) | Numero totale di stazioni di ricarica. |
+| Nome | Descrizione | URL |
+| --- | --- | --- |
+| [MVT](/api-reference/core/tiles/mvt) | Dati delle stazioni come Mapbox Vector Tiles, codificati in Protocol Buffers. | `/station/{z}/{x}/{y}/tile.mvt` |
+| [JSON](/api-reference/core/tiles/json) | Dati delle stazioni come tile JSON. | `/station/{z}/{x}/{y}/tile.json` |
+| [Conteggio](/api-reference/core/tiles/count) | Numero totale di stazioni di ricarica. | `/station/count` |
 
 Restringi i risultati con i [filtri](/api-reference/core/tiles/filters) e scegli i campi delle stazioni restituiti con i [selettori](/api-reference/core/tiles/selectors).
 
@@ -40,11 +44,11 @@ Recupera le tue credenziali dalle impostazioni del tuo progetto Chargetrip. Incl
 : Impronta SHA Android. Obbligatoria solo quando le restrizioni sull'impronta SHA sono attive.
 
 > [!TIP] Proteggi le tue chiavi
-> Conserva le credenziali sul tuo backend, dietro la tua autenticazione, e limita la tua app all'accesso machine-to-machine (M2M) anziché esporre le chiavi in un browser o in un client mobile. Consulta [Sicurezza](/api-reference/core/api/security) per tutti i tipi di restrizione.
+> Conserva le credenziali sul tuo backend, dietro la tua autenticazione, e limita la tua app per indirizzo IP anziché esporre le chiavi in un browser o in un client mobile. Consulta [Sicurezza](/api-reference/core/api/security) per tutti i tipi di restrizione.
 
 ## Header di risposta
 
-Ogni risposta REST, comprese quelle non riuscite, contiene header `x-ratelimit-*` che descrivono la tua quota attuale. Ogni richiesta costa 1 unità. Consulta [Limitazione della frequenza](/api-reference/core/api/rate-limiting#api-rest) per i dettagli.
+Ogni risposta REST, comprese quelle non riuscite, contiene header `x-ratelimit-*` che descrivono la tua quota attuale. Ogni richiesta costa 1 unità. Consulta [Limitazione della frequenza](/api-reference/core/api-rest/rate-limiting) per i dettagli.
 
 ## Inviare una richiesta autorizzata
 

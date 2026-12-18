@@ -5,6 +5,9 @@ description: "URL de base, transports de souscription et en-têtes d'authentific
 
 Ces points de terminaison s'appliquent uniquement à l'API GraphQL Chargetrip. Les requêtes et les mutations utilisent un seul point de terminaison HTTPS, tandis que les souscriptions prennent en charge deux transports : WebSockets (WSS) et Server-Sent Events (SSE).
 
+> [!TIP] GraphQL ou REST
+> Tous les services utilisent l'API GraphQL, sauf le [service de tuiles](/api-reference/core/tiles/mvt), qui utilise l'API REST.
+
 ## Points de terminaison
 
 ### Requêtes et mutations
@@ -53,7 +56,7 @@ Récupérez vos identifiants dans les paramètres de votre projet Chargetrip. In
 : Empreinte SHA Android. Obligatoire uniquement lorsque les restrictions d'empreinte SHA sont activées.
 
 > [!TIP] Protégez vos clés
-> Conservez vos identifiants sur votre backend, derrière votre propre authentification, et limitez votre application à un accès de machine à machine (M2M) plutôt que d'exposer les clés dans un navigateur ou un client mobile. Consultez [Sécurité](/api-reference/core/api/security) pour tous les types de restriction.
+> Conservez vos identifiants sur votre backend, derrière votre propre authentification, et limitez votre application par adresse IP plutôt que d'exposer les clés dans un navigateur ou un client mobile. Consultez [Sécurité](/api-reference/core/api/security) pour tous les types de restriction.
 
 ## Envoyer une requête autorisée
 

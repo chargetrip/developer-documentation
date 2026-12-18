@@ -3,7 +3,7 @@ title: Güvenlik
 description: "Uygulama kimliğinizle hangi platformun veya kaynağın istek gönderebileceğini kısıtlayarak uygulamalarınızın yetkisiz kullanımını önleyin."
 ---
 
-`x-app-id` dahil olmak üzere bir istekle gönderilen başlıklar, ağ trafiğini inceleyen herkes tarafından görülebilir. Uygulamalarınızın yetkisiz kullanımını önlemek için, hangi platformun veya kaynağın uygulamayı kullanabileceğini sınırlayan bir kısıtlama uygulayın.
+`x-app-id` dahil olmak üzere bir istekle gönderilen başlıklar, ağ trafiğini inceleyen herkes tarafından görülebilir. Uygulamalarınızın yetkisiz kullanımını önlemek için, hangi platformun veya kaynağın uygulamayı kullanabileceğini sınırlayan bir kısıtlama uygulayın. Kısıtlamalar, <a href="https://account.chargetrip.io" target="_blank" rel="noopener noreferrer">panodaki</a> proje ayarlarınızda uygulama başına yapılandırılır.
 
 > [!WARNING] Uygulama başına bir kısıtlama
 > Uygulama başına yalnızca bir kısıtlama uygulanabilir. Kısıtlamaları birleştirmek için, örneğin bir web ve bir mobil istemci için, her biri için ayrı bir uygulama oluşturun.
@@ -16,7 +16,7 @@ Her biri farklı bir platforma veya iletişim modeline uygun dört kısıtlama t
 
 Bir web uygulamasını, `x-app-id` başlığına uygulanan HTTP referrer ile kısıtlayın. Tek bir uygulamaya birden fazla URL eklenebilir.
 
-### Makineden makineye (M2M)
+### IP adresi
 
 Sunucudan sunucuya iletişimi, uygulama panosunda yapılandırılan IP adresi (IPv4 ve IPv6 desteklenir) ile kısıtlayın. Kimlik bilgileri hiçbir zaman bir tarayıcıya veya cihaza ulaşmadığından bu en güvenli seçenektir.
 

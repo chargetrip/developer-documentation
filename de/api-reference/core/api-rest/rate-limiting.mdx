@@ -1,0 +1,30 @@
+---
+title: "Rate Limiting"
+description: "Erfahren Sie, wie die REST-API Anfragen begrenzt und wie Sie Ihren Rate-Limit-Status aus den Antwort-Headern auslesen."
+tag: Rest
+---
+
+Die API begrenzt Anfragen mit einem <a href="https://en.wikipedia.org/wiki/Leaky_bucket" target="_blank" rel="noopener noreferrer">Leaky-Bucket-Algorithmus</a>. Jede Anfrage kostet eine bestimmte Anzahl von Einheiten, und diese Einheiten laufen mit konstanter Rate aus dem Eimer ab. So fließt der Datenverkehr gleichmäßig, während kurze Spitzen weiterhin möglich sind. Informationen zur GraphQL-API finden Sie unter [GraphQL-Rate-Limiting](/api-reference/core/api/rate-limiting).
+
+## Rate Limit
+
+Das Rate Limiting der REST-API gilt für den [Tile-Service](/api-reference/core/tiles/mvt). Anders als bei der GraphQL-API wird der Rate-Limit-Status über HTTP-Antwort-Header zurückgegeben, und jede Anfrage kostet pauschal 1 Einheit. Diese Header werden bei jeder Anfrage zurückgegeben, auch bei fehlgeschlagenen.
+
+`x-ratelimit-cost` · <span class="text-muted">Integer</span>
+: Die Kosten der aktuellen Anfrage in Einheiten. Bei REST-Anfragen immer `1`.
+
+`x-ratelimit-limit` · <span class="text-muted">Integer</span>
+: Die maximalen Kosten in Einheiten, die im aktuellen Rate-Limit-Fenster zulässig sind.
+
+`x-ratelimit-used` · <span class="text-muted">Integer</span>
+: Wie viele Einheiten in diesem Fenster bereits verbraucht wurden.
+
+`x-ratelimit-remaining` · <span class="text-muted">Integer</span>
+: Wie viele Einheiten Ihnen noch zur Verfügung stehen, bevor das Limit erreicht ist.
+
+`x-ratelimit-reset` · <span class="text-muted">Integer</span>
+: Ein UNIX-Zeitstempel in Sekunden, der angibt, wann das Kontingent erneuert wird.
+
+## Aktuelle Limits
+
+Rate Limits gelten pro Kunde in einem Fenster von einer Minute. Ein Standardlimit gibt es noch nicht. Limits werden individuell pro Kunde konfiguriert, bis 2027 Standardlimits eingeführt werden.

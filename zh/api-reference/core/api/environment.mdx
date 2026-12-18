@@ -5,6 +5,9 @@ description: "Chargetrip GraphQL API 的基础 URL、subscription 传输方式�
 
 这些端点仅适用于 Chargetrip GraphQL API。查询和 mutation 使用单个 HTTPS 端点，而 subscription 支持两种传输方式：WebSocket (WSS) 和 Server-Sent Events (SSE)。
 
+> [!TIP] GraphQL 还是 REST
+> 除[瓦片服务](/api-reference/core/tiles/mvt)使用 REST API 外，所有服务均使用 GraphQL API。
+
 ## 端点
 
 ### 查询和 mutation
@@ -53,7 +56,7 @@ https://subscription.chargetrip.io/sse
 : Android SHA 指纹。仅在启用 SHA 指纹限制时必填。
 
 > [!TIP] 保护您的密钥
-> 请将凭据保存在您的后端、置于您自己的身份验证之后，并将应用限制为机器对机器 (M2M) 访问，而不是在浏览器或移动客户端中暴露密钥。有关所有限制类型，请参阅[安全](/api-reference/core/api/security)。
+> 请将凭据保存在您的后端、置于您自己的身份验证之后，并按 IP 地址限制应用，而不是在浏览器或移动客户端中暴露密钥。有关所有限制类型，请参阅[安全](/api-reference/core/api/security)。
 
 ## 发送已授权的请求
 

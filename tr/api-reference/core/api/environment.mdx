@@ -5,6 +5,9 @@ description: "Chargetrip GraphQL API için temel URL'ler, subscription taşıma 
 
 Bu uç noktalar yalnızca Chargetrip GraphQL API için geçerlidir. Sorgular ve mutation'lar tek bir HTTPS uç noktası kullanırken subscription'lar iki taşıma yöntemini destekler: WebSocket (WSS) ve Server-Sent Events (SSE).
 
+> [!TIP] GraphQL veya REST
+> [Tile hizmeti](/api-reference/core/tiles/mvt) dışındaki tüm hizmetler GraphQL API'yi kullanır. Tile hizmeti REST API'yi kullanır.
+
 ## Uç noktalar
 
 ### Sorgular ve mutation'lar
@@ -53,7 +56,7 @@ Kimlik bilgilerinizi Chargetrip proje ayarlarınızdan alın. Zorunlu başlıkla
 : Android SHA parmak izi. Yalnızca SHA parmak izi kısıtlamaları etkinleştirildiğinde zorunludur.
 
 > [!TIP] Anahtarlarınızı güvende tutun
-> Anahtarları bir tarayıcıda veya mobil istemcide açığa çıkarmak yerine kimlik bilgilerini kendi kimlik doğrulamanızın arkasında, kendi backend'inizde tutun ve uygulamanızı makineden makineye (M2M) erişimle sınırlayın. Tüm kısıtlama türleri için [Güvenlik](/api-reference/core/api/security) sayfasına bakın.
+> Anahtarları bir tarayıcıda veya mobil istemcide açığa çıkarmak yerine kimlik bilgilerini kendi kimlik doğrulamanızın arkasında, kendi backend'inizde tutun ve uygulamanızı IP adresiyle sınırlayın. Tüm kısıtlama türleri için [Güvenlik](/api-reference/core/api/security) sayfasına bakın.
 
 ## Yetkili istek gönderme
 
