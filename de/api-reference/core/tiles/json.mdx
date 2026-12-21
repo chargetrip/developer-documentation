@@ -23,17 +23,17 @@ Die JSON-URL verwendet die folgenden Pfadparameter:
 Die meisten Kartenanbieter verfügen über integrierte Methoden, um Breiten- und Längengrad in Pixelkoordinaten umzurechnen. Um Breiten- und Längengrad manuell in x und y umzurechnen, verwenden Sie die [Web-Mercator-Projektion](https://en.wikipedia.org/wiki/Web_Mercator_projection).
 
 ### Filterung
-Mit dem Query-Parameter `filter` filtern Sie die zurückgegebenen Stationen anhand bestimmter Kriterien. Weitere Informationen finden Sie in der [Filter-Dokumentation](/api-reference/core/tiles/filters).
+Mit Filter-Query-Parametern filtern Sie die zurückgegebenen Stationen anhand bestimmter Kriterien. Weitere Informationen finden Sie in der [Filter-Dokumentation](/api-reference/core/tiles/filters).
 
 ### Selektoren
 Mit dem Query-Parameter `station_properties[]` legen Sie fest, welche Felder für jedes Stations-Feature zurückgegeben werden. Weitere Informationen finden Sie in der [Selektoren-Dokumentation](/api-reference/core/tiles/selectors).
 
 ## Antwort
-Die API gibt eine GeoJSON-`FeatureCollection` mit den obligatorischen GeoJSON-Feldern (id, type, geometry und properties) zurück. Jedes Element in `features` steht entweder für eine einzelne Station (`count: 1`) oder für einen Stationscluster (`count > 1`).
+Die API gibt eine GeoJSON-`FeatureCollection` mit den GeoJSON-Feldern type, geometry und properties zurück, bei Stations-Features zusätzlich mit id. Jedes Element in `features` steht entweder für eine einzelne Station (`count: 1`) oder für einen Stationscluster (`count > 1`).
 
 
 
-`id` · `string` · <span class="text-accent">mandatory</span>
+`id` · `string`
 : Die eindeutige Kennung der Station. Wird nur bei einzelnen Stations-Features zurückgegeben.
 
 `type` · `string` · <span class="text-accent">mandatory</span>

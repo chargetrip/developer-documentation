@@ -23,7 +23,7 @@ Die MVT-URL verwendet die folgenden Pfadparameter:
 Die meisten Kartenanbieter verfügen über integrierte Methoden, um Breiten- und Längengrad in Pixelkoordinaten umzurechnen. Um Breiten- und Längengrad manuell in x und y umzurechnen, verwenden Sie die [Web-Mercator-Projektion](https://en.wikipedia.org/wiki/Web_Mercator_projection).
 
 ### Filterung
-Mit dem Query-Parameter `filter` filtern Sie die zurückgegebenen Stationen anhand bestimmter Kriterien. Weitere Informationen finden Sie in der [Filter-Dokumentation](/api-reference/core/tiles/filters).
+Mit Filter-Query-Parametern filtern Sie die zurückgegebenen Stationen anhand bestimmter Kriterien. Weitere Informationen finden Sie in der [Filter-Dokumentation](/api-reference/core/tiles/filters).
 
 ### Selektoren
 Mit dem Query-Parameter `station_properties[]` legen Sie fest, welche Felder für jedes Stations-Feature zurückgegeben werden. Weitere Informationen finden Sie in der [Selektoren-Dokumentation](/api-reference/core/tiles/selectors).
@@ -47,9 +47,8 @@ Die in jedem Feature kodierten Eigenschaften hängen vollständig vom Feature-Ty
 ```json Example response
 // Station feature
 {
-  "count": 1
+  "count": 1,
   "id": "64997cc0fbca5dbf88ef1fae"
-
 }
 
 // Cluster feature

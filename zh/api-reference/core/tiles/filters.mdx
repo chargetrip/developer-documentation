@@ -19,6 +19,8 @@ tag: Rest
 
 筛选参数可以作为查询字符串附加到请求 URL 上，适用于任何 Tile 服务端点（MVT、JSON 或 Count）。如果未应用任何筛选，则返回所有可用的充电站，并且不会进行任何数据转换。
 
+查询参数会被严格校验。未知的参数名称、不受支持的枚举值、格式错误的数字或布尔值、负的功率或能源价格，或者最小值大于最大值，都会返回 `400 Bad Request` 错误。
+
 ```bash Tile / Filter / Example
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{filter_n}
 ```
@@ -31,9 +33,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{
 
 评估充电站整体属性的筛选。这些筛选仅用于排除：排除不匹配的充电站，但绝不会修改返回的数据字段。
 
-`amenities` · `enum` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?amenities[]=HOTEL)
+`amenities` · `enum` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?amenities[]=hotel)
 : 筛选，仅包含提供指定设施的充电站。
-: `HOTEL`, `SHOPPING`, `BATHROOM`, `SUPERMARKET`, `PLAYGROUND`, `PHARMACY`, `MUSEUM`, `COFFEE`, `PARK`, `RESTAURANT`
+: `hotel`, `shopping`, `bathroom`, `supermarket`, `playground`, `pharmacy`, `museum`, `coffee`, `park`, `restaurant`
 
 `preferred_operators` · `boolean` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?preferred_operators=true)
 : 筛选，仅包含由配置为首选的运营商运营的充电站。可以在 Dashboard 的项目设置中设置首选运营商。
@@ -47,39 +49,39 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{
 : 筛选，仅包含由特定运营商 ID 运营的充电站。接受运营商 ID 数组。
 
 `truck_dedicated` · `boolean` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?truck_dedicated=true)
-: 筛选，仅包含专用于或主要用于货车充电的充电站。仅在使用 Eco-Movement 充电站数据库时适用；否则将被忽略。
+: 筛选，仅包含专用于或主要用于货车充电的充电站。此数据仅适用于使用 Eco-Movement 充电站数据库的项目。没有此数据的充电站会被该筛选排除，不会返回。
 : `true`, `false`
 
 `vehicle_types` · `enum` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=VAN&vehicle_types[]=RIGID)
-: 筛选，仅包含支持指定 OCPI 车辆类型的充电站。默认包含所有车辆类型。仅在使用 Eco-Movement 充电站数据库时适用；否则将被忽略。
+: 筛选，仅包含支持指定 OCPI 车辆类型的充电站。默认包含所有车辆类型。此数据仅适用于使用 Eco-Movement 充电站数据库的项目。没有此数据的充电站会被该筛选排除，不会返回。
 : `VAN`, `RIGID`, `TRUCK_WITH_TRAILER`
 
 ### EVSE 级别
 
 评估充电站具体充电能力的筛选。这些筛选既执行排除，也执行[转换](/api-reference/core/tiles/filters#数据转换示例)：不匹配的充电站会被排除，匹配的充电站其动态字段会被重新计算。
 
-`minimum_power` · `integer` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=50)
-: 筛选，仅包含至少有一个连接器达到或超过指定功率值（单位 kW）的充电站。接受大于 0 的整数。
+`minimum_power` · `number` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=50)
+: 筛选，仅包含至少有一个连接器达到或超过指定功率值（单位 kW）的充电站。接受大于或等于 0 的数字。不得大于 `maximum_power`。
 
-`maximum_power` · `integer` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_power=150)
-: 筛选，仅包含任何连接器的最大充电功率均不超过指定功率值（单位 kW）的充电站。接受大于 0 的整数。
+`maximum_power` · `number` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_power=150)
+: 筛选，仅包含至少有一个连接器不超过指定功率值（单位 kW）的充电站。接受大于或等于 0 的数字。不得小于 `minimum_power`。
 
 `minimum_energy_price` · `number` · [beta](tip:Beta;;此筛选条件处于 Beta 阶段，在稳定之前可能会发生变化。) · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_energy_price=0.2&currency=EUR)
-: 筛选，仅包含其兼容充电接口中至少有一个有效价格大于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。请参阅[充电站定价](/docs/getting-started/station-pricing)。仅在使用 Eco-Movement 充电站数据库时适用；否则将被忽略。
+: 筛选，仅包含其兼容充电接口中至少有一个有效价格大于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。接受大于或等于 0 的数字。不得大于 `maximum_energy_price`。请参阅[充电站定价](/docs/getting-started/station-pricing)。此数据仅适用于使用 Eco-Movement 充电站数据库的项目。没有有效价格的充电站会被该筛选排除，不会返回。
 
 `maximum_energy_price` · `number` · [beta](tip:Beta;;此筛选条件处于 Beta 阶段，在稳定之前可能会发生变化。) · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=EUR)
-: 筛选，仅包含其兼容充电接口中至少有一个有效价格小于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。请参阅[充电站定价](/docs/getting-started/station-pricing)。仅在使用 Eco-Movement 充电站数据库时适用；否则将被忽略。
+: 筛选，仅包含其兼容充电接口中至少有一个有效价格小于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。接受大于或等于 0 的数字。不得小于 `minimum_energy_price`。请参阅[充电站定价](/docs/getting-started/station-pricing)。此数据仅适用于使用 Eco-Movement 充电站数据库的项目。没有有效价格的充电站会被该筛选排除，不会返回。
 
 `connectors` · `enum` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO)
 : 筛选，仅包含拥有指定连接器类型 EVSE 的充电站。接受包含任意 OCPI 2.2.1 连接器值的字符串数组。
 : `CHADEMO`, `DOMESTIC_A`, `DOMESTIC_B`, `DOMESTIC_C`, `DOMESTIC_D`, `DOMESTIC_E`, `DOMESTIC_F`, `DOMESTIC_G`, `DOMESTIC_H`, `DOMESTIC_I`, `DOMESTIC_J`, `DOMESTIC_K`,
 `DOMESTIC_L`, `DOMESTIC_M`, `DOMESTIC_N`, `DOMESTIC_O`, `IEC_60309_2_single_16`, `IEC_60309_2_three_16`, `IEC_60309_2_three_32`, `IEC_60309_2_three_64`, `IEC_62196_T1`,
 `IEC_62196_T1_COMBO`, `IEC_62196_T2`, `IEC_62196_T2_COMBO`, `IEC_62196_T3A`, `IEC_62196_T3C`, `PANTOGRAPH_BOTTOM_UP`, `PANTOGRAPH_TOP_DOWN`, `TESLA_R`, `TESLA_S`, `GB_T`,
-`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`
+`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`, `GBT_AC`, `GBT_DC`
 
 `evse_statuses` · `enum` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?evse_statuses[]=AVAILABLE&evse_statuses[]=CHARGING)
 : 筛选，仅包含拥有指定状态 EVSE 的充电站。
-: `BLOCKED`, `PLANNED`, `AVAILABLE`, `CHARGING`, `UNKNOWN`, `RESERVED`, `OUT_OF_ORDER`, `INOPERATIVE`
+: `BLOCKED`, `PLANNED`, `AVAILABLE`, `CHARGING`, `UNKNOWN`, `RESERVED`, `OUTOFORDER`, `INOPERATIVE`, `REMOVED`
 
 ## 货币转换
 
@@ -105,8 +107,6 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.
 
 ### 筛选示例
 
-筛选可以存在于两个级别：EVSE 级别或充电站级别，各自的影响和结果如下所述。
-
 <details>
   <summary>相同的筛选类型，不同的值</summary>
 
@@ -114,11 +114,11 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T1_COMBO&connectors[]=CHADEMO
 ```
 
-  | 充电站 | 属性                                                                                  | 匹配                                                                   |
-  |---------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHAdeMO` <br /> 1x `TOILET` <br /> 1x `RESTAURANT` | [true](tip:匹配 原因;;拥有 CHAdeMO 充电桩)                       |
-  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `RESTAURANT`         | [true](tip:标题;;说明 文字;;optional-copy-value)           |
-  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `TOILET`                                            | [false](tip:标题;;说明 文字;;optional-copy-value) |
+  | 充电站 | 属性 | 匹配 |
+  |---------|------|------|
+  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHADEMO` <br /> 1x `bathroom` <br /> 1x `restaurant` | [true](tip:匹配原因;;拥有 IEC_62196_T1_COMBO 和 CHADEMO 连接器) |
+  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `restaurant` | [true](tip:匹配原因;;拥有 IEC_62196_T1_COMBO 连接器) |
+  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `bathroom` | [false](tip:匹配原因;;既没有 IEC_62196_T1_COMBO 连接器，也没有 CHADEMO 连接器) |
 </details>
 
 <details>
@@ -127,24 +127,25 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
 ```bash Example URL
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=120&evse_statuses[]=AVAILABLE&connectors[]=IEC_62196_T1_COMBO
 ```
-  | 充电站 | 属性                                                                                  | 匹配                                                                   |
-  |---------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHAdeMO` <br /> 1x `TOILET` <br /> 1x `RESTAURANT` | [true](tip:标题;;说明 文字;;optional-copy-value)           |
-  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `RESTAURANT`         | [true](tip:标题;;说明 文字;;optional-copy-value)           |
-  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `TOILET`                                            | [false](tip:标题;;说明 文字;;optional-copy-value)          |
+  | 充电站 | 属性 | 匹配 |
+  |---------|------|------|
+  | A       | 2x `IEC_62196_T1_COMBO` (150 kW, `AVAILABLE`) <br /> 1x `CHADEMO` (100 kW, `AVAILABLE`) | [true](tip:匹配原因;;可用的 IEC_62196_T1_COMBO 连接器至少有 120 kW) |
+  | B       | 1x `IEC_62196_T1_COMBO` (50 kW, `AVAILABLE`) <br /> 1x `IEC_62196_T2_COMBO` (150 kW, `AVAILABLE`) | [false](tip:匹配原因;;唯一的 IEC_62196_T1_COMBO 连接器不足 120 kW) |
+  | C       | 2x `IEC_62196_T2_COMBO` (150 kW, `AVAILABLE`) | [false](tip:匹配原因;;没有 IEC_62196_T1_COMBO 连接器) |
 </details>
 
 ### 数据转换示例
 
 应用 EVSE 级别筛选时，某些输出会被重新计算。这些字段会被“转换”，以忽略与用户搜索条件不匹配的连接器。
 这些“动态”输出字段是 `connector_maximum_power`, `connector_minimum_energy_price`, `connector_maximum_energy_price` 和 `evses_*`。
+`evse_statuses[]` 筛选仅会缩小 `connector_minimum_energy_price` 和 `connector_maximum_energy_price` 的范围，不会改变 `connector_maximum_power` 或 `evses_*` 的数量。
 
 <details>
-  <summary>相同的筛选类型，不同的值</summary>
-  请求包含 CHADEMO 连接器筛选。该充电站因拥有 CHADEMO 连接器而被包含，但动态字段会被转换，以忽略 Combo Type 1 充电桩。
+  <summary>连接器筛选</summary>
+  请求包含 CHADEMO 连接器筛选。筛选示例中的充电站 A 因拥有 CHADEMO 连接器而被包含，但动态字段会被转换，以忽略其 IEC_62196_T1_COMBO 连接器。
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T1_COMBO&connectors[]=CHADEMO
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO
 ```
 
 ```json Response
@@ -154,9 +155,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
   "station_maximum_power": 150,
   // Dynamic: Adjusted to 100 kW (Max power of the CHADEMO connector)
   "connector_maximum_power": 100,
-  // Dynamic: Counts the 1 CHADEMO chargers
+  // Dynamic: the CHADEMO connector isn't out of order
   "evses_out_of_order": 0,
-  // Dynamic: 0, because the charging Type 1 plugs are filtered out
+  // Dynamic: counts only the available CHADEMO connector, not the IEC_62196_T1_COMBO connectors
   "evses_available": 1
 }
 ```
@@ -169,9 +170,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
 
 **基准充电站 A**
 
-- **EVSE 1：** CCS • 150 kW • Available • 0.65 €
-- **EVSE 2：** CCS • 50 kW • Available • 0.35 €
-- **EVSE 3：** Type 2 • 22 kW • Available • 0.25 €
+- **EVSE 1：** `IEC_62196_T2_COMBO` • 150 kW • Available • 0.65 €
+- **EVSE 2：** `IEC_62196_T2_COMBO` • 50 kW • Available • 0.35 €
+- **EVSE 3：** `IEC_62196_T2` • 22 kW • Available • 0.25 €
 
 **场景 1：仅价格筛选**
 
@@ -195,7 +196,7 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.
 **场景 2：仅连接器筛选**
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T2_COMBO
 ```
 
 匹配：EVSE 1 和 2 符合条件。
@@ -204,9 +205,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS
 {
   "connector_maximum_power": 150,
   "evses_available": 2,
-  // Dynamic: lowest price of the CCS connectors
+  // Dynamic: lowest price of the IEC_62196_T2_COMBO connectors
   "connector_minimum_energy_price": 0.35,
-  // Dynamic: highest price of the CCS connectors
+  // Dynamic: highest price of the IEC_62196_T2_COMBO connectors
   "connector_maximum_energy_price": 0.65
 }
 ```
@@ -214,16 +215,16 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS
 **场景 3：价格和连接器筛选**
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS&maximum_energy_price=0.30
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T2_COMBO&maximum_energy_price=0.30
 ```
 
 匹配：
 
-- 按 `connector == CCS AND price <= 0.30` 进行评估。
-- CCS 连接器（EVSE 1 和 2）的价格为 0.65 € 和 0.35 €，因此不满足价格筛选。
-- Type 2 连接器（EVSE 3）满足价格要求，但不满足连接器筛选。
+- 按 `connector == IEC_62196_T2_COMBO AND price <= 0.30` 进行评估。
+- IEC_62196_T2_COMBO 连接器（EVSE 1 和 2）的价格为 0.65 € 和 0.35 €，因此不满足价格筛选。
+- IEC_62196_T2 连接器（EVSE 3）满足价格要求，但不满足连接器筛选。
 
-结果：该充电站被排除（0 个匹配的 EVSE）。
+结果：该充电站被排除（0 个匹配的连接器）。
 
 **场景 4：价格和功率筛选**
 
@@ -233,9 +234,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=100&maxim
 
 匹配：
 
-- 在**同一个 EVSE** 上按 `power >= 100 kW AND price <= 0.40 €` 进行评估。
+- 在**同一个连接器**上按 `power >= 100 kW AND price <= 0.40 €` 进行评估。
 - 150 kW 的连接器价格过高（0.65 €）。
 - 价格较低的连接器（0.25 € 至 0.35 €）速度过慢（50 kW 或更低）。
 
-结果：该充电站被排除（0 个匹配的 EVSE）。
+结果：该充电站被排除（0 个匹配的连接器）。
 </details>

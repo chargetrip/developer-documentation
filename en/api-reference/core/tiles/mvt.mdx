@@ -23,7 +23,7 @@ The MVT URL uses the following path parameters:
 Most map providers have built-in methods to convert latitude and longitude to pixel coordinates. To manually convert latitude and longitude coordinates to x and y, use the [Web Mercator Projection](https://en.wikipedia.org/wiki/Web_Mercator_projection).
 
 ### Filtering
-Use the `filter` query parameter to filter the stations returned based on specific criteria. See the [filters documentation](/api-reference/core/tiles/filters) for more information.
+Use filter query parameters to filter the stations returned based on specific criteria. See the [filters documentation](/api-reference/core/tiles/filters) for more information.
 
 ### Selectors
 Use the `station_properties[]` query parameter to specify the fields returned for each station feature. See the [selectors documentation](/api-reference/core/tiles/selectors) for more information.
@@ -47,9 +47,8 @@ The properties encoded on each feature depend entirely on the feature type and t
 ```json Example response
 // Station feature
 {
-  "count": 1
+  "count": 1,
   "id": "64997cc0fbca5dbf88ef1fae"
-
 }
 
 // Cluster feature
