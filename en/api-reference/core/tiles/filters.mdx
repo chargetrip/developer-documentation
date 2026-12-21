@@ -49,11 +49,11 @@ Filters that evaluate the station's global attributes. These filters are exclusi
 : Filter to include only stations operated by specific operator IDs. Accepts an array of operator IDs.
 
 `truck_dedicated` · `boolean` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?truck_dedicated=true)
-: Filter to include only stations dedicated or primarily intended for truck charging. This data comes from the Eco-Movement station database. Stations without this data are excluded by the filter and not returned.
+: Filter to include only stations dedicated or primarily intended for truck charging. This data is only available for projects using Eco-Movement station database. Stations without this data are excluded by the filter and not returned.
 : `true`, `false`
 
 `vehicle_types` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=VAN&vehicle_types[]=RIGID)
-: Filter to include only stations supporting the specified OCPI vehicle types. All vehicle types are included by default. This data comes from the Eco-Movement station database. Stations without this data are excluded by the filter and not returned.
+: Filter to include only stations supporting the specified OCPI vehicle types. All vehicle types are included by default. This data is only available for projects using Eco-Movement station database. Stations without this data are excluded by the filter and not returned.
 : `VAN`, `RIGID`, `TRUCK_WITH_TRAILER`
 
 ### EVSE level
