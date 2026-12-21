@@ -67,10 +67,10 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{
 : 筛选，仅包含至少有一个连接器不超过指定功率值（单位 kW）的充电站。接受大于或等于 0 的数字。不得小于 `minimum_power`。
 
 `minimum_energy_price` · `number` · [beta](tip:Beta;;此筛选条件处于 Beta 阶段，在稳定之前可能会发生变化。) · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_energy_price=0.2&currency=EUR)
-: 筛选，仅包含其兼容充电接口中至少有一个有效价格大于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。接受大于或等于 0 的数字。不得大于 `maximum_energy_price`。请参阅[充电站定价](/docs/getting-started/station-pricing)。价格来自 Eco-Movement 充电站数据库。没有有效价格的充电站会被该筛选排除，不会返回。
+: 筛选，仅包含其兼容充电接口中至少有一个有效价格大于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。接受大于或等于 0 的数字。不得大于 `maximum_energy_price`。请参阅[充电站定价](/docs/getting-started/station-pricing)。此数据仅适用于使用 Eco-Movement 充电站数据库的项目。没有有效价格的充电站会被该筛选排除，不会返回。
 
 `maximum_energy_price` · `number` · [beta](tip:Beta;;此筛选条件处于 Beta 阶段，在稳定之前可能会发生变化。) · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=EUR)
-: 筛选，仅包含其兼容充电接口中至少有一个有效价格小于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。接受大于或等于 0 的数字。不得小于 `minimum_energy_price`。请参阅[充电站定价](/docs/getting-started/station-pricing)。价格来自 Eco-Movement 充电站数据库。没有有效价格的充电站会被该筛选排除，不会返回。
+: 筛选，仅包含其兼容充电接口中至少有一个有效价格小于或等于指定值的充电站，并以 `currency` 设置的货币进行评估。接受大于或等于 0 的数字。不得小于 `minimum_energy_price`。请参阅[充电站定价](/docs/getting-started/station-pricing)。此数据仅适用于使用 Eco-Movement 充电站数据库的项目。没有有效价格的充电站会被该筛选排除，不会返回。
 
 `connectors` · `enum` · [显示示例 URL](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO)
 : 筛选，仅包含拥有指定连接器类型 EVSE 的充电站。接受包含任意 OCPI 2.2.1 连接器值的字符串数组。
