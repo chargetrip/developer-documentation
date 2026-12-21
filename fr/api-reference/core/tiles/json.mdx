@@ -23,17 +23,17 @@ L'URL JSON utilise les paramètres de chemin suivants :
 La plupart des fournisseurs de cartes disposent de méthodes intégrées pour convertir la latitude et la longitude en coordonnées en pixels. Pour convertir manuellement les coordonnées de latitude et de longitude en x et y, utilisez la [projection Web Mercator](https://en.wikipedia.org/wiki/Web_Mercator_projection).
 
 ### Filtrage
-Utilisez le paramètre de requête `filter` pour filtrer les stations renvoyées selon des critères précis. Consultez la [documentation des filtres](/api-reference/core/tiles/filters) pour plus d'informations.
+Utilisez les paramètres de requête de filtre pour filtrer les stations renvoyées selon des critères précis. Consultez la [documentation des filtres](/api-reference/core/tiles/filters) pour plus d'informations.
 
 ### Sélecteurs
 Utilisez le paramètre de requête `station_properties[]` pour indiquer les champs renvoyés pour chaque entité station. Consultez la [documentation des sélecteurs](/api-reference/core/tiles/selectors) pour plus d'informations.
 
 ## Réponse
-L'API renvoie une `FeatureCollection` GeoJSON contenant les champs GeoJSON obligatoires (id, type, geometry et properties). Chaque élément de `features` représente soit une station individuelle (`count: 1`), soit un regroupement de stations (`count > 1`).
+L'API renvoie une `FeatureCollection` GeoJSON contenant les champs GeoJSON type, geometry et properties, ainsi que id sur les entités de station. Chaque élément de `features` représente soit une station individuelle (`count: 1`), soit un regroupement de stations (`count > 1`).
 
 
 
-`id` · `string` · <span class="text-accent">obligatoire</span>
+`id` · `string`
 : L'identifiant unique de la station. Renvoyé uniquement pour les entités de station individuelles.
 
 `type` · `string` · <span class="text-accent">obligatoire</span>

@@ -19,6 +19,8 @@ Bir istek filtre içerdiğinde Tile servisi iki ayrı işlem gerçekleştirir:
 
 Filtre parametreleri, Tile Service uç noktalarından herhangi birine (MVT, JSON veya Count) sorgu dizesi olarak istek URL'sine eklenebilir. Hiçbir filtre uygulanmazsa mevcut tüm şarj istasyonları döndürülür ve veri dönüşümü yapılmaz.
 
+Sorgu parametreleri sıkı şekilde doğrulanır. Bilinmeyen bir parametre adı, desteklenmeyen bir enum değeri, hatalı biçimli bir sayı veya boolean, negatif bir güç ya da enerji fiyatı veya maksimumundan büyük bir minimum değer `400 Bad Request` hatası döndürür.
+
 ```bash Tile / Filter / Example
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{filter_n}
 ```
@@ -31,9 +33,9 @@ Filtreler iki düzeyde bulunabilir: EVSE düzeyi veya istasyon düzeyi. Her biri
 
 İstasyonun genel niteliklerini değerlendiren filtreler. Bu filtreler yalnızca dışarıda bırakma işlevi görür: eşleşmeyen istasyonları dışarıda bırakır ancak döndürülen veri alanlarını asla değiştirmez.
 
-`amenities` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?amenities[]=HOTEL)
+`amenities` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?amenities[]=hotel)
 : Yalnızca belirtilen olanakları sunan istasyonları dahil eden filtre.
-: `HOTEL`, `SHOPPING`, `BATHROOM`, `SUPERMARKET`, `PLAYGROUND`, `PHARMACY`, `MUSEUM`, `COFFEE`, `PARK`, `RESTAURANT`
+: `hotel`, `shopping`, `bathroom`, `supermarket`, `playground`, `pharmacy`, `museum`, `coffee`, `park`, `restaurant`
 
 `preferred_operators` · `boolean` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?preferred_operators=true)
 : Yalnızca tercih edilen olarak yapılandırılmış operatörler tarafından işletilen istasyonları dahil eden filtre. Tercih edilen operatörler, panodaki proje ayarlarından belirlenebilir.
@@ -47,39 +49,39 @@ Filtreler iki düzeyde bulunabilir: EVSE düzeyi veya istasyon düzeyi. Her biri
 : Yalnızca belirli operatör ID'leri tarafından işletilen istasyonları dahil eden filtre. Operatör ID'lerinden oluşan bir dizi kabul eder.
 
 `truck_dedicated` · `boolean` · [Örnek URL'yi göster](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?truck_dedicated=true)
-: Yalnızca kamyon şarjına ayrılmış veya öncelikli olarak kamyon şarjı için tasarlanmış istasyonları dahil eden filtre. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Yalnızca kamyon şarjına ayrılmış veya öncelikli olarak kamyon şarjı için tasarlanmış istasyonları dahil eden filtre. Bu veri yalnızca Eco-Movement istasyon veritabanını kullanan projelerde mevcuttur. Bu veriye sahip olmayan istasyonlar filtre tarafından dışarıda bırakılır ve döndürülmez.
 : `true`, `false`
 
 `vehicle_types` · `enum` · [Örnek URL'yi göster](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=VAN&vehicle_types[]=RIGID)
-: Yalnızca belirtilen OCPI araç tiplerini destekleyen istasyonları dahil eden filtre. Varsayılan olarak tüm araç tipleri dahildir. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Yalnızca belirtilen OCPI araç tiplerini destekleyen istasyonları dahil eden filtre. Varsayılan olarak tüm araç tipleri dahildir. Bu veri yalnızca Eco-Movement istasyon veritabanını kullanan projelerde mevcuttur. Bu veriye sahip olmayan istasyonlar filtre tarafından dışarıda bırakılır ve döndürülmez.
 : `VAN`, `RIGID`, `TRUCK_WITH_TRAILER`
 
 ### EVSE düzeyi
 
 İstasyonun belirli şarj yeteneklerini değerlendiren filtreler. Bu filtreler hem dışarıda bırakma hem de [dönüşüm](/api-reference/core/tiles/filters#veri-dönüşümü-örnekleri) işlemi yapar: eşleşmeyen istasyonlar dışarıda bırakılır, eşleşen istasyonların dinamik alanları ise yeniden hesaplanır.
 
-`minimum_power` · `integer` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=50)
-: Yalnızca en az bir konnektörü belirtilen güç değerini (kW cinsinden) karşılayan veya aşan istasyonları dahil eden filtre. 0'dan büyük bir tam sayı kabul eder.
+`minimum_power` · `number` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=50)
+: Yalnızca en az bir konnektörü belirtilen güç değerini (kW cinsinden) karşılayan veya aşan istasyonları dahil eden filtre. 0 veya daha büyük bir sayı kabul eder. `maximum_power` değerinden büyük olmamalıdır.
 
-`maximum_power` · `integer` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_power=150)
-: Yalnızca herhangi bir konnektörün maksimum şarj gücü belirtilen güç değerini (kW cinsinden) aşmayan istasyonları dahil eden filtre. 0'dan büyük bir tam sayı kabul eder.
+`maximum_power` · `number` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_power=150)
+: Yalnızca en az bir konnektörü belirtilen güç değerini (kW cinsinden) aşmayan istasyonları dahil eden filtre. 0 veya daha büyük bir sayı kabul eder. `minimum_power` değerinden küçük olmamalıdır.
 
 `minimum_energy_price` · `number` · [beta](tip:Beta;;Bu filtre beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.) · [Örnek URL'yi göster](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_energy_price=0.2&currency=EUR)
-: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden büyük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. Bkz. [istasyon fiyatlandırması](/docs/getting-started/station-pricing). Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden büyük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. 0 veya daha büyük bir sayı kabul eder. `maximum_energy_price` değerinden büyük olmamalıdır. Bkz. [istasyon fiyatlandırması](/docs/getting-started/station-pricing). Fiyatlar Eco-Movement istasyon veritabanından gelir. Etkin fiyatı olmayan istasyonlar filtre tarafından dışarıda bırakılır ve döndürülmez.
 
 `maximum_energy_price` · `number` · [beta](tip:Beta;;Bu filtre beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.) · [Örnek URL'yi göster](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=EUR)
-: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden küçük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. Bkz. [istasyon fiyatlandırması](/docs/getting-started/station-pricing). Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Yalnızca uyumlu konektörlerinden en az birinin etkin fiyatı belirtilen değerden küçük veya ona eşit olan istasyonları dahil eden filtre; değerlendirme `currency` ile belirlenen para biriminde yapılır. 0 veya daha büyük bir sayı kabul eder. `minimum_energy_price` değerinden küçük olmamalıdır. Bkz. [istasyon fiyatlandırması](/docs/getting-started/station-pricing). Fiyatlar Eco-Movement istasyon veritabanından gelir. Etkin fiyatı olmayan istasyonlar filtre tarafından dışarıda bırakılır ve döndürülmez.
 
 `connectors` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO)
 : Yalnızca belirtilen konnektör türlerine sahip EVSE'leri bulunan istasyonları dahil eden filtre. Herhangi bir OCPI 2.2.1 konnektör değerini içeren bir dizi dizesi kabul eder.
 : `CHADEMO`, `DOMESTIC_A`, `DOMESTIC_B`, `DOMESTIC_C`, `DOMESTIC_D`, `DOMESTIC_E`, `DOMESTIC_F`, `DOMESTIC_G`, `DOMESTIC_H`, `DOMESTIC_I`, `DOMESTIC_J`, `DOMESTIC_K`,
 `DOMESTIC_L`, `DOMESTIC_M`, `DOMESTIC_N`, `DOMESTIC_O`, `IEC_60309_2_single_16`, `IEC_60309_2_three_16`, `IEC_60309_2_three_32`, `IEC_60309_2_three_64`, `IEC_62196_T1`,
 `IEC_62196_T1_COMBO`, `IEC_62196_T2`, `IEC_62196_T2_COMBO`, `IEC_62196_T3A`, `IEC_62196_T3C`, `PANTOGRAPH_BOTTOM_UP`, `PANTOGRAPH_TOP_DOWN`, `TESLA_R`, `TESLA_S`, `GB_T`,
-`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`
+`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`, `GBT_AC`, `GBT_DC`
 
 `evse_statuses` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?evse_statuses[]=AVAILABLE&evse_statuses[]=CHARGING)
 : Yalnızca belirtilen durumlara sahip EVSE'leri bulunan istasyonları dahil eden filtre.
-: `BLOCKED`, `PLANNED`, `AVAILABLE`, `CHARGING`, `UNKNOWN`, `RESERVED`, `OUT_OF_ORDER`, `INOPERATIVE`
+: `BLOCKED`, `PLANNED`, `AVAILABLE`, `CHARGING`, `UNKNOWN`, `RESERVED`, `OUTOFORDER`, `INOPERATIVE`, `REMOVED`
 
 ## Para birimi dönüşümü
 
@@ -105,8 +107,6 @@ Davranışı göstermek için aşağıda filtreleme ve veri dönüşümüne ili�
 
 ### Filtre örnekleri
 
-Filtreler iki düzeyde bulunabilir: EVSE düzeyi veya istasyon düzeyi. Her birinin etkisi ve sonuçları aşağıda açıklandığı gibidir.
-
 <details>
   <summary>Aynı filtre türü, farklı değerler</summary>
 
@@ -114,11 +114,11 @@ Filtreler iki düzeyde bulunabilir: EVSE düzeyi veya istasyon düzeyi. Her biri
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T1_COMBO&connectors[]=CHADEMO
 ```
 
-  | İstasyon | Özellikler                                                                            | Eşleşir                                                                |
-  |---------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHAdeMO` <br /> 1x `TOILET` <br /> 1x `RESTAURANT` | [true](tip:Eşleşme nedeni;;CHAdeMO şarj cihazı var)                       |
-  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `RESTAURANT`         | [true](tip:Başlık;;Açıklama metni;;optional-copy-value)           |
-  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `TOILET`                                            | [false](tip:Başlık;;Açıklama metni;;optional-copy-value) |
+  | İstasyon | Özellikler                                                                             | Eşleşir                                                                             |
+  |---------|----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHADEMO` <br /> 1x `bathroom` <br /> 1x `restaurant` | [true](tip:Eşleşme nedeni;;IEC_62196_T1_COMBO ve CHADEMO konnektörleri var)          |
+  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `restaurant`           | [true](tip:Eşleşme nedeni;;Bir IEC_62196_T1_COMBO konnektörü var)                   |
+  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `bathroom`                                            | [false](tip:Eşleşme nedeni;;Ne IEC_62196_T1_COMBO ne de CHADEMO konnektörü var) |
 </details>
 
 <details>
@@ -127,24 +127,25 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
 ```bash Example URL
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=120&evse_statuses[]=AVAILABLE&connectors[]=IEC_62196_T1_COMBO
 ```
-  | İstasyon | Özellikler                                                                            | Eşleşir                                                                |
-  |---------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHAdeMO` <br /> 1x `TOILET` <br /> 1x `RESTAURANT` | [true](tip:Başlık;;Açıklama metni;;optional-copy-value)           |
-  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `RESTAURANT`         | [true](tip:Başlık;;Açıklama metni;;optional-copy-value)           |
-  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `TOILET`                                            | [false](tip:Başlık;;Açıklama metni;;optional-copy-value)          |
+  | İstasyon | Özellikler                                                                                            | Eşleşir                                                                                        |
+  |---------|-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
+  | A       | 2x `IEC_62196_T1_COMBO` (150 kW, `AVAILABLE`) <br /> 1x `CHADEMO` (100 kW, `AVAILABLE`)                | [true](tip:Eşleşme nedeni;;Müsait bir IEC_62196_T1_COMBO konnektörü en az 120 kW)               |
+  | B       | 1x `IEC_62196_T1_COMBO` (50 kW, `AVAILABLE`) <br /> 1x `IEC_62196_T2_COMBO` (150 kW, `AVAILABLE`)      | [false](tip:Eşleşme nedeni;;Tek IEC_62196_T1_COMBO konnektörü 120 kW'tan düşük)                 |
+  | C       | 2x `IEC_62196_T2_COMBO` (150 kW, `AVAILABLE`)                                                         | [false](tip:Eşleşme nedeni;;IEC_62196_T1_COMBO konnektörü yok)                                 |
 </details>
 
 ### Veri dönüşümü örnekleri
 
 EVSE düzeyi filtreler uygulandığında bazı çıktılar yeniden hesaplanır. Bu alanlar, kullanıcının arama ölçütleriyle eşleşmeyen konnektörleri yok saymak üzere "dönüştürülür".
 Bu "dinamik" çıktı alanları `connector_maximum_power`, `connector_minimum_energy_price`, `connector_maximum_energy_price` ve `evses_*` alanlarıdır.
+`evse_statuses[]` filtresi yalnızca `connector_minimum_energy_price` ve `connector_maximum_energy_price` alanlarını daraltır. `connector_maximum_power` alanını veya `evses_*` sayılarını değiştirmez.
 
 <details>
-  <summary>Aynı filtre türü, farklı değerler</summary>
-  İstek bir CHADEMO konnektör filtresi içerir. İstasyon bir CHADEMO konnektörüne sahip olduğu için dahil edilir, ancak dinamik alanlar Combo Tip 1 şarj cihazlarını yok sayacak şekilde dönüştürülür.
+  <summary>Konnektör filtresi</summary>
+  İstek bir CHADEMO konnektör filtresi içerir. Filtre örneklerindeki A istasyonu bir CHADEMO konnektörüne sahip olduğu için dahil edilir, ancak dinamik alanlar IEC_62196_T1_COMBO konnektörlerini yok sayacak şekilde dönüştürülür.
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T1_COMBO&connectors[]=CHADEMO
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO
 ```
 
 ```json Response
@@ -154,9 +155,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
   "station_maximum_power": 150,
   // Dynamic: Adjusted to 100 kW (Max power of the CHADEMO connector)
   "connector_maximum_power": 100,
-  // Dynamic: Counts the 1 CHADEMO chargers
+  // Dynamic: the CHADEMO connector isn't out of order
   "evses_out_of_order": 0,
-  // Dynamic: 0, because the charging Type 1 plugs are filtered out
+  // Dynamic: counts only the available CHADEMO connector, not the IEC_62196_T1_COMBO connectors
   "evses_available": 1
 }
 ```
@@ -169,9 +170,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
 
 **Temel istasyon A**
 
-- **EVSE 1:** CCS • 150 kW • Müsait • 0.65 €
-- **EVSE 2:** CCS • 50 kW • Müsait • 0.35 €
-- **EVSE 3:** Tip 2 • 22 kW • Müsait • 0.25 €
+- **EVSE 1:** `IEC_62196_T2_COMBO` • 150 kW • Müsait • 0.65 €
+- **EVSE 2:** `IEC_62196_T2_COMBO` • 50 kW • Müsait • 0.35 €
+- **EVSE 3:** `IEC_62196_T2` • 22 kW • Müsait • 0.25 €
 
 **Senaryo 1: yalnızca fiyat filtresi**
 
@@ -195,7 +196,7 @@ Eşleşme: EVSE 2 ve 3 uygundur. EVSE 1 dışarıda bırakılır.
 **Senaryo 2: yalnızca konnektör filtresi**
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T2_COMBO
 ```
 
 Eşleşme: EVSE 1 ve 2 uygundur.
@@ -204,9 +205,9 @@ Eşleşme: EVSE 1 ve 2 uygundur.
 {
   "connector_maximum_power": 150,
   "evses_available": 2,
-  // Dynamic: lowest price of the CCS connectors
+  // Dynamic: lowest price of the IEC_62196_T2_COMBO connectors
   "connector_minimum_energy_price": 0.35,
-  // Dynamic: highest price of the CCS connectors
+  // Dynamic: highest price of the IEC_62196_T2_COMBO connectors
   "connector_maximum_energy_price": 0.65
 }
 ```
@@ -214,16 +215,16 @@ Eşleşme: EVSE 1 ve 2 uygundur.
 **Senaryo 3: fiyat ve konnektör filtresi**
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS&maximum_energy_price=0.30
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T2_COMBO&maximum_energy_price=0.30
 ```
 
 Eşleşme:
 
-- `connector == CCS AND price <= 0.30` ifadesine göre değerlendirilir.
-- CCS konnektörlerinin (EVSE 1 ve 2) maliyeti 0.65 € ve 0.35 € olduğundan fiyat filtresini karşılamazlar.
-- Tip 2 konnektörü (EVSE 3) fiyatı karşılar, ancak konnektör filtresini karşılamaz.
+- `connector == IEC_62196_T2_COMBO AND price <= 0.30` ifadesine göre değerlendirilir.
+- IEC_62196_T2_COMBO konnektörlerinin (EVSE 1 ve 2) maliyeti 0.65 € ve 0.35 € olduğundan fiyat filtresini karşılamazlar.
+- IEC_62196_T2 konnektörü (EVSE 3) fiyatı karşılar, ancak konnektör filtresini karşılamaz.
 
-Sonuç: İstasyon dışarıda bırakılır (eşleşen EVSE yok: 0).
+Sonuç: İstasyon dışarıda bırakılır (eşleşen konnektör yok: 0).
 
 **Senaryo 4: fiyat ve güç filtresi**
 
@@ -233,9 +234,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=100&maxim
 
 Eşleşme:
 
-- **Aynı EVSE** üzerinde `power >= 100 kW AND price <= 0.40 €` ifadesine göre değerlendirilir.
+- **aynı konnektör** üzerinde `power >= 100 kW AND price <= 0.40 €` ifadesine göre değerlendirilir.
 - 150 kW'lık konnektör çok pahalıdır (0.65 €).
 - Daha ucuz konnektörler (0.25 € ile 0.35 € arası) çok yavaştır (50 kW veya daha az).
 
-Sonuç: İstasyon dışarıda bırakılır (eşleşen EVSE yok: 0).
+Sonuç: İstasyon dışarıda bırakılır (eşleşen konnektör yok: 0).
 </details>

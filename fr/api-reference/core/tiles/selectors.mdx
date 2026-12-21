@@ -22,37 +22,37 @@ https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&statio
 Les sélecteurs s'appliquent uniquement aux **entités de station** ; les entités de regroupement ne sont pas affectées et renvoient toujours `count` et `expansion_zoom`.
 
 
-`count` · `integer` · <span class="text-accent">par défaut</span>
+`count` · `number` · <span class="text-accent">par défaut</span>
 : Le nombre de stations dans un regroupement. Un nombre de 1 indique une entité de station, tandis qu'un nombre supérieur à 1 indique une entité de regroupement.
 
 `id` · `string` · <span class="text-accent">par défaut</span>
 : L'identifiant Chargetrip unique de la station. S'applique uniquement aux [tuiles MVT](/api-reference/core/tiles/mvt).
 
-`lng` · `float`
+`lng` · `number`
 : La longitude de la station. S'applique uniquement aux [tuiles MVT](/api-reference/core/tiles/mvt).
 
-`lat` · `float`
+`lat` · `number`
 : La latitude de la station. S'applique uniquement aux [tuiles MVT](/api-reference/core/tiles/mvt).
 
 `operator_id` · `string`
-: L'identifiant Chargetrip unique de l'opérateur de la station. Non renvoyé si l'opérateur est inconnu.
+: L'identifiant Chargetrip unique de l'opérateur de la station. Si l'opérateur est inconnu, les tuiles JSON renvoient `null` et les tuiles MVT omettent le champ.
 
-`station_maximum_power` · `integer`
+`station_maximum_power` · `number`
 : La puissance de recharge maximale de la station (en kW) disponible à la station. Cette valeur est statique et reflète toujours la capacité maximale de la station, quels que soient les filtres de connecteurs.
 
-`connector_maximum_power` · `integer`
-: La puissance de recharge maximale (en kW) disponible sur les connecteurs correspondant au filtre `connectors[]`. Si aucun filtre n'est fourni, tous les connecteurs sont pris en compte et la valeur correspond à `station_maximum_power`.
+`connector_maximum_power` · `number`
+: La puissance de recharge maximale (en kW) disponible sur les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie. Si aucun de ces filtres n'est fourni, tous les connecteurs sont pris en compte et la valeur correspond à `station_maximum_power`.
 
 `preferred_operator` · `boolean`
 : Indique si l'opérateur d'une station est un opérateur préféré. Les préférences d'opérateurs peuvent être gérées dans le [tableau de bord de Chargetrip](https://account.chargetrip.io/projects).
 
-`connector_minimum_energy_price` · `float` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
-: Le prix de l'énergie le plus bas parmi les connecteurs de la station. Non renvoyé s'il n'est pas disponible.
+`connector_minimum_energy_price` · `number` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
+: Le prix de l'énergie le plus bas parmi les connecteurs correspondant aux filtres de connecteur, de statut d'EVSE, de puissance et de prix de l'énergie. Non renvoyé s'il n'est pas disponible.
 
-`connector_maximum_energy_price` · `float` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
-: Le prix de l'énergie le plus élevé parmi les connecteurs de la station. Non renvoyé s'il n'est pas disponible.
+`connector_maximum_energy_price` · `number` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
+: Le prix de l'énergie le plus élevé parmi les connecteurs correspondant aux filtres de connecteur, de statut d'EVSE, de puissance et de prix de l'énergie. Non renvoyé s'il n'est pas disponible.
 
-`price_vat` · `float` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
+`price_vat` · `number` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
 : La TVA appliquée au prix. Non renvoyée si elle n'est pas disponible.
 
 `price_valid_until` · `string` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
@@ -61,32 +61,32 @@ Les sélecteurs s'appliquent uniquement aux **entités de station** ; les entit�
 `price_original_currency` · `string` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
 : La devise dans laquelle le prix était initialement défini, avant conversion vers `currency`. Non renvoyée si elle n'est pas disponible.
 
-`price_conversion_rate` · `float` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
+`price_conversion_rate` · `number` · [bêta](tip:Bêta;;Ce champ est en bêta et peut changer avant de devenir stable.)
 : Le taux utilisé pour convertir le prix de sa devise d'origine vers `currency`. Non renvoyé s'il n'est pas disponible.
 
-`evses_blocked` · `integer`
-: Nombre d'EVSE physiquement ou électroniquement bloqués. Si un filtre `connectors[]` est fourni, seuls les EVSE bloqués ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_blocked` · `number`
+: Nombre de connecteurs sur des EVSE physiquement ou électroniquement bloqués. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
-`evses_planned` · `integer`
-: Nombre d'EVSE au statut planifié. Si un filtre `connectors[]` est fourni, seuls les EVSE planifiés ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_planned` · `number`
+: Nombre de connecteurs sur des EVSE au statut planifié. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
-`evses_available` · `integer`
-: Nombre d'EVSE au statut disponible. Si un filtre `connectors[]` est fourni, seuls les EVSE disponibles ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_available` · `number`
+: Nombre de connecteurs sur des EVSE au statut disponible. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
-`evses_charging` · `integer`
-: Nombre d'EVSE actuellement occupés. Si un filtre `connectors[]` est fourni, seuls les EVSE en charge ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_charging` · `number`
+: Nombre de connecteurs sur des EVSE actuellement occupés. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
-`evses_unknown` · `integer`
-: Nombre d'EVSE dont le statut en temps réel est actuellement inconnu. Si un filtre `connectors[]` est fourni, seuls les EVSE inconnus ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_unknown` · `number`
+: Nombre de connecteurs sur des EVSE dont le statut en temps réel est actuellement inconnu. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
-`evses_reserved` · `integer`
-: Nombre d'EVSE réservés pour un conducteur. Si un filtre `connectors[]` est fourni, seuls les EVSE réservés ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_reserved` · `number`
+: Nombre de connecteurs sur des EVSE réservés pour un conducteur. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
-`evses_out_of_order` · `integer`
-: Nombre d'EVSE marqués comme hors service. Si un filtre `connectors[]` est fourni, seuls les EVSE hors service ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_out_of_order` · `number`
+: Nombre de connecteurs sur des EVSE marqués comme hors service. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
-`evses_inoperative` · `integer`
-: Nombre d'EVSE temporairement inopérants. Si un filtre `connectors[]` est fourni, seuls les EVSE inopérants ayant au moins un des types de connecteurs sélectionnés sont comptés.
+`evses_inoperative` · `number`
+: Nombre de connecteurs sur des EVSE temporairement inopérants. Seuls les connecteurs correspondant aux filtres de connecteur, de puissance et de prix de l'énergie sont comptés.
 
 ## Exemples
 
@@ -168,7 +168,7 @@ https://api.chargetrip.io/v2/station/10/582/325/tile.mvt
 <details>
   <summary>Combiner les sélecteurs avec les filtres de connecteurs pour obtenir le statut des EVSE en temps réel</summary>
 
-  Lors d'un filtrage par type de connecteur spécifique (par exemple CCS / `IEC_62196_T2_COMBO`), les valeurs `connector_maximum_power` et `evses_available` ne reflètent que les EVSE correspondant à ce filtre de connecteur.
+  Lors d'un filtrage par type de connecteur spécifique (par exemple `IEC_62196_T2_COMBO`), les valeurs `connector_maximum_power` et `evses_available` ne reflètent que les connecteurs correspondant à ce filtre de connecteur.
 
 ```bash Example request {{ mark: [2,3,4] }}
 https://api.chargetrip.io/v2/station/10/582/325/tile.json

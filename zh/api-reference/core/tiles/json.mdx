@@ -23,17 +23,17 @@ JSON URL 使用以下路径参数：
 大多数地图提供商都内置了将纬度和经度转换为像素坐标的方法。要手动将纬度和经度坐标转换为 x 和 y，请使用[Web 墨卡托投影](https://en.wikipedia.org/wiki/Web_Mercator_projection)。
 
 ### 筛选
-使用 `filter` 查询参数按特定条件筛选返回的充电站。更多信息请参阅[筛选文档](/api-reference/core/tiles/filters)。
+使用筛选查询参数按特定条件筛选返回的充电站。更多信息请参阅[筛选文档](/api-reference/core/tiles/filters)。
 
 ### 选择器
 使用 `station_properties[]` 查询参数指定每个充电站要素返回的字段。更多信息请参阅[选择器文档](/api-reference/core/tiles/selectors)。
 
 ## 响应
-API 返回一个 GeoJSON `FeatureCollection`，其中包含必需的 GeoJSON 字段（id、type、geometry 和 properties）。`features` 中的每一项代表单个充电站（`count: 1`）或充电站聚合点（`count > 1`）。
+API 返回一个 GeoJSON `FeatureCollection`，其中包含 GeoJSON 字段 type、geometry 和 properties，充电站要素上还包含 id。`features` 中的每一项代表单个充电站（`count: 1`）或充电站聚合点（`count > 1`）。
 
 
 
-`id` · `string` · <span class="text-accent">mandatory</span>
+`id` · `string`
 : 充电站的唯一标识符。仅在单个充电站要素上返回。
 
 `type` · `string` · <span class="text-accent">mandatory</span>

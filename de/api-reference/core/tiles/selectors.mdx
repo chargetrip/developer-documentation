@@ -22,71 +22,71 @@ https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&statio
 Selektoren gelten nur für **Stations-Features**. Cluster-Features bleiben unberührt und geben immer `count` und `expansion_zoom` zurück.
 
 
-`count` · `integer` · <span class="text-accent">default</span>
+`count` · `number` · <span class="text-accent">default</span>
 : Die Anzahl der Stationen innerhalb eines Clusters. Ein Wert von 1 kennzeichnet ein Stations-Feature, ein Wert größer als 1 ein Cluster-Feature.
 
 `id` · `string` · <span class="text-accent">default</span>
 : Die eindeutige Chargetrip-Kennung der Station. Gilt nur für [MVT-Kacheln](/api-reference/core/tiles/mvt).
 
-`lng` · `float`
+`lng` · `number`
 : Der Längengrad der Station. Gilt nur für [MVT-Kacheln](/api-reference/core/tiles/mvt).
 
-`lat` · `float`
+`lat` · `number`
 : Der Breitengrad der Station. Gilt nur für [MVT-Kacheln](/api-reference/core/tiles/mvt).
 
 `operator_id` · `string`
-: Die eindeutige Chargetrip-Kennung des Betreibers der Station. Wird nicht zurückgegeben, wenn der Betreiber unbekannt ist.
+: Die eindeutige Chargetrip-Kennung des Betreibers der Station. Ist der Betreiber unbekannt, geben JSON-Kacheln `null` zurück, und MVT-Kacheln lassen das Feld weg.
 
-`station_maximum_power` · `integer`
+`station_maximum_power` · `number`
 : Die maximale Ladeleistung (in kW), die an der Station verfügbar ist. Dieser Wert ist statisch und spiegelt unabhängig von Anschlussfiltern immer die höchste Leistungsfähigkeit der Station wider.
 
-`connector_maximum_power` · `integer`
-: Die maximale Ladeleistung (in kW), die von den Anschlüssen bereitgestellt wird, die dem Filter `connectors[]` entsprechen. Ist kein Filter angegeben, werden alle Anschlüsse berücksichtigt und der Wert entspricht `station_maximum_power`.
+`connector_maximum_power` · `number`
+: Die maximale Ladeleistung (in kW), die von den Anschlüssen bereitgestellt wird, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen. Ist keiner dieser Filter angegeben, werden alle Anschlüsse berücksichtigt und der Wert entspricht `station_maximum_power`.
 
 `preferred_operator` · `boolean`
 : Gibt an, ob der Betreiber einer Station ein bevorzugter Betreiber ist. Die Betreiberpräferenzen können im [Dashboard von Chargetrip](https://account.chargetrip.io/projects) verwaltet werden.
 
-`connector_minimum_energy_price` · `float` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
-: Der niedrigste Energiepreis unter den Anschlüssen der Station. Wird nicht zurückgegeben, wenn nicht verfügbar. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+`connector_minimum_energy_price` · `number` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
+: Der niedrigste Energiepreis unter den Anschlüssen, die den Filtern für Anschluss, EVSE-Status, Leistung und Energiepreis entsprechen. Wird nicht zurückgegeben, wenn nicht verfügbar.
 
-`connector_maximum_energy_price` · `float` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
-: Der höchste Energiepreis unter den Anschlüssen der Station. Wird nicht zurückgegeben, wenn nicht verfügbar. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+`connector_maximum_energy_price` · `number` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
+: Der höchste Energiepreis unter den Anschlüssen, die den Filtern für Anschluss, EVSE-Status, Leistung und Energiepreis entsprechen. Wird nicht zurückgegeben, wenn nicht verfügbar.
 
-`price_vat` · `float` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
-: Die auf den Preis angewendete Mehrwertsteuer. Wird nicht zurückgegeben, wenn nicht verfügbar. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+`price_vat` · `number` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
+: Die auf den Preis angewendete Mehrwertsteuer. Wird nicht zurückgegeben, wenn nicht verfügbar.
 
 `price_valid_until` · `string` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
-: Datum und Uhrzeit, bis zu denen der Preis gültig ist. Wird nicht zurückgegeben, wenn nicht verfügbar. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+: Datum und Uhrzeit, bis zu denen der Preis gültig ist. Wird nicht zurückgegeben, wenn nicht verfügbar.
 
 `price_original_currency` · `string` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
-: Die Währung, in der der Preis ursprünglich definiert war, vor der Umrechnung in `currency`. Wird nicht zurückgegeben, wenn nicht verfügbar. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+: Die Währung, in der der Preis ursprünglich definiert war, vor der Umrechnung in `currency`. Wird nicht zurückgegeben, wenn nicht verfügbar.
 
-`price_conversion_rate` · `float` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
-: Der Kurs, mit dem der Preis von seiner ursprünglichen Währung in `currency` umgerechnet wurde. Wird nicht zurückgegeben, wenn nicht verfügbar. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+`price_conversion_rate` · `number` · [beta](tip:Beta;;Dieses Feld befindet sich in der Beta-Phase und kann sich ändern, bevor es stabil wird.)
+: Der Kurs, mit dem der Preis von seiner ursprünglichen Währung in `currency` umgerechnet wurde. Wird nicht zurückgegeben, wenn nicht verfügbar.
 
-`evses_blocked` · `integer`
-: Anzahl der EVSEs, die physisch oder elektronisch blockiert sind. Wenn ein Filter `connectors[]` angegeben ist, werden nur blockierte EVSEs gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_blocked` · `number`
+: Anzahl der Anschlüsse an EVSEs, die physisch oder elektronisch blockiert sind. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
-`evses_planned` · `integer`
-: Anzahl der EVSEs im Status „planned“. Wenn ein Filter `connectors[]` angegeben ist, werden nur geplante EVSEs gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_planned` · `number`
+: Anzahl der Anschlüsse an EVSEs im Status „planned“. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
-`evses_available` · `integer`
-: Anzahl der EVSEs im Status „available“. Wenn ein Filter `connectors[]` angegeben ist, werden nur verfügbare EVSEs gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_available` · `number`
+: Anzahl der Anschlüsse an EVSEs im Status „available“. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
-`evses_charging` · `integer`
-: Anzahl der EVSEs, die derzeit belegt sind. Wenn ein Filter `connectors[]` angegeben ist, werden nur ladende EVSEs gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_charging` · `number`
+: Anzahl der Anschlüsse an EVSEs, die derzeit belegt sind. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
-`evses_unknown` · `integer`
-: Anzahl der EVSEs, deren Echtzeitstatus derzeit unbekannt ist. Wenn ein Filter `connectors[]` angegeben ist, werden nur EVSEs mit unbekanntem Status gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_unknown` · `number`
+: Anzahl der Anschlüsse an EVSEs, deren Echtzeitstatus derzeit unbekannt ist. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
-`evses_reserved` · `integer`
-: Anzahl der EVSEs, die für einen Fahrer reserviert sind. Wenn ein Filter `connectors[]` angegeben ist, werden nur reservierte EVSEs gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_reserved` · `number`
+: Anzahl der Anschlüsse an EVSEs, die für einen Fahrer reserviert sind. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
-`evses_out_of_order` · `integer`
-: Anzahl der EVSEs, die als außer Betrieb markiert sind. Wenn ein Filter `connectors[]` angegeben ist, werden nur außer Betrieb befindliche EVSEs gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_out_of_order` · `number`
+: Anzahl der Anschlüsse an EVSEs, die als außer Betrieb markiert sind. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
-`evses_inoperative` · `integer`
-: Anzahl der EVSEs, die vorübergehend nicht betriebsbereit sind. Wenn ein Filter `connectors[]` angegeben ist, werden nur nicht betriebsbereite EVSEs gezählt, die mindestens einen der ausgewählten Anschlusstypen haben.
+`evses_inoperative` · `number`
+: Anzahl der Anschlüsse an EVSEs, die vorübergehend nicht betriebsbereit sind. Es werden nur Anschlüsse gezählt, die den Filtern für Anschluss, Leistung und Energiepreis entsprechen.
 
 ## Beispiele
 
@@ -168,7 +168,7 @@ https://api.chargetrip.io/v2/station/10/582/325/tile.mvt
 <details>
   <summary>Selektoren mit Anschlussfiltern für den Echtzeit-EVSE-Status kombinieren</summary>
 
-  Beim Filtern nach einem bestimmten Anschlusstyp (z. B. CCS / `IEC_62196_T2_COMBO`) berücksichtigen `connector_maximum_power` und die Anzahl `evses_available` nur EVSEs, die diesem Anschlussfilter entsprechen.
+  Beim Filtern nach einem bestimmten Anschlusstyp (z. B. `IEC_62196_T2_COMBO`) berücksichtigen `connector_maximum_power` und `evses_available` nur die Anschlüsse, die diesem Anschlussfilter entsprechen.
 
 ```bash Example request {{ mark: [2,3,4] }}
 https://api.chargetrip.io/v2/station/10/582/325/tile.json

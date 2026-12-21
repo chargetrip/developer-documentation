@@ -19,6 +19,8 @@ Wenn eine Anfrage Filter enthält, führt der Tile-Service zwei unterschiedliche
 
 Filterparameter können als Query-Strings an die Anfrage-URL jedes Endpunkts des Tile-Service (MVT, JSON oder Anzahl) angehängt werden. Werden keine Filter angewendet, werden alle verfügbaren Ladestationen zurückgegeben und es erfolgen keine Datentransformationen.
 
+Query-Parameter werden strikt validiert. Ein unbekannter Parametername, ein nicht unterstützter Enum-Wert, eine fehlerhafte Zahl oder ein fehlerhafter Boolean, eine negative Leistung oder ein negativer Energiepreis oder ein Minimum, das größer als das zugehörige Maximum ist, führt zu einem Fehler `400 Bad Request`.
+
 ```bash Tile / Filter / Example
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?{filter_1}&{filter_2}&{filter_n}
 ```
@@ -31,9 +33,9 @@ Filter können auf zwei Ebenen existieren: auf EVSE-Ebene oder auf Stationsebene
 
 Filter, die die globalen Attribute der Station auswerten. Diese Filter schließen nur aus: Sie schließen nicht passende Stationen aus, verändern aber nie die zurückgegebenen Datenfelder.
 
-`amenities` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?amenities[]=HOTEL)
+`amenities` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?amenities[]=hotel)
 : Filter, der nur Stationen einschließt, die die angegebenen Ausstattungen bieten.
-: `HOTEL`, `SHOPPING`, `BATHROOM`, `SUPERMARKET`, `PLAYGROUND`, `PHARMACY`, `MUSEUM`, `COFFEE`, `PARK`, `RESTAURANT`
+: `hotel`, `shopping`, `bathroom`, `supermarket`, `playground`, `pharmacy`, `museum`, `coffee`, `park`, `restaurant`
 
 `preferred_operators` · `boolean` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?preferred_operators=true)
 : Filter, der nur Stationen einschließt, die von als bevorzugt konfigurierten Betreibern betrieben werden. Bevorzugte Betreiber können in den Projekteinstellungen im Dashboard festgelegt werden.
@@ -47,39 +49,39 @@ Filter, die die globalen Attribute der Station auswerten. Diese Filter schließe
 : Filter, der nur Stationen einschließt, die von bestimmten Betreiber-IDs betrieben werden. Akzeptiert ein Array von Betreiber-IDs.
 
 `truck_dedicated` · `boolean` · [Beispiel-URL anzeigen](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?truck_dedicated=true)
-: Filtert so, dass nur Stationen enthalten sind, die speziell oder hauptsächlich zum Laden von Lkw vorgesehen sind. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+: Filtert so, dass nur Stationen enthalten sind, die speziell oder hauptsächlich zum Laden von Lkw vorgesehen sind. Diese Daten sind nur für Projekte verfügbar, die die Eco-Movement-Stationsdatenbank verwenden. Stationen ohne diese Daten werden vom Filter ausgeschlossen und nicht zurückgegeben.
 : `true`, `false`
 
 `vehicle_types` · `enum` · [Beispiel-URL anzeigen](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?vehicle_types[]=VAN&vehicle_types[]=RIGID)
-: Filtert so, dass nur Stationen enthalten sind, die die angegebenen OCPI-Fahrzeugtypen unterstützen. Standardmäßig sind alle Fahrzeugtypen enthalten. Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+: Filtert so, dass nur Stationen enthalten sind, die die angegebenen OCPI-Fahrzeugtypen unterstützen. Standardmäßig sind alle Fahrzeugtypen enthalten. Diese Daten sind nur für Projekte verfügbar, die die Eco-Movement-Stationsdatenbank verwenden. Stationen ohne diese Daten werden vom Filter ausgeschlossen und nicht zurückgegeben.
 : `VAN`, `RIGID`, `TRUCK_WITH_TRAILER`
 
 ### EVSE-Ebene
 
 Filter, die die spezifischen Lademöglichkeiten der Station auswerten. Diese Filter schließen aus und [transformieren](/api-reference/core/tiles/filters#beispiele-zur-datentransformation): Nicht passende Stationen werden ausgeschlossen, und bei passenden Stationen werden die dynamischen Felder neu berechnet.
 
-`minimum_power` · `integer` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=50)
-: Filter, der nur Stationen einschließt, bei denen mindestens ein Anschluss den angegebenen Leistungswert (in kW) erreicht oder überschreitet. Akzeptiert eine ganze Zahl größer als 0.
+`minimum_power` · `number` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=50)
+: Filter, der nur Stationen einschließt, bei denen mindestens ein Anschluss den angegebenen Leistungswert (in kW) erreicht oder überschreitet. Akzeptiert eine Zahl ab 0. Darf nicht größer als `maximum_power` sein.
 
-`maximum_power` · `integer` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_power=150)
-: Filter, der nur Stationen einschließt, bei denen die maximale Ladeleistung keines Anschlusses den angegebenen Leistungswert (in kW) überschreitet. Akzeptiert eine ganze Zahl größer als 0.
+`maximum_power` · `number` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_power=150)
+: Filter, der nur Stationen einschließt, bei denen mindestens ein Anschluss den angegebenen Leistungswert (in kW) nicht überschreitet. Akzeptiert eine Zahl ab 0. Darf nicht kleiner als `minimum_power` sein.
 
 `minimum_energy_price` · `number` · [beta](tip:Beta;;Dieser Filter befindet sich in der Beta-Phase und kann sich ändern, bevor er stabil wird.) · [Beispiel-URL anzeigen](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_energy_price=0.2&currency=EUR)
-: Filtert so, dass nur Stationen enthalten sind, deren kompatible Anschlüsse mindestens einen aktiven Preis haben, der größer oder gleich dem angegebenen Wert ist, ausgewertet in der über `currency` festgelegten Währung. Siehe [Stationspreise](/docs/getting-started/station-pricing). Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+: Filtert so, dass nur Stationen enthalten sind, deren kompatible Anschlüsse mindestens einen aktiven Preis haben, der größer oder gleich dem angegebenen Wert ist, ausgewertet in der über `currency` festgelegten Währung. Akzeptiert eine Zahl ab 0. Darf nicht größer als `maximum_energy_price` sein. Siehe [Stationspreise](/docs/getting-started/station-pricing). Die Preise stammen aus der Eco-Movement-Stationsdatenbank. Stationen ohne aktiven Preis werden vom Filter ausgeschlossen und nicht zurückgegeben.
 
 `maximum_energy_price` · `number` · [beta](tip:Beta;;Dieser Filter befindet sich in der Beta-Phase und kann sich ändern, bevor er stabil wird.) · [Beispiel-URL anzeigen](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?maximum_energy_price=0.5&currency=EUR)
-: Filtert so, dass nur Stationen enthalten sind, deren kompatible Anschlüsse mindestens einen aktiven Preis haben, der kleiner oder gleich dem angegebenen Wert ist, ausgewertet in der über `currency` festgelegten Währung. Siehe [Stationspreise](/docs/getting-started/station-pricing). Nur anwendbar, wenn die Eco-Movement-Stationsdatenbank verwendet wird, andernfalls wird er ignoriert.
+: Filtert so, dass nur Stationen enthalten sind, deren kompatible Anschlüsse mindestens einen aktiven Preis haben, der kleiner oder gleich dem angegebenen Wert ist, ausgewertet in der über `currency` festgelegten Währung. Akzeptiert eine Zahl ab 0. Darf nicht kleiner als `minimum_energy_price` sein. Siehe [Stationspreise](/docs/getting-started/station-pricing). Die Preise stammen aus der Eco-Movement-Stationsdatenbank. Stationen ohne aktiven Preis werden vom Filter ausgeschlossen und nicht zurückgegeben.
 
 `connectors` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO)
 : Filter, der nur Stationen einschließt, die EVSEs mit den angegebenen Anschlusstypen haben. Akzeptiert ein Array von Strings mit beliebigen OCPI-2.2.1-Anschlusswerten.
 : `CHADEMO`, `DOMESTIC_A`, `DOMESTIC_B`, `DOMESTIC_C`, `DOMESTIC_D`, `DOMESTIC_E`, `DOMESTIC_F`, `DOMESTIC_G`, `DOMESTIC_H`, `DOMESTIC_I`, `DOMESTIC_J`, `DOMESTIC_K`,
 `DOMESTIC_L`, `DOMESTIC_M`, `DOMESTIC_N`, `DOMESTIC_O`, `IEC_60309_2_single_16`, `IEC_60309_2_three_16`, `IEC_60309_2_three_32`, `IEC_60309_2_three_64`, `IEC_62196_T1`,
 `IEC_62196_T1_COMBO`, `IEC_62196_T2`, `IEC_62196_T2_COMBO`, `IEC_62196_T3A`, `IEC_62196_T3C`, `PANTOGRAPH_BOTTOM_UP`, `PANTOGRAPH_TOP_DOWN`, `TESLA_R`, `TESLA_S`, `GB_T`,
-`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`
+`CHAOJI`, `NEMA_5_20`, `NEMA_6_30`, `NEMA_6_50`, `NEMA_10_30`, `NEMA_10_50`, `NEMA_14_30`, `NEMA_14_50`, `GBT_AC`, `GBT_DC`
 
 `evse_statuses` · `enum` · [Show example url](tip:https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?evse_statuses[]=AVAILABLE&evse_statuses[]=CHARGING)
 : Filter, der nur Stationen einschließt, deren EVSEs die angegebenen Status haben.
-: `BLOCKED`, `PLANNED`, `AVAILABLE`, `CHARGING`, `UNKNOWN`, `RESERVED`, `OUT_OF_ORDER`, `INOPERATIVE`
+: `BLOCKED`, `PLANNED`, `AVAILABLE`, `CHARGING`, `UNKNOWN`, `RESERVED`, `OUTOFORDER`, `INOPERATIVE`, `REMOVED`
 
 ## Währungsumrechnung
 
@@ -105,8 +107,6 @@ Zur Veranschaulichung des Verhaltens finden Sie unten Beispiele für Filterung u
 
 ### Filterbeispiele
 
-Filter können auf zwei Ebenen existieren: auf EVSE-Ebene oder auf Stationsebene, jeweils mit eigenen Auswirkungen und Ergebnissen, wie unten beschrieben.
-
 <details>
   <summary>Gleicher Filtertyp, unterschiedliche Werte</summary>
 
@@ -114,11 +114,11 @@ Filter können auf zwei Ebenen existieren: auf EVSE-Ebene oder auf Stationsebene
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T1_COMBO&connectors[]=CHADEMO
 ```
 
-  | Station | Eigenschaften                                                                         | Treffer                                                                |
-  |---------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHAdeMO` <br /> 1x `TOILET` <br /> 1x `RESTAURANT` | [true](tip:Grund für den Treffer;;Hat einen CHAdeMO-Ladepunkt)                       |
-  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `RESTAURANT`         | [true](tip:Titel;;Der Beschreibungstext;;optional-copy-value)           |
-  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `TOILET`                                            | [false](tip:Titel;;Der Beschreibungstext;;optional-copy-value) |
+  | Station | Eigenschaften                                                                           | Treffer                                                                                      |
+  |---------|-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
+  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHADEMO` <br /> 1x `bathroom` <br /> 1x `restaurant` | [true](tip:Grund für den Treffer;;Hat Anschlüsse vom Typ IEC_62196_T1_COMBO und CHADEMO)     |
+  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `restaurant`           | [true](tip:Grund für den Treffer;;Hat einen Anschluss vom Typ IEC_62196_T1_COMBO)            |
+  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `bathroom`                                            | [false](tip:Grund für den Treffer;;Hat weder einen IEC_62196_T1_COMBO- noch einen CHADEMO-Anschluss) |
 </details>
 
 <details>
@@ -127,24 +127,25 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
 ```bash Example URL
 https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=120&evse_statuses[]=AVAILABLE&connectors[]=IEC_62196_T1_COMBO
 ```
-  | Station | Eigenschaften                                                                         | Treffer                                                                |
-  |---------|---------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-  | A       | 2x `IEC_62196_T1_COMBO` <br /> 1x `CHAdeMO` <br /> 1x `TOILET` <br /> 1x `RESTAURANT` | [true](tip:Titel;;Der Beschreibungstext;;optional-copy-value)           |
-  | B       | 1x `IEC_62196_T1_COMBO` <br /> 1x `IEC_62196_T2_COMBO` <br /> 1x `RESTAURANT`         | [true](tip:Titel;;Der Beschreibungstext;;optional-copy-value)           |
-  | C       | 2x `IEC_62196_T2_COMBO` <br /> 1x `TOILET`                                            | [false](tip:Titel;;Der Beschreibungstext;;optional-copy-value)          |
+  | Station | Eigenschaften                                                                                      | Treffer                                                                                           |
+  |---------|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+  | A       | 2x `IEC_62196_T1_COMBO` (150 kW, `AVAILABLE`) <br /> 1x `CHADEMO` (100 kW, `AVAILABLE`)             | [true](tip:Grund für den Treffer;;Ein verfügbarer IEC_62196_T1_COMBO-Anschluss hat mindestens 120 kW)  |
+  | B       | 1x `IEC_62196_T1_COMBO` (50 kW, `AVAILABLE`) <br /> 1x `IEC_62196_T2_COMBO` (150 kW, `AVAILABLE`)   | [false](tip:Grund für den Treffer;;Der einzige IEC_62196_T1_COMBO-Anschluss hat weniger als 120 kW)    |
+  | C       | 2x `IEC_62196_T2_COMBO` (150 kW, `AVAILABLE`)                                                      | [false](tip:Grund für den Treffer;;Hat keinen IEC_62196_T1_COMBO-Anschluss)                            |
 </details>
 
 ### Beispiele zur Datentransformation
 
 Einige Ausgaben werden neu berechnet, wenn Filter auf EVSE-Ebene angewendet werden. Diese Felder werden „transformiert“, damit Anschlüsse ignoriert werden, die nicht den Suchkriterien des Nutzers entsprechen.
 Diese „dynamischen“ Ausgabefelder sind `connector_maximum_power`, `connector_minimum_energy_price`, `connector_maximum_energy_price` und `evses_*`.
+Der Filter `evse_statuses[]` grenzt nur `connector_minimum_energy_price` und `connector_maximum_energy_price` ein. Er ändert weder `connector_maximum_power` noch die Zahlen in `evses_*`.
 
 <details>
-  <summary>Gleicher Filtertyp, unterschiedliche Werte</summary>
-  Die Anfrage enthält einen Filter für den Anschluss CHADEMO. Die Station ist eingeschlossen, weil sie einen CHADEMO-Anschluss hat, aber die dynamischen Felder werden so transformiert, dass die Combo-Typ-1-Ladepunkte ignoriert werden.
+  <summary>Anschlussfilter</summary>
+  Die Anfrage enthält einen Filter für den Anschluss CHADEMO. Station A aus den Filterbeispielen ist eingeschlossen, weil sie einen CHADEMO-Anschluss hat, aber die dynamischen Felder werden so transformiert, dass ihre IEC_62196_T1_COMBO-Anschlüsse ignoriert werden.
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T1_COMBO&connectors[]=CHADEMO
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CHADEMO
 ```
 
 ```json Response
@@ -154,9 +155,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
   "station_maximum_power": 150,
   // Dynamic: Adjusted to 100 kW (Max power of the CHADEMO connector)
   "connector_maximum_power": 100,
-  // Dynamic: Counts the 1 CHADEMO chargers
+  // Dynamic: the CHADEMO connector isn't out of order
   "evses_out_of_order": 0,
-  // Dynamic: 0, because the charging Type 1 plugs are filtered out
+  // Dynamic: counts only the available CHADEMO connector, not the IEC_62196_T1_COMBO connectors
   "evses_available": 1
 }
 ```
@@ -169,9 +170,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_
 
 **Ausgangsstation A**
 
-- **EVSE 1:** CCS • 150 kW • Verfügbar • 0,65 €
-- **EVSE 2:** CCS • 50 kW • Verfügbar • 0,35 €
-- **EVSE 3:** Typ 2 • 22 kW • Verfügbar • 0,25 €
+- **EVSE 1:** `IEC_62196_T2_COMBO` • 150 kW • Verfügbar • 0,65 €
+- **EVSE 2:** `IEC_62196_T2_COMBO` • 50 kW • Verfügbar • 0,35 €
+- **EVSE 3:** `IEC_62196_T2` • 22 kW • Verfügbar • 0,25 €
 
 **Szenario 1: nur Preisfilter**
 
@@ -195,7 +196,7 @@ Treffer: EVSE 2 und 3 erfüllen die Kriterien. EVSE 1 wird ausgeschlossen.
 **Szenario 2: nur Anschlussfilter**
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T2_COMBO
 ```
 
 Treffer: EVSE 1 und 2 erfüllen die Kriterien.
@@ -204,9 +205,9 @@ Treffer: EVSE 1 und 2 erfüllen die Kriterien.
 {
   "connector_maximum_power": 150,
   "evses_available": 2,
-  // Dynamic: lowest price of the CCS connectors
+  // Dynamic: lowest price of the IEC_62196_T2_COMBO connectors
   "connector_minimum_energy_price": 0.35,
-  // Dynamic: highest price of the CCS connectors
+  // Dynamic: highest price of the IEC_62196_T2_COMBO connectors
   "connector_maximum_energy_price": 0.65
 }
 ```
@@ -214,16 +215,16 @@ Treffer: EVSE 1 und 2 erfüllen die Kriterien.
 **Szenario 3: Preis- und Anschlussfilter**
 
 ```bash Example URL
-https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=CCS&maximum_energy_price=0.30
+https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?connectors[]=IEC_62196_T2_COMBO&maximum_energy_price=0.30
 ```
 
 Treffer:
 
-- Ausgewertet wird `connector == CCS AND price <= 0.30`.
-- Die CCS-Anschlüsse (EVSE 1 und 2) kosten 0,65 € und 0,35 € und erfüllen damit den Preisfilter nicht.
-- Der Typ-2-Anschluss (EVSE 3) erfüllt den Preis, aber nicht den Anschlussfilter.
+- Ausgewertet wird `connector == IEC_62196_T2_COMBO AND price <= 0.30`.
+- Die IEC_62196_T2_COMBO-Anschlüsse (EVSE 1 und 2) kosten 0,65 € und 0,35 € und erfüllen damit den Preisfilter nicht.
+- Der IEC_62196_T2-Anschluss (EVSE 3) erfüllt den Preis, aber nicht den Anschlussfilter.
 
-Ergebnis: Station ausgeschlossen (0 passende EVSEs).
+Ergebnis: Station ausgeschlossen (0 passende Anschlüsse).
 
 **Szenario 4: Preis- und Leistungsfilter**
 
@@ -233,9 +234,9 @@ https://api.chargetrip.io/v2/station/10/516/352/tile.mvt?minimum_power=100&maxim
 
 Treffer:
 
-- Ausgewertet wird `power >= 100 kW AND price <= 0.40 €` an **derselben EVSE**.
+- Ausgewertet wird `power >= 100 kW AND price <= 0.40 €` an **demselben Anschluss**.
 - Der 150-kW-Anschluss ist zu teuer (0,65 €).
 - Die günstigeren Anschlüsse (0,25 € bis 0,35 €) sind zu langsam (50 kW oder weniger).
 
-Ergebnis: Station ausgeschlossen (0 passende EVSEs).
+Ergebnis: Station ausgeschlossen (0 passende Anschlüsse).
 </details>

@@ -22,37 +22,37 @@ https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&statio
 选择器仅适用于**充电站要素**，聚合要素不受影响，并且始终返回 `count` 和 `expansion_zoom`。
 
 
-`count` · `integer` · <span class="text-accent">default</span>
+`count` · `number` · <span class="text-accent">default</span>
 : 聚合点内的充电站数量。数量为 1 表示充电站要素，数量大于 1 则表示聚合要素。
 
 `id` · `string` · <span class="text-accent">default</span>
 : 充电站的 Chargetrip 唯一标识符。仅适用于 [MVT 瓦片](/api-reference/core/tiles/mvt)。
 
-`lng` · `float`
+`lng` · `number`
 : 充电站的经度。仅适用于 [MVT 瓦片](/api-reference/core/tiles/mvt)。
 
-`lat` · `float`
+`lat` · `number`
 : 充电站的纬度。仅适用于 [MVT 瓦片](/api-reference/core/tiles/mvt)。
 
 `operator_id` · `string`
-: 充电站运营商的唯一 Chargetrip 标识符。如果运营商未知，则不会返回。
+: 充电站运营商的唯一 Chargetrip 标识符。如果运营商未知，JSON 瓦片返回 `null`，MVT 瓦片则省略该字段。
 
-`station_maximum_power` · `integer`
+`station_maximum_power` · `number`
 : 充电站可提供的最大充电功率（单位 kW）。此值是静态的，始终反映充电站的最高能力，不受连接器筛选影响。
 
-`connector_maximum_power` · `integer`
-: 与 `connectors[]` 筛选匹配的连接器可提供的最大充电功率（单位 kW）。如果未提供筛选，则考虑所有连接器，此时该值与 `station_maximum_power` 一致。
+`connector_maximum_power` · `number`
+: 与连接器、功率和能源价格筛选匹配的连接器可提供的最大充电功率（单位 kW）。如果未提供这些筛选，则考虑所有连接器，此时该值与 `station_maximum_power` 一致。
 
 `preferred_operator` · `boolean`
 : 表示充电站的运营商是否为首选运营商。可以在 [Chargetrip 的 Dashboard](https://account.chargetrip.io/projects) 中管理运营商偏好。
 
-`connector_minimum_energy_price` · `float` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
-: 充电站连接器中最低的能源价格。如果不可用则不返回。
+`connector_minimum_energy_price` · `number` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
+: 与连接器、EVSE 状态、功率和能源价格筛选匹配的连接器中最低的能源价格。如果不可用则不返回。
 
-`connector_maximum_energy_price` · `float` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
-: 充电站连接器中最高的能源价格。如果不可用则不返回。
+`connector_maximum_energy_price` · `number` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
+: 与连接器、EVSE 状态、功率和能源价格筛选匹配的连接器中最高的能源价格。如果不可用则不返回。
 
-`price_vat` · `float` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
+`price_vat` · `number` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
 : 价格所适用的增值税。如果不可用则不返回。
 
 `price_valid_until` · `string` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
@@ -61,32 +61,32 @@ https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&statio
 `price_original_currency` · `string` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
 : 价格最初定义时使用的货币，即转换为 `currency` 之前的货币。如果不可用则不返回。
 
-`price_conversion_rate` · `float` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
+`price_conversion_rate` · `number` · [beta](tip:Beta;;此字段处于 Beta 阶段，在稳定之前可能会发生变化。)
 : 将价格从其原始货币转换为 `currency` 所使用的汇率。如果不可用则不返回。
 
-`evses_blocked` · `integer`
-: 被物理或电子方式阻断的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的已阻断的 EVSE。
+`evses_blocked` · `number`
+: 物理或电子方式被阻断的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
-`evses_planned` · `integer`
-: 处于 planned 状态的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的planned EVSE。
+`evses_planned` · `number`
+: 处于 planned 状态的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
-`evses_available` · `integer`
-: 处于 available 状态的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的available EVSE。
+`evses_available` · `number`
+: 处于 available 状态的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
-`evses_charging` · `integer`
-: 当前被占用的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的正在充电的 EVSE。
+`evses_charging` · `number`
+: 当前被占用的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
-`evses_unknown` · `integer`
-: 实时状态当前未知的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的状态未知的 EVSE。
+`evses_unknown` · `number`
+: 实时状态当前未知的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
-`evses_reserved` · `integer`
-: 已为驾驶员预留的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的已预留的 EVSE。
+`evses_reserved` · `number`
+: 已为驾驶员预留的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
-`evses_out_of_order` · `integer`
-: 被标记为故障的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的故障的 EVSE。
+`evses_out_of_order` · `number`
+: 被标记为故障的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
-`evses_inoperative` · `integer`
-: 暂时无法运行的 EVSE 数量。 如果提供了 `connectors[]` 筛选，则只统计至少具有一种所选连接器类型的暂时无法运行的 EVSE。
+`evses_inoperative` · `number`
+: 暂时无法运行的 EVSE 上的连接器数量。只统计与连接器、功率和能源价格筛选匹配的连接器。
 
 ## 示例
 
@@ -168,7 +168,7 @@ https://api.chargetrip.io/v2/station/10/582/325/tile.mvt
 <details>
   <summary>将选择器与连接器筛选结合，获取实时 EVSE 状态</summary>
 
-  按特定连接器类型（例如 CCS / `IEC_62196_T2_COMBO`）筛选时，`connector_maximum_power` 和 `evses_available` 的数量仅反映与该连接器筛选匹配的 EVSE。
+  按特定连接器类型（例如 `IEC_62196_T2_COMBO`）筛选时，`connector_maximum_power` 和 `evses_available` 仅反映与该连接器筛选匹配的连接器。
 
 ```bash Example request {{ mark: [2,3,4] }}
 https://api.chargetrip.io/v2/station/10/582/325/tile.json

@@ -23,7 +23,7 @@ MVT URL'si aşağıdaki yol parametrelerini kullanır:
 Çoğu harita sağlayıcısı, enlem ve boylamı piksel koordinatlarına dönüştürmek için yerleşik yöntemlere sahiptir. Enlem ve boylam koordinatlarını x ve y'ye elle dönüştürmek için [Web Mercator Projeksiyonu](https://en.wikipedia.org/wiki/Web_Mercator_projection) kullanın.
 
 ### Filtreleme
-Döndürülen istasyonları belirli ölçütlere göre filtrelemek için `filter` sorgu parametresini kullanın. Daha fazla bilgi için [filtreler belgelerine](/api-reference/core/tiles/filters) bakın.
+Döndürülen istasyonları belirli ölçütlere göre filtrelemek için filtre sorgu parametrelerini kullanın. Daha fazla bilgi için [filtreler belgelerine](/api-reference/core/tiles/filters) bakın.
 
 ### Seçiciler
 Her istasyon özelliği için döndürülecek alanları belirtmek üzere `station_properties[]` sorgu parametresini kullanın. Daha fazla bilgi için [seçiciler belgelerine](/api-reference/core/tiles/selectors) bakın.
@@ -47,9 +47,8 @@ Her özellikte kodlanan nitelikler tamamen özellik türüne ve sağlanan seçic
 ```json Example response
 // Station feature
 {
-  "count": 1
+  "count": 1,
   "id": "64997cc0fbca5dbf88ef1fae"
-
 }
 
 // Cluster feature

@@ -22,71 +22,71 @@ https://api.chargetrip.io/v2/station/...?station_properties[]={selector1}&statio
 Seçiciler yalnızca **istasyon özelliklerine** uygulanır; küme özellikleri etkilenmez ve her zaman `count` ve `expansion_zoom` döndürür.
 
 
-`count` · `integer` · <span class="text-accent">default</span>
+`count` · `number` · <span class="text-accent">default</span>
 : Bir kümedeki istasyon sayısı. 1 değeri bir istasyon özelliğini, 1'den büyük bir değer ise bir küme özelliğini gösterir.
 
 `id` · `string` · <span class="text-accent">default</span>
 : İstasyonun benzersiz Chargetrip tanımlayıcısı. Yalnızca [MVT karoları](/api-reference/core/tiles/mvt) için geçerlidir.
 
-`lng` · `float`
+`lng` · `number`
 : İstasyonun boylamı. Yalnızca [MVT karoları](/api-reference/core/tiles/mvt) için geçerlidir.
 
-`lat` · `float`
+`lat` · `number`
 : İstasyonun enlemi. Yalnızca [MVT karoları](/api-reference/core/tiles/mvt) için geçerlidir.
 
 `operator_id` · `string`
-: İstasyonun operatörünün benzersiz Chargetrip kimliği. Operatör bilinmiyorsa döndürülmez.
+: İstasyonun operatörünün benzersiz Chargetrip kimliği. Operatör bilinmiyorsa JSON karoları `null` döndürür, MVT karoları ise alanı dışarıda bırakır.
 
-`station_maximum_power` · `integer`
+`station_maximum_power` · `number`
 : İstasyonda bulunan maksimum şarj gücü (kW cinsinden). Bu değer statiktir ve konnektör filtrelerinden bağımsız olarak her zaman istasyonun en yüksek kapasitesini yansıtır.
 
-`connector_maximum_power` · `integer`
-: `connectors[]` filtresiyle eşleşen konnektörlerden elde edilebilen maksimum şarj gücü (kW cinsinden). Filtre sağlanmazsa tüm konnektörler dikkate alınır ve değer `station_maximum_power` ile eşleşir.
+`connector_maximum_power` · `number`
+: Konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörlerden elde edilebilen maksimum şarj gücü (kW cinsinden). Bu filtrelerden hiçbiri sağlanmazsa tüm konnektörler dikkate alınır ve değer `station_maximum_power` ile eşleşir.
 
 `preferred_operator` · `boolean`
 : Bir istasyonun operatörünün tercih edilen operatör olup olmadığını belirtir. Operatör tercihleri [Chargetrip panosunda](https://account.chargetrip.io/projects) yönetilebilir.
 
-`connector_minimum_energy_price` · `float` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
-: İstasyonun konektörleri arasındaki en düşük enerji fiyatı. Mevcut değilse döndürülmez. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+`connector_minimum_energy_price` · `number` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
+: Konnektör, EVSE durumu, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler arasındaki en düşük enerji fiyatı. Mevcut değilse döndürülmez.
 
-`connector_maximum_energy_price` · `float` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
-: İstasyonun konektörleri arasındaki en yüksek enerji fiyatı. Mevcut değilse döndürülmez. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+`connector_maximum_energy_price` · `number` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
+: Konnektör, EVSE durumu, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler arasındaki en yüksek enerji fiyatı. Mevcut değilse döndürülmez.
 
-`price_vat` · `float` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
-: Fiyata uygulanan KDV. Mevcut değilse döndürülmez. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+`price_vat` · `number` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
+: Fiyata uygulanan KDV. Mevcut değilse döndürülmez.
 
 `price_valid_until` · `string` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
-: Fiyatın geçerli olduğu son tarih ve saat. Mevcut değilse döndürülmez. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Fiyatın geçerli olduğu son tarih ve saat. Mevcut değilse döndürülmez.
 
 `price_original_currency` · `string` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
-: Fiyatın `currency` birimine dönüştürülmeden önce başlangıçta tanımlandığı para birimi. Mevcut değilse döndürülmez. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+: Fiyatın `currency` birimine dönüştürülmeden önce başlangıçta tanımlandığı para birimi. Mevcut değilse döndürülmez.
 
-`price_conversion_rate` · `float` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
-: Fiyatın özgün para biriminden `currency` birimine dönüştürülmesinde kullanılan kur. Mevcut değilse döndürülmez. Yalnızca Eco-Movement istasyon veritabanı kullanılıyorsa geçerlidir; aksi halde yok sayılır.
+`price_conversion_rate` · `number` · [beta](tip:Beta;;Bu alan beta aşamasındadır ve kararlı hale gelmeden önce değişebilir.)
+: Fiyatın özgün para biriminden `currency` birimine dönüştürülmesinde kullanılan kur. Mevcut değilse döndürülmez.
 
-`evses_blocked` · `integer`
-: Fiziksel veya elektronik olarak engellenmiş EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip engellenmiş EVSE'leri sayar.
+`evses_blocked` · `number`
+: Fiziksel veya elektronik olarak engellenmiş EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
-`evses_planned` · `integer`
-: Planlanmış durumdaki EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip planlanmış EVSE'leri sayar.
+`evses_planned` · `number`
+: Planlanmış durumdaki EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
-`evses_available` · `integer`
-: Kullanılabilir durumdaki EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip kullanılabilir EVSE'leri sayar.
+`evses_available` · `number`
+: Kullanılabilir durumdaki EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
-`evses_charging` · `integer`
-: Şu anda dolu olan EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip şarj olan EVSE'leri sayar.
+`evses_charging` · `number`
+: Şu anda dolu olan EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
-`evses_unknown` · `integer`
-: Gerçek zamanlı durumu şu anda bilinmeyen EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip durumu bilinmeyen EVSE'leri sayar.
+`evses_unknown` · `number`
+: Gerçek zamanlı durumu şu anda bilinmeyen EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
-`evses_reserved` · `integer`
-: Bir sürücü için rezerve edilmiş EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip rezerve edilmiş EVSE'leri sayar.
+`evses_reserved` · `number`
+: Bir sürücü için rezerve edilmiş EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
-`evses_out_of_order` · `integer`
-: Arızalı olarak işaretlenmiş EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip arızalı EVSE'leri sayar.
+`evses_out_of_order` · `number`
+: Arızalı olarak işaretlenmiş EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
-`evses_inoperative` · `integer`
-: Geçici olarak çalışmayan EVSE sayısı. Bir `connectors[]` filtresi verilirse yalnızca seçilen konnektör türlerinden en az birine sahip geçici olarak çalışmayan EVSE'leri sayar.
+`evses_inoperative` · `number`
+: Geçici olarak çalışmayan EVSE'lere ait konnektör sayısı. Yalnızca konnektör, güç ve enerji fiyatı filtreleriyle eşleşen konnektörler sayılır.
 
 ## Örnekler
 
@@ -168,7 +168,7 @@ https://api.chargetrip.io/v2/station/10/582/325/tile.mvt
 <details>
   <summary>Gerçek zamanlı EVSE durumu için seçicileri konnektör filtreleriyle birleştirin</summary>
 
-  Belirli bir konnektör türüne göre filtrelerken (ör. CCS / `IEC_62196_T2_COMBO`), `connector_maximum_power` ve `evses_available` sayıları yalnızca bu konnektör filtresiyle eşleşen EVSE'leri yansıtır.
+  Belirli bir konnektör türüne göre filtrelerken (ör. `IEC_62196_T2_COMBO`), `connector_maximum_power` ve `evses_available` yalnızca bu konnektör filtresiyle eşleşen konnektörleri yansıtır.
 
 ```bash Example request {{ mark: [2,3,4] }}
 https://api.chargetrip.io/v2/station/10/582/325/tile.json
