@@ -5,9 +5,6 @@ description: "Chargetrip GraphQL API 的基础 URL、subscription 传输方式�
 
 这些端点仅适用于 Chargetrip GraphQL API。查询和 mutation 使用单个 HTTPS 端点，而 subscription 支持两种传输方式：WebSocket (WSS) 和 Server-Sent Events (SSE)。
 
-> [!TIP] GraphQL 还是 REST
-> 除[瓦片服务](/api-reference/core/tiles/mvt)使用 REST API 外，所有服务均使用 GraphQL API。
-
 ## 端点
 
 ### 查询和 mutation
@@ -36,8 +33,8 @@ wss://api.chargetrip.io/subscription
 https://subscription.chargetrip.io/sse
 ```
 
-> [!WARNING] Beta
-> SSE subscription 目前处于 beta 阶段，在稳定之前可能会发生变化。请参阅[实验性功能](/api-reference/core/api/experimental-features)。
+> [!WARNING] ALPHA
+> SSE subscription 目前处于 ALPHA 阶段，在稳定之前可能会发生变化。请参阅[实验性功能](/api-reference/core/api/experimental-features)。
 
 ## 授权请求头
 

@@ -5,9 +5,6 @@ description: "URL di base, trasporti per le subscription e header di autenticazi
 
 Questi endpoint si applicano solo all'API GraphQL di Chargetrip. Query e mutation utilizzano un unico endpoint HTTPS, mentre le subscription supportano due trasporti: WebSocket (WSS) e Server-Sent Events (SSE).
 
-> [!TIP] GraphQL o REST
-> Tutti i servizi utilizzano l'API GraphQL, tranne il [servizio di tile](/api-reference/core/tiles/mvt), che utilizza l'API REST.
-
 ## Endpoint
 
 ### Query e mutation
@@ -36,8 +33,8 @@ Trasmette gli aggiornamenti delle subscription tramite una normale connessione H
 https://subscription.chargetrip.io/sse
 ```
 
-> [!WARNING] Beta
-> Le subscription SSE sono in beta e potrebbero cambiare prima di diventare stabili. Consulta [Funzionalità sperimentali](/api-reference/core/api/experimental-features).
+> [!WARNING] ALPHA
+> Le subscription SSE sono in ALPHA e potrebbero cambiare prima di diventare stabili. Consulta [Funzionalità sperimentali](/api-reference/core/api/experimental-features).
 
 ## Header di autorizzazione
 
