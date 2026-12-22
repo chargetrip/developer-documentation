@@ -1,67 +1,67 @@
 ---
 title: Ortam
-description: "Temel URL'leri, subscription'lar için WebSocket uç noktasını ve API'ye istek göndermeye başlamak için gereken kimlik doğrulama başlıklarını alın."
+description: "Chargetrip GraphQL API için temel URL'ler, subscription taşıma yöntemleri ve kimlik doğrulama başlıkları."
 ---
 
-API, işlem türüne bağlı olarak iki ayrı uç nokta kullanır: sorgular ve mutation'lar için bir HTTPS URL'si, subscription'lar için bir WebSocket (WSS) URL'si.
+Bu uç noktalar yalnızca Chargetrip GraphQL API için geçerlidir. Sorgular ve mutation'lar tek bir HTTPS uç noktası kullanırken subscription'lar iki taşıma yöntemini destekler: WebSocket (WSS) ve Server-Sent Events (SSE).
 
 ## Uç noktalar
 
 ### Sorgular ve mutation'lar
 
-Sorgular ve mutation'lar, ana GraphQL uç noktasına HTTP POST istekleriyle çalıştırılır.
+GraphQL sorgularını ve mutation'larını HTTP `POST` ile gönderin:
 
-```bash GraphQL queries and mutations endpoint URL
+```text GraphQL endpoint
 https://api.chargetrip.io/graphql
 ```
 
 ### Subscription'lar
 
-Subscription'lar WebSocket üzerinden kalıcı bir bağlantı gerektirir ve `graphql-transport-ws` protokolü kullanılarak uygulanabilir.
+#### WebSocket (WSS)
 
-```bash GraphQL subscription URL
+Kalıcı bir WebSocket bağlantısı kullanır (`graphql-transport-ws` protokolü):
+
+```text WebSocket subscription endpoint
 wss://api.chargetrip.io/subscription
 ```
 
-> [!WARNING] graphql-ws protokolü kullanım dışı
-> Eski graphql-ws subscription protokolü kullanım dışıdır ve yakında kaldırılacaktır. Subscription hatalarını ve hizmet kesintilerini önlemek için lütfen graphql-transport-ws protokolüne geçin.
+#### Server-Sent Events (SSE)
 
-### Server-Sent Events
+Subscription güncellemelerini kalıcı bir WebSocket yerine standart bir HTTP bağlantısı üzerinden akıtır:
 
-Server-Sent Events (SSE), gerçek zamanlı güncellemeleri almak için WebSocket'lere bir alternatiftir. Bir subscription türü değil, farklı bir mesaj taşıma yöntemidir: subscription sonuçlarını kalıcı bir WebSocket yerine normal bir HTTP bağlantısı üzerinden akıtır.
-
-```bash Server-Sent Events URL
+```text SSE subscription endpoint
 https://subscription.chargetrip.io/sse
 ```
 
+> [!WARNING] Alpha
+> SSE subscription'ları alfa aşamasındadır ve kararlı hale gelmeden önce değişebilir. [Deneysel özellikler](/api-reference/core/api/experimental-features) sayfasına bakın.
+
 ## Yetkilendirme başlıkları
 
-Her isteğe aşağıdaki başlıkları ekleyin. Zorunlu olarak işaretlenen başlıklar her zaman gönderilmelidir.
+Kimlik bilgilerinizi Chargetrip proje ayarlarınızdan alın. Zorunlu başlıkları her isteğe ekleyin.
 
 `x-client-id` · <span class="text-accent">zorunlu</span>
-: Proje yapılandırmasını içeren bir proje kimliği.
+: Proje yapılandırmanızı yüklemek için kullanılan proje kimliğiniz.
 
 `x-app-id` · <span class="text-accent">zorunlu</span>
-: Güvenlik ve analizleri ayırmak için bir uygulama kimliği.
+: Erişim kontrolü ve analiz segmentasyonu için kullanılan uygulama kimliğiniz. Her projeyle birlikte otomatik olarak varsayılan bir `x-app-id` oluşturulur; analizleri ayırmak veya uygulama bazında güvenlik kuralları uygulamak için ek kimlikler oluşturabilirsiniz.
 
 `x-app-identifier`
-: Bir iOS veya Android paket tanımlayıcısı.
+: iOS veya Android paket tanımlayıcısı. Yalnızca paket kısıtlamaları etkinleştirildiğinde zorunludur.
 
 `x-app-fingerprint`
-: Bir Android SHA parmak izi.
+: Android SHA parmak izi. Yalnızca SHA parmak izi kısıtlamaları etkinleştirildiğinde zorunludur.
 
 > [!TIP] Anahtarlarınızı güvende tutun
-> Azami güvenlik için uygulamanızın erişimini makineden makineye (M2M) ile sınırlayın ve kimlik bilgilerini bir tarayıcıya veya cihaza açmak yerine kendi kimlik doğrulamanızın arkasında, kendi sunucunuzda tutun. Kullanılabilir tüm kısıtlama türleri için [Güvenlik](/api-reference/core/api/security) sayfasına bakın.
+> Anahtarları bir tarayıcıda veya mobil istemcide açığa çıkarmak yerine kimlik bilgilerini kendi kimlik doğrulamanızın arkasında, kendi backend'inizde tutun ve uygulamanızı IP adresiyle sınırlayın. Tüm kısıtlama türleri için [Güvenlik](/api-reference/core/api/security) sayfasına bakın.
 
 ## Yetkili istek gönderme
 
-Varsayılan olarak her proje için benzersiz bir `x-app-id` oluşturulur.
-
-```bash Example request
+```bash
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "x-client-id: YOUR_KEY_HERE" \
-  -H "x-app-id: YOUR_KEY_HERE" \
-  -d '{ "query": "{ } " }' \
+  -H "x-client-id: YOUR_CLIENT_ID" \
+  -H "x-app-id: YOUR_APP_ID" \
+  -d '{ "query": "{ vehicleList { id } }" }' \
   https://api.chargetrip.io/graphql
 ```
