@@ -1,67 +1,67 @@
 ---
 title: "Umgebung"
-description: "Rufen Sie die Basis-URLs, den WebSocket-Endpunkt für Subscriptions und die Authentifizierungs-Header ab, die Sie zum Senden von Anfragen an die API benötigen."
+description: "Basis-URLs, Subscription-Transporte und Authentifizierungs-Header für die Chargetrip GraphQL API."
 ---
 
-Die API verwendet je nach Operationstyp zwei verschiedene Endpunkte: eine HTTPS-URL für Queries und Mutations und eine WebSocket-URL (WSS) für Subscriptions.
+Diese Endpunkte gelten nur für die Chargetrip GraphQL API. Queries und Mutations verwenden einen einzigen HTTPS-Endpunkt, während Subscriptions zwei Transporte unterstützen: WebSockets (WSS) und Server-Sent Events (SSE).
 
 ## Endpunkte
 
 ### Queries und Mutations
 
-Queries und Mutations werden als HTTP-POST-Anfragen an den zentralen GraphQL-Endpunkt ausgeführt.
+Senden Sie GraphQL-Queries und -Mutations per HTTP `POST`:
 
-```bash GraphQL queries and mutations endpoint URL
+```text GraphQL endpoint
 https://api.chargetrip.io/graphql
 ```
 
 ### Subscriptions
 
-Subscriptions erfordern eine dauerhafte Verbindung über WebSockets und lassen sich mit dem Protokoll `graphql-transport-ws` umsetzen.
+#### WebSocket (WSS)
 
-```bash GraphQL subscription URL
+Verwendet eine dauerhafte WebSocket-Verbindung (Protokoll `graphql-transport-ws`):
+
+```text WebSocket subscription endpoint
 wss://api.chargetrip.io/subscription
 ```
 
-> [!WARNING] Das Protokoll graphql-ws ist veraltet
-> Das ältere Subscription-Protokoll graphql-ws ist veraltet und wird bald entfernt. Migrieren Sie auf das Protokoll graphql-transport-ws, um Subscription-Fehler und Dienstunterbrechungen zu vermeiden.
+#### Server-Sent Events (SSE)
 
-### Server-Sent Events
+Streamt Subscription-Updates über eine reguläre HTTP-Verbindung statt über einen dauerhaften WebSocket:
 
-Server-Sent Events (SSE) sind eine Alternative zu WebSockets, um Echtzeit-Updates zu empfangen. Sie sind kein Subscription-Typ, sondern ein anderer Nachrichtentransport: Sie streamen Subscription-Ergebnisse über eine reguläre HTTP-Verbindung statt über einen dauerhaften WebSocket.
-
-```bash Server-Sent Events URL
+```text SSE subscription endpoint
 https://subscription.chargetrip.io/sse
 ```
 
+> [!WARNING] Alpha
+> SSE-Subscriptions befinden sich in der Alpha-Phase und können sich ändern, bevor sie stabil werden. Siehe [Experimentelle Funktionen](/api-reference/core/api/experimental-features).
+
 ## Autorisierungs-Header
 
-Fügen Sie jeder Anfrage die folgenden Header hinzu. Als erforderlich markierte Header müssen immer gesendet werden.
+Ihre Zugangsdaten finden Sie in den Einstellungen Ihres Chargetrip-Projekts. Senden Sie die erforderlichen Header mit jeder Anfrage.
 
 `x-client-id` · <span class="text-accent">required</span>
-: Eine Projekt-ID, die die Projektkonfiguration enthält.
+: Ihre Projekt-ID, mit der Ihre Projektkonfiguration geladen wird.
 
 `x-app-id` · <span class="text-accent">required</span>
-: Eine App-ID für die Sicherheit und zur Aufteilung der Analysen.
+: Ihre App-ID, die für die Zugriffskontrolle und die Segmentierung der Analysen verwendet wird. Mit jedem Projekt wird automatisch eine Standard-`x-app-id` erstellt; Sie können weitere IDs anlegen, um Analysen zu trennen oder Sicherheitsregeln pro App anzuwenden.
 
 `x-app-identifier`
-: Ein iOS- oder Android-Bundle-Identifier.
+: iOS- oder Android-Bundle-Identifier. Nur erforderlich, wenn Bundle-Beschränkungen aktiviert sind.
 
 `x-app-fingerprint`
-: Ein Android-SHA-Fingerprint.
+: Android-SHA-Fingerprint. Nur erforderlich, wenn SHA-Fingerprint-Beschränkungen aktiviert sind.
 
 > [!TIP] Schlüssel schützen
-> Für maximale Sicherheit beschränken Sie Ihre Anwendung auf Machine-to-Machine-Zugriff (M2M) und bewahren Sie Zugangsdaten auf Ihrem eigenen Server hinter Ihrer eigenen Authentifizierung auf, statt sie einem Browser oder Gerät preiszugeben. Alle verfügbaren Beschränkungstypen finden Sie unter [Sicherheit](/api-reference/core/api/security).
+> Bewahren Sie Zugangsdaten auf Ihrem Backend hinter Ihrer eigenen Authentifizierung auf und beschränken Sie Ihre App per IP-Adresse, statt Schlüssel in einem Browser oder mobilen Client preiszugeben. Alle Beschränkungstypen finden Sie unter [Sicherheit](/api-reference/core/api/security).
 
 ## Autorisierte Anfrage senden
 
-Standardmäßig wird für jedes Projekt eine eindeutige `x-app-id` erzeugt.
-
-```bash Example request
+```bash
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "x-client-id: YOUR_KEY_HERE" \
-  -H "x-app-id: YOUR_KEY_HERE" \
-  -d '{ "query": "{ } " }' \
+  -H "x-client-id: YOUR_CLIENT_ID" \
+  -H "x-app-id: YOUR_APP_ID" \
+  -d '{ "query": "{ vehicleList { id } }" }' \
   https://api.chargetrip.io/graphql
 ```

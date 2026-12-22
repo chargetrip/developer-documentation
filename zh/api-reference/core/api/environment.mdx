@@ -1,67 +1,67 @@
 ---
 title: 环境
-description: "获取基础 URL、用于 subscription 的 WebSocket 端点，以及开始向 API 发送请求所需的身份验证请求头。"
+description: "Chargetrip GraphQL API 的基础 URL、subscription 传输方式和身份验证请求头。"
 ---
 
-API 根据操作类型使用两个不同的端点：用于查询和 mutation 的 HTTPS URL，以及用于 subscription 的 WebSocket (WSS) URL。
+这些端点仅适用于 Chargetrip GraphQL API。查询和 mutation 使用单个 HTTPS 端点，而 subscription 支持两种传输方式：WebSocket (WSS) 和 Server-Sent Events (SSE)。
 
 ## 端点
 
 ### 查询和 mutation
 
-查询和 mutation 通过 HTTP POST 请求发送到主 GraphQL 端点。
+通过 HTTP `POST` 发送 GraphQL 查询和 mutation：
 
-```bash GraphQL queries and mutations endpoint URL
+```text GraphQL endpoint
 https://api.chargetrip.io/graphql
 ```
 
 ### Subscription
 
-Subscription 需要通过 WebSocket 建立持久连接，可以使用 `graphql-transport-ws` 协议来实现。
+#### WebSocket (WSS)
 
-```bash GraphQL subscription URL
+使用持久的 WebSocket 连接（`graphql-transport-ws` 协议）：
+
+```text WebSocket subscription endpoint
 wss://api.chargetrip.io/subscription
 ```
 
-> [!WARNING] graphql-ws 协议已弃用
-> 旧版 graphql-ws subscription 协议已弃用，即将被移除。请迁移到 graphql-transport-ws 协议，以防止 subscription 错误和服务中断。
+#### Server-Sent Events (SSE)
 
-### Server-Sent Events
+通过标准 HTTP 连接而不是持久的 WebSocket 流式传输 subscription 更新：
 
-Server-Sent Events (SSE) 是 WebSocket 之外接收实时更新的另一种方式。它不是一种 subscription 类型，而是一种不同的消息传输方式：它通过常规 HTTP 连接而不是持久的 WebSocket 来流式传输 subscription 结果。
-
-```bash Server-Sent Events URL
+```text SSE subscription endpoint
 https://subscription.chargetrip.io/sse
 ```
 
+> [!WARNING] Alpha
+> SSE subscription 目前处于 alpha 阶段，在稳定之前可能会发生变化。请参阅[实验性功能](/api-reference/core/api/experimental-features)。
+
 ## 授权请求头
 
-在每个请求中添加以下请求头。标记为必填的请求头必须始终发送。
+从您的 Chargetrip 项目设置中获取凭据。在每个请求中包含必填的请求头。
 
 `x-client-id` · <span class="text-accent">必填</span>
-: 包含项目配置的项目 ID。
+: 您的项目 ID，用于加载项目配置。
 
 `x-app-id` · <span class="text-accent">必填</span>
-: 用于安全和拆分分析的应用 ID。
+: 您的应用 ID，用于访问控制和分析细分。每个项目都会自动创建一个默认的 `x-app-id`；您可以创建更多 ID 来区分分析数据或按应用应用安全规则。
 
 `x-app-identifier`
-: iOS 或 Android 的包标识符。
+: iOS 或 Android 包标识符。仅在启用包限制时必填。
 
 `x-app-fingerprint`
-: Android SHA 指纹。
+: Android SHA 指纹。仅在启用 SHA 指纹限制时必填。
 
 > [!TIP] 保护您的密钥
-> 为获得最高安全性，请将您的应用限制为机器对机器 (M2M) 访问，并将凭据保存在您自己的服务器上、置于您自己的身份验证之后，而不是将其暴露给浏览器或设备。有关所有可用的限制类型，请参阅[安全](/api-reference/core/api/security)。
+> 请将凭据保存在您的后端、置于您自己的身份验证之后，并按 IP 地址限制应用，而不是在浏览器或移动客户端中暴露密钥。有关所有限制类型，请参阅[安全](/api-reference/core/api/security)。
 
 ## 发送已授权的请求
 
-默认情况下，每个项目都会生成一个唯一的 `x-app-id`。
-
-```bash Example request
+```bash
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "x-client-id: YOUR_KEY_HERE" \
-  -H "x-app-id: YOUR_KEY_HERE" \
-  -d '{ "query": "{ } " }' \
+  -H "x-client-id: YOUR_CLIENT_ID" \
+  -H "x-app-id: YOUR_APP_ID" \
+  -d '{ "query": "{ vehicleList { id } }" }' \
   https://api.chargetrip.io/graphql
 ```
