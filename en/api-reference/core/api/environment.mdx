@@ -1,67 +1,68 @@
 ---
 title: Environment
-description: "Get the base URLs, the WebSocket endpoint for subscriptions, and the authentication headers needed to start sending requests to the API."
+description: "Base URLs, subscription transports, and authentication headers for the Chargetrip GraphQL API."
 ---
 
-The API uses two distinct endpoints depending on the operation type: an HTTPS URL for queries and mutations, and a WebSocket (WSS) URL for subscriptions.
+These endpoints apply only to the Chargetrip GraphQL API. Queries and mutations use a single HTTPS endpoint, while subscriptions support two transports: WebSockets (WSS) and Server-Sent Events (SSE).
+
 
 ## Endpoints
 
 ### Queries and mutations
 
-Queries and mutations are executed via HTTP POST requests to the main GraphQL endpoint.
+Send GraphQL queries and mutations via HTTP `POST`:
 
-```bash GraphQL queries and mutations endpoint URL
+```text GraphQL endpoint
 https://api.chargetrip.io/graphql
 ```
 
 ### Subscriptions
 
-Subscriptions require a persistent connection over WebSockets and can be implemented by using the `graphql-transport-ws` protocol.
+#### WebSocket (WSS)
 
-```bash GraphQL subscription URL
+Uses a persistent WebSocket connection (`graphql-transport-ws` protocol):
+
+```text WebSocket subscription endpoint
 wss://api.chargetrip.io/subscription
 ```
 
-> [!WARNING] graphql-ws protocol is deprecated
-> The legacy graphql-ws subscription protocol is deprecated and soon will be removed. Please migrate to the graphql-transport-ws protocol to prevent subscription errors and service disruptions.
+#### Server-Sent Events (SSE)
 
-### Server-Sent Events
+Streams subscription updates over a standard HTTP connection instead of a persistent WebSocket:
 
-Server-Sent Events (SSE) is an alternative to WebSockets for receiving real-time updates. It is not a subscription type but a different message transport: it streams subscription results over a regular HTTP connection instead of a persistent WebSocket.
-
-```bash Server-Sent Events URL
+```text SSE subscription endpoint
 https://subscription.chargetrip.io/sse
 ```
 
+> [!WARNING] Beta
+> SSE subscriptions are in beta and may change before they become stable. See [Experimental features](/api-reference/core/api/experimental-features).
+
 ## Authorization headers
 
-Add the following headers to each request. Headers marked required must always be sent.
+Retrieve your credentials from your Chargetrip project settings. Include the required headers in every request.
 
 `x-client-id` · <span class="text-accent">required</span>
-: A project id that contains the project configuration.
+: Your Project ID, used to load your project configuration.
 
 `x-app-id` · <span class="text-accent">required</span>
-: An app id for security and splitting up analytics.
+: Your App ID, used for access control and analytics segmentation. A default `x-app-id` is automatically created with each project; you can create additional IDs to separate analytics or apply per-app security rules.
 
 `x-app-identifier`
-: An iOS or Android bundle identifier.
+: iOS or Android bundle identifier. Required only when bundle restrictions are enabled.
 
 `x-app-fingerprint`
-: An Android SHA fingerprint.
+: Android SHA fingerprint. Required only when SHA fingerprint restrictions are enabled.
 
 > [!TIP] Secure your keys
-> For maximum security, restrict your application to machine-to-machine (M2M) access and keep credentials on your own server behind your own authentication, rather than exposing them to a browser or device. See [Security](/api-reference/core/api/security) for all available restriction types.
+> Keep credentials on your backend behind your own authentication and restrict your app by IP address rather than exposing keys in a browser or mobile client. See [Security](/api-reference/core/api/security) for all restriction types.
 
 ## Sending an authorized request
 
-By default, a unique `x-app-id` is generated for each project.
-
-```bash Example request
+```bash
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "x-client-id: YOUR_KEY_HERE" \
-  -H "x-app-id: YOUR_KEY_HERE" \
-  -d '{ "query": "{ } " }' \
+  -H "x-client-id: YOUR_CLIENT_ID" \
+  -H "x-app-id: YOUR_APP_ID" \
+  -d '{ "query": "{ vehicleList { id } }" }' \
   https://api.chargetrip.io/graphql
 ```
